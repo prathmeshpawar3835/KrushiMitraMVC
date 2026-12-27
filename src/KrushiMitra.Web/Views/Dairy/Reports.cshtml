@@ -1,0 +1,31 @@
+@model KrushiMitra.Web.Controllers.DairyReport
+@{ ViewData["Title"] = L["Dy.Reports"]; var inv = System.Globalization.CultureInfo.InvariantCulture; var f = Model.From.ToString("yyyy-MM-dd", inv); var t = Model.To.ToString("yyyy-MM-dd", inv);
+   var income = Model.UnionSales + Model.OtherSales + Model.CustomerSales; var margin = income - Model.MilkCost - Model.Expenses; var collected = Model.Days.Sum(d => d.Morning + d.Evening); var gap = collected - Model.UnionLitres - Model.CustomerLitres; }
+<div class="pagehead"><h1>@L["Dy.Reports"]</h1></div>
+<partial name="_Nav" />
+<div class="quick" style="margin-bottom:12px"><form method="get" class="quick"><input type="date" name="from" value="@f" /><input type="date" name="to" value="@t" /><button class="btn alt">@L["Dy.Show"]</button></form>
+  <a class="btn" href="/Dairy/Payouts?from=@f&to=@t">@L["Dy.Payouts"]</a><a class="btn alt" href="/Dairy/Csv?from=@f&to=@t">Excel (CSV)</a><button type="button" class="btn alt" data-print>@L["Dy.Print"]</button></div>
+<h2>@ViewBag.Dairy · @Model.From.ToString("dd-MM-yyyy") → @Model.To.ToString("dd-MM-yyyy")</h2>
+<div class="grid g4">
+  <div class="card kpi"><div class="l">@L["Dy.Litres"]</div><div class="v">@Model.Days.Sum(d => d.Morning + d.Evening).ToString("0.##")</div></div>
+  <div class="card kpi"><div class="l">@L["Dy.MilkCost"]</div><div class="v neg">₹@Model.MilkCost.ToString("N0")</div></div>
+  <div class="card kpi"><div class="l">@L["Dy.Income"]</div><div class="v pos">₹@income.ToString("N0")</div></div>
+  <div class="card kpi"><div class="l">@L["Dy.Margin"]</div><div class="v @(margin >= 0 ? "pos" : "neg")">₹@margin.ToString("N0")</div></div>
+</div>
+<div class="grid g4" style="margin-top:12px">
+  <div class="card kpi"><div class="l">@L["Dy.Expenses"]</div><div class="v neg">₹@Model.Expenses.ToString("N0")</div></div>
+  <div class="card kpi"><div class="l">@L["Dy.ToUnion"]</div><div class="v">@Model.UnionLitres.ToString("0.##") L</div></div>
+  <div class="card kpi"><div class="l">@L["Dy.ToCustomers"]</div><div class="v">@Model.CustomerLitres.ToString("0.##") L</div></div>
+  <div class="card kpi"><div class="l">@L["Dy.Gap"]</div><div class="v @(gap > 0 ? "neg" : "pos")">@gap.ToString("0.##") L</div><small>@L["Dy.GapHint"]</small></div>
+</div>
+<div class="grid g2" style="margin-top:12px">
+  <form method="post" asp-action="Lock" class="card">@Html.AntiForgeryToken()<h2>@L["Dy.LockTitle"]</h2><p>@L["Dy.LockHint"]</p>@if (Model.LockedUpto is { } l) { <p><span class="badge">@L["Dy.LockedUpto"] @l.ToString("dd-MM-yyyy")</span></p> }<input type="date" name="upto" value="@Model.LockedUpto?.ToString("yyyy-MM-dd", inv)" max="@DateTime.Today.AddDays(-1).ToString("yyyy-MM-dd", inv)" /><div class="quick" style="margin-top:8px"><button class="btn">@L["Common.Save"]</button></div></form>
+  <form method="post" asp-action="Bonus" class="card" data-confirm="@L["Dy.ConfirmBonus"]">@Html.AntiForgeryToken()<h2>@L["Dy.BulkBonus"]</h2>@if (TempData["Sent"] is int n) { <div class="alert ok">@L["Dy.BonusGiven"]: @n</div> }<div class="formgrid"><div><label>@L["Dy.PeriodFrom"]</label><input type="date" name="from" value="@f" required /></div><div><label>@L["Dy.PeriodTo"]</label><input type="date" name="to" value="@t" required /></div><div><label>@L["Dy.PerLitre"]</label><input name="perLitre" type="number" step="0.05" min="0.05" max="50" required /></div><div><label>@L["Dy.MinFat"]</label><input name="minFat" type="number" step="0.1" min="0" value="0" /></div></div><div class="quick" style="margin-top:8px"><button class="btn">@L["Common.Save"]</button></div></form>
+</div>
+<div style="margin-top:12px"><partial name="_Pie" model="@(new PieChart(L["Dy.Income"], new() { (L["Dy.SaleUnion"], Model.UnionSales), (L["Dy.Customers"], Model.CustomerSales), (L["Dy.SaleProduct"], Model.OtherSales) }))" /></div>
+<div class="card tablewrap" style="margin-top:12px"><h2>@L["Dy.Bills"]</h2><table><thead><tr><th>@L["Dy.Code"]</th><th>@L["Common.Name"]</th><th class="num">@L["Dy.Litres"]</th><th class="num">@L["Dy.MilkAmount"]</th><th class="num">@L["Dy.Opening"]</th><th class="num">@L["Dy.Cuts"]</th><th class="num">@L["Dy.Paid"]</th><th class="num">@L["Dy.Balance"]</th></tr></thead><tbody>
+@foreach (var b in Model.Bills.Paged(Context, "bills")) { <tr><td>@b.Member.Code</td><td><a href="/Dairy/Member/@b.Member.Id?from=@f&to=@t">@b.Member.Name</a></td><td class="num">@b.Litres.ToString("0.##")</td><td class="num">@b.MilkAmount.ToString("N0")</td><td class="num">@b.Opening.ToString("N0")</td><td class="num">@b.Cuts.ToString("N0")</td><td class="num">@b.Paid.ToString("N0")</td><td class="num">@b.Closing.ToString("N0")</td></tr> }
+</tbody></table></div><partial name="_Pager" model='"bills"' />
+<div class="card tablewrap" style="margin-top:12px"><h2>@L["Dy.Daily"]</h2><table><thead><tr><th>@L["Khata.Date"]</th><th class="num">☀</th><th class="num">🌙</th><th class="num">@L["Dy.AvgFat"]</th><th class="num">₹</th></tr></thead><tbody>
+@foreach (var d in Model.Days.Paged(Context, "days")) { <tr><td>@d.Date.ToString("dd-MM")</td><td class="num">@d.Morning.ToString("0.##")</td><td class="num">@d.Evening.ToString("0.##")</td><td class="num">@d.Fat.ToString("0.0#")</td><td class="num">@d.Amount.ToString("N0")</td></tr> }
+</tbody></table></div><partial name="_Pager" model='"days"' />

@@ -1,0 +1,15 @@
+@model List<DairyStatement>
+@{ ViewData["Title"] = L["Dy.Payouts"]; var inv = System.Globalization.CultureInfo.InvariantCulture; var f = ((DateTime)ViewBag.From).ToString("yyyy-MM-dd", inv); var t = ((DateTime)ViewBag.To).ToString("yyyy-MM-dd", inv);
+   var qr = (Dictionary<Guid, KrushiMitra.Web.Services.UpiPay>)ViewBag.Qr; }
+<div class="pagehead"><h1>@L["Dy.Payouts"]</h1></div>
+<partial name="_Nav" />
+<div class="quick" style="margin-bottom:12px"><form method="get" class="quick"><input type="date" name="from" value="@f" /><input type="date" name="to" value="@t" /><button class="btn alt">@L["Dy.Show"]</button></form><a class="btn alt" href="/Dairy/PayCsv?from=@f&to=@t">@L["Dy.BankList"]</a></div>
+<div class="card kpi"><div class="l">@L["Dy.ToPay"] (@Model.Count)</div><div class="v neg">₹@Model.Sum(DairyMath.Suggested).ToString("N0")</div></div>
+@if (!Model.Any()) { <div class="card empty" style="margin-top:12px">@L["Common.NoData"]</div> }
+else {
+<form method="post" asp-action="PayAll" class="card" style="margin-top:12px" id="payAll" data-confirm="@L["Dy.ConfirmPayAll"]">@Html.AntiForgeryToken()<input type="hidden" name="from" value="@f" /><input type="hidden" name="to" value="@t" />
+  <p>@L["Dy.PayAllHint"]</p><p><label><input type="checkbox" data-check-all /> @L["Dy.AllMembers"]</label></p>
+  @foreach (var b in Model) { <div class="quick" style="justify-content:space-between"><label><input type="checkbox" name="ids" value="@b.Member.Id" /> @b.Member.Code · @b.Member.Name</label><b>₹@DairyMath.Suggested(b).ToString("0.00")</b></div> <small style="color:var(--mut)">@b.Member.UpiId @b.Member.BankDetails</small> }
+  <div class="quick" style="margin-top:10px"><select name="mode"><option value="Cash">@L["Dy.Cash"]</option><option value="Upi">UPI</option><option value="Bank">@L["Dy.Bank"]</option></select><button class="btn">@L["Dy.RecordPaid"]</button></div></form>
+}
+@foreach (var b in Model.Where(b => qr.ContainsKey(b.Member.Id))) { <details class="card" style="margin-top:8px"><summary><b>UPI QR · @b.Member.Code @b.Member.Name</b></summary><partial name="_UpiQr" model="qr[b.Member.Id]" /></details> }

@@ -1,0 +1,11 @@
+@model KrushiMitra.Web.Controllers.VisitVm
+@{ ViewData["Title"] = L["Vw.Request"]; var vet = (VetProfile)ViewBag.Vet; }
+<div class="card"><h1><svg class="i" aria-hidden="true"><use href="/icons/lucide.svg#stethoscope"/></svg> @L["Vw.Request"]</h1><p><b>@vet.Name</b> · @vet.Village · <svg class="i" aria-hidden="true"><use href="/icons/lucide.svg#phone"/></svg> @vet.Phone</p>
+<form method="post" enctype="multipart/form-data">@Html.AntiForgeryToken() @await Html.PartialAsync("_Errors")<input type="hidden" asp-for="VetId" />
+<div class="formgrid"><div><label asp-for="Animal">@L["F.Species"]</label><select asp-for="Animal" asp-items="L.EnumList<Species>()"></select></div><div><label asp-for="PreferredDate">@L["Vw.When"]</label><input asp-for="PreferredDate" type="date" /></div><div><label asp-for="Phone">@L["Auth.Phone"] *</label><input asp-for="Phone" type="tel" /></div></div>
+<label asp-for="Problem">@L["Vw.Problem"] *</label><textarea asp-for="Problem" rows="3" maxlength="300"></textarea>
+<button type="button" class="btn sm alt" data-mic="Problem" hidden><svg class="i" aria-hidden="true"><use href="/icons/lucide.svg#mic"/></svg> @L["Vc.Speak"]</button>
+<label><svg class="i" aria-hidden="true"><use href="/icons/lucide.svg#camera"/></svg> @L["Vp.Photos"]</label><input type="file" name="Photo" accept="image/jpeg,image/png,image/webp" multiple />
+<p class="alert" style="margin-top:10px">@L["Vw.Urgent"]</p>
+<div class="quick"><button class="btn"><svg class="i" aria-hidden="true"><use href="/icons/lucide.svg#inbox"/></svg> @L["Vw.Send"]</button><a class="btn ghost" href="/Vets">@L["Common.Cancel"]</a></div></form></div>
+<script src="~/js/vetextra.js" asp-append-version="true"></script>

@@ -1,0 +1,10 @@
+@model KrushiMitra.Web.Controllers.FertVm
+@{ ViewData["Title"] = L["Nav.Fertilizer"]; }
+<div class="card"><h1>@L["Nav.Fertilizer"]</h1><form method="post">@Html.AntiForgeryToken() @await Html.PartialAsync("_Errors")<div class="formgrid">
+<div><label asp-for="CropId">@L["Crop.Crop"]</label><select asp-for="CropId" data-add="/Crops/Create">@foreach (var c in (List<Crop>)ViewBag.Crops) { <option value="@c.Id">@c.CropMaster.Local()</option> }<partial name="_ReadyCrops" /></select></div>
+<div><label asp-for="Date">@L["Common.Date"]</label><input asp-for="Date" type="date" /></div><div><label asp-for="Kind">@L["Fert.Kind"]</label><select asp-for="Kind" asp-items="L.EnumList<FertilizerKind>()"></select></div>
+<div><label asp-for="AreaAcres">@L["Farm.Area"]</label><input asp-for="AreaAcres" type="number" step="0.01" /></div>
+<div><label asp-for="InventoryItemId">@L["Inv.Item"]</label><select asp-for="InventoryItemId"><option value="">—</option>@foreach (var i in (List<InventoryItem>)ViewBag.Items) { <option value="@i.Id">@i.Name (@i.StockQuantity.ToString("0.##") @L.E(i.Unit))</option> }<partial name="_ReadyProducts" model="KrushiMitra.Domain.Common.InventoryCategory.Fertilizer" /></select></div>
+<div><label asp-for="Quantity">@L["Inv.Quantity"]</label><input asp-for="Quantity" type="number" step="0.01" /></div><div><label asp-for="LabourCost">@L["Spray.Labour"]</label><input asp-for="LabourCost" type="number" step="1" /></div></div>
+<label asp-for="Notes">@L["Common.Notes"]</label><textarea asp-for="Notes" rows="2"></textarea>
+<div class="quick" style="margin-top:14px"><button class="btn">@L["Common.Save"]</button><a class="btn ghost" href="/Fertilizer">@L["Common.Cancel"]</a></div></form></div>

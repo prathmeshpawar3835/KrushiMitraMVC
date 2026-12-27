@@ -1,0 +1,4 @@
+@model List<AuditLog>
+@{ ViewData["Title"] = L["Audit"]; }
+<h1><svg class="i" aria-hidden="true"><use href="/icons/lucide.svg#scroll-text"/></svg> @L["Audit log"]</h1><div class="card tablewrap"><table><thead><tr><th>@L["When (UTC)"]</th><th>@L["Entity"]</th><th>@L["Action"]</th><th>@L["User"]</th></tr></thead><tbody>
+@foreach (var a in Model.Paged(Context)) { <tr><td>@a.CreatedAtUtc.ToString("dd-MM HH:mm:ss")</td><td>@(L["Ent." + a.EntityName] is { ResourceNotFound: false } en ? en.Value : a.EntityName)</td><td>@L.E(a.Action)</td><td>@a.UserId</td></tr> }</tbody></table></div><partial name="_Pager" model='"page"' />

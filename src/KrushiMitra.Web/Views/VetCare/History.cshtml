@@ -1,0 +1,9 @@
+@model List<KrushiMitra.Web.Controllers.HistoryRow>
+@{ ViewData["Title"] = L["Vc.History"]; var q = ViewBag.Q as string; var ai = (List<VetInsemination>)ViewBag.Ai; }
+<div class="pagehead"><h1><svg class="i" aria-hidden="true"><use href="/icons/lucide.svg#book-open"/></svg> @L["Vc.History"]</h1></div>
+<form method="get" class="quick" style="margin-bottom:12px"><input name="q" value="@q" placeholder="@L["Vc.HistoryHint"]" style="max-width:320px" /><button class="btn alt"><svg class="i" aria-hidden="true"><use href="/icons/lucide.svg#search"/></svg></button></form>
+@if (!string.IsNullOrEmpty(q) && !Model.Any() && !ai.Any()) { <div class="card empty">@L["Common.NoData"]</div> }
+@foreach (var r in Model.Paged(Context)) { <a class="card" style="display:block;margin-bottom:8px;color:inherit" href="/VetWork/Bill/@r.Case.Id"><b>@r.Case.Date.ToString("dd-MM-yyyy") · @r.Case.Disease</b>
+  <div>@r.Case.FarmerName · @L.E(r.Case.Animal) @r.Case.AnimalTag</div>@if (!string.IsNullOrEmpty(r.Case.Treatment)) { <div>@r.Case.Treatment</div> }
+  <div style="color:var(--mut)"><svg class="i" aria-hidden="true"><use href="/icons/lucide.svg#pill"/></svg> @string.Join(", ", r.Medicines.Select(m => $"{m.Name} × {m.Quantity:0.##}"))</div></a> }<partial name="_Pager" model='"page"' />
+@foreach (var x in ai.Paged(Context, "ai")) { <div class="card" style="margin-bottom:8px"><svg class="i" aria-hidden="true"><use href="/icons/lucide.svg#dna"/></svg> <b>@x.Date.ToString("dd-MM-yyyy") · @L["Vc.Ai"]</b><div>@x.FarmerName · @L.E(x.Animal) @x.AnimalTag · @L["Vc.R." + x.Result]</div></div> }<partial name="_Pager" model='"ai"' />

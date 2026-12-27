@@ -1,0 +1,5 @@
+@model List<Consultation>
+@{ ViewData["Title"] = L["Consultations"]; var rec = (List<Consultation>)ViewBag.Received; }
+<h1>@L["Consultations"]</h1>@await Html.PartialAsync("_Msg")
+@foreach (var (t, list, exp) in new[] { (L["Asked by me"].Value, Model, false), (L["Received"].Value, rec, true) }) { <h2 style="margin-top:12px">@t</h2>@if (!list.Any()) { <div class="card empty">@L["Common.NoData"]</div> } else {
+<div class="card tablewrap"><table><tbody>@foreach (var c in list.Paged(Context)) { <tr><td><a href="/Experts/Thread/@c.Id"><b>@c.Subject</b></a><div style="font-size:12px;color:var(--mut)">@(exp ? c.FarmerName : c.ExpertName) · @c.CreatedAtUtc.ToString("dd-MM-yyyy")</div></td><td><span class="badge">@L.E(c.Status)</span></td></tr> }</tbody></table></div><partial name="_Pager" model='"page"' /> } }

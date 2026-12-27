@@ -1,0 +1,5 @@
+@model (Guid Id, int Count)
+@if (Model.Count > 0)
+{
+  <div class="quick" style="margin-top:6px">@for (var n = 0; n < Model.Count; n++) { <a href="/Visits/Photo/@Model.Id?n=@n" target="_blank"><img src="/Visits/Photo/@Model.Id?n=@n" alt="" loading="lazy" style="width:96px;height:96px;object-fit:cover;border-radius:10px" /></a> }</div>
+}

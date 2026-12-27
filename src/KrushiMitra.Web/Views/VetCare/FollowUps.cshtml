@@ -1,0 +1,8 @@
+@model List<VetFollowUp>
+@{ ViewData["Title"] = L["Vc.FollowUps"]; var today = KrushiMitra.Web.Services.IndiaTime.Now.Date; }
+<div class="pagehead"><h1><svg class="i" aria-hidden="true"><use href="/icons/lucide.svg#calendar"/></svg> @L["Vc.FollowUps"]</h1><a class="btn" href="/VetWork/Create"><svg class="i" aria-hidden="true"><use href="/icons/lucide.svg#plus"/></svg> @L["Vw.NewBill"]</a></div>
+<p style="color:var(--mut)">@L["Vc.FollowNote"]</p>
+@if (!Model.Any()) { <div class="card empty">@L["Common.NoData"]</div> }
+@foreach (var x in Model.Paged(Context)) { <div class="card" style="margin-bottom:8px"><div class="pagehead"><b>@x.Date.ToString("dd-MM-yyyy") · @x.FarmerName</b><span class="badge">@(x.Done ? L["Vw.Status.Done"] : x.Date < today ? L["Vc.Overdue"] : L["Vw.Status.Requested"])</span></div>
+  <div>@L.E(x.Animal) @x.AnimalTag · @x.Purpose · @x.Village</div>
+  @if (!x.Done) { <div class="quick" style="margin-top:8px">@if (!string.IsNullOrEmpty(x.FarmerPhone)) { <a class="btn sm alt" href="tel:@x.FarmerPhone"><svg class="i" aria-hidden="true"><use href="/icons/lucide.svg#phone"/></svg> @x.FarmerPhone</a> }<form asp-action="FollowUpDone" asp-route-id="@x.Id" method="post">@Html.AntiForgeryToken()<button class="btn sm"><svg class="i" aria-hidden="true"><use href="/icons/lucide.svg#circle-check"/></svg> @L["Vw.Status.Done"]</button></form></div> } </div> }<partial name="_Pager" model='"page"' />

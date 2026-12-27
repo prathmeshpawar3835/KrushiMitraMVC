@@ -1,0 +1,12 @@
+@model DairyMember
+@{ ViewData["Title"] = L["Dy.Card"]; }
+<div class="pagehead"><h1>@L["Dy.Card"]</h1></div>
+<partial name="_Nav" />
+<div class="quick" style="margin-bottom:12px"><button type="button" class="btn" data-print>@L["Dy.Print"]</button><a class="btn alt" href="/Dairy/Member/@Model.Id">← @Model.Name</a></div>
+<div class="card" style="max-width:320px;text-align:center">
+  <b>@ViewBag.Dairy</b>
+  <img src="@ViewBag.Qr" alt="QR @Model.Code" width="160" height="160" style="display:block;margin:8px auto" />
+  <h2>@Model.Code · @Model.Name</h2>
+  <div>@L["Dy.LinkCode"]: <b style="font-size:1.4rem;letter-spacing:3px">@Model.LinkCode</b></div>
+  <small>@L["Dy.LinkHint"]</small>
+</div>

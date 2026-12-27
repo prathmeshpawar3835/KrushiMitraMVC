@@ -1,0 +1,31 @@
+@model KrushiMitra.Web.Services.PieChart
+@using System.Globalization
+@{
+    var slices = Model.Slices(L["Ch.Other"]); var total = slices.Sum(s => s.Value); var inr = new CultureInfo("en-IN");
+    string V(decimal v) => (Model.Money ? "₹" : "") + v.ToString("N0", inr);
+    string N(decimal v) => v.ToString("0.###", CultureInfo.InvariantCulture);
+    var start = 0m;
+}
+<div class="card chart">
+  <h2>@Model.Title</h2>
+  @if (total <= 0) { <div class="empty"><div class="big"><svg class="i" aria-hidden="true"><use href="/icons/lucide.svg#chart-pie"/></svg></div>@L["Common.NoData"]</div> }
+  else {
+    <div class="pie">
+      <svg viewBox="0 0 42 42" role="img" aria-label="@Model.Title">
+        <circle class="pie-track" cx="21" cy="21" r="15.9155" />
+        @for (var i = 0; i < slices.Count; i++)
+        {
+            var share = slices[i].Value * 100 / total; var gap = slices.Count > 1 ? Math.Min(0.6m, share / 2) : 0m;
+            <circle class="slice s@(i + 1)" data-i="@i" cx="21" cy="21" r="15.9155" stroke-dasharray="@N(share - gap) @N(100 - share + gap)" stroke-dashoffset="@N(25 - start)" style="animation-delay:@(i * 120)ms">
+              <title>@slices[i].Label: @V(slices[i].Value) (@share.ToString("0", inr)%)</title>
+            </circle>
+            start += share;
+        }
+        <text x="21" y="22.6" text-anchor="middle" class="pie-total">@V(total)</text>
+      </svg>
+      <table class="legend"><tbody>
+        @for (var i = 0; i < slices.Count; i++) { <tr data-i="@i"><td><i class="s@(i + 1)"></i>@slices[i].Label</td><td class="num">@V(slices[i].Value)</td><td class="num">@((slices[i].Value * 100 / total).ToString("0", inr))%</td></tr> }
+      </tbody></table>
+    </div>
+  }
+</div>

@@ -1,0 +1,14 @@
+@model VetPayment
+@{ ViewData["Title"] = L["Vp.Receipt"]; var vet = ViewBag.Vet as VetProfile; }
+<div class="card">
+  <div class="pagehead"><h1><svg class="i" aria-hidden="true"><use href="/icons/lucide.svg#receipt-indian-rupee"/></svg> @L["Vp.Receipt"]</h1><div class="end">@Model.Id.ToString("N")[..8].ToUpperInvariant()<br />@Model.Date.ToString("dd-MM-yyyy")</div></div>
+  <div class="tablewrap"><table><tbody>
+    <tr><td>@L["Vw.Farmer"]</td><td><b>@Model.FarmerName</b> @Model.FarmerPhone</td></tr>
+    <tr><td>@L["Enum.Doctor"]</td><td><b>@vet?.Name</b> @vet?.Phone</td></tr>
+    <tr><td>@L["Vp.Amount"]</td><td><b>₹@Model.Amount.ToString("N0")</b></td></tr>
+    <tr><td>@L["Vp.Mode"]</td><td>@L["Vp." + Model.Mode]</td></tr>
+    @if (Model.Note != null) { <tr><td>@L["Vd.For"]</td><td>@Model.Note</td></tr> }
+    <tr><td>@L["Common.Status"]</td><td><span class="badge @(Model.Status == VetPaymentStatus.Received ? "" : "low")">@L["Vp.S." + Model.Status]</span></td></tr>
+  </tbody></table></div>
+  <button type="button" class="btn" style="margin-top:12px" data-print><svg class="i" aria-hidden="true"><use href="/icons/lucide.svg#scroll-text"/></svg> @L["Vw.Print"]</button>
+</div>

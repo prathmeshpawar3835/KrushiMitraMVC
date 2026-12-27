@@ -1,0 +1,9 @@
+@model KrushiMitra.Web.Controllers.CalendarPage
+@{ ViewData["Title"] = L["Cal.Title"]; var culture = System.Globalization.CultureInfo.CurrentUICulture; }
+<div class="pagehead"><h1>@L["Cal.Title"] — @Model.Month.ToString("MMMM yyyy", culture)</h1><div class="quick">
+<a class="btn alt" href="/VetCalendar?month=@Model.Month.AddMonths(-1).ToString("yyyy-MM", System.Globalization.CultureInfo.InvariantCulture)" aria-label="‹">‹</a><a class="btn alt" href="/VetCalendar?month=@Model.Month.AddMonths(1).ToString("yyyy-MM", System.Globalization.CultureInfo.InvariantCulture)" aria-label="›">›</a></div></div>
+<div class="cal">
+@foreach (var i in Enumerable.Range(0, 7)) { <b>@culture.DateTimeFormat.AbbreviatedDayNames[i]</b> }
+@foreach (var i in Enumerable.Range(0, (int)Model.Month.DayOfWeek)) { <div class="idle"></div> }
+@foreach (var d in Model.Days) { <div class="@(d.Items.Count == 0 ? "idle" : "") @(d.Date == KrushiMitra.Web.Services.IndiaTime.Now.Date ? "today" : "")"><strong>@d.Date.Day</strong>@foreach (var (text, url) in d.Items) { <a href="@url" title="@text">@text</a> }</div> }
+</div>

@@ -1,0 +1,11 @@
+@model List<ProduceListing>
+@{ ViewData["Title"] = L["Nav.Marketplace"]; var ratings = (Dictionary<Guid, double>)ViewBag.Ratings; }
+<div class="pagehead"><h1><svg class="i" aria-hidden="true"><use href="/icons/lucide.svg#handshake"/></svg> @L["Nav.Marketplace"]</h1><div class="quick"><a class="btn alt" href="/Marketplace/Orders">@L["Orders"]</a><a class="btn alt" href="/Marketplace/Offers">@L["Offers"]</a>@if (Me.HasPermission(Modules2.Marketplace, "Add")) { <a class="btn alt" href="/Marketplace/Mine">@L["My listings"]</a><a class="btn" href="/Marketplace/Create"><svg class="i" aria-hidden="true"><use href="/icons/lucide.svg#plus"/></svg> @L["Common.Add"]</a> }</div></div>
+@await Html.PartialAsync("_Msg")
+<form method="get" class="quick" style="margin-bottom:12px"><input name="q" value="@ViewBag.Q" placeholder="@L["Crop"]" style="width:180px" /><input name="district" value="@ViewBag.District" placeholder="@L["District"]" style="width:160px" /><button class="btn alt"><svg class="i" aria-hidden="true"><use href="/icons/lucide.svg#search"/></svg></button></form>
+@if (!Model.Any()) { <div class="card empty"><div class="big"><svg class="i" aria-hidden="true"><use href="/icons/lucide.svg#handshake"/></svg></div>@L["Common.NoData"]</div> }
+<div class="grid g2">@foreach (var l in Model.Paged(Context)) { <div class="card"><div class="pagehead"><h2>@l.Crop @l.Variety</h2><span class="badge">@l.Grade</span></div>
+ <div class="kpi"><div class="v">₹@l.ExpectedPricePerKg.ToString("N2") <small style="font-size:13px;color:var(--mut)">@L["/kg"]</small></div></div>
+ <div style="color:var(--mut)">@l.QuantityKg.ToString("N0") @L["kg"] · @l.Village @l.District @(l.HarvestDate != null ? "· harvest " + l.HarvestDate.Value.ToString("dd-MM-yyyy") : "")</div>
+ <div style="color:var(--mut)"><svg class="i" aria-hidden="true"><use href="/icons/lucide.svg#users"/></svg> @l.SellerName @(ratings.TryGetValue(l.TenantId, out var r) ? "· ⭐ " + r.ToString("0.0") : "") · @l.Delivery</div>
+ @if (l.TenantId != Me.TenantId && Me.HasPermission(Modules2.Marketplace, "Add")) { <a class="btn sm" style="margin-top:8px" href="/Marketplace/MakeOffer/@l.Id"><svg class="i" aria-hidden="true"><use href="/icons/lucide.svg#messages-square"/></svg> @L["Make offer"]</a> } </div> }</div><partial name="_Pager" model='"page"' />

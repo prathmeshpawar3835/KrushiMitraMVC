@@ -1,0 +1,8 @@
+@model KrushiMitra.Web.Controllers.ChatPage
+@{ ViewData["Title"] = L["Tc.Chat"]; }
+<div class="pagehead"><h1>@L["Tc.Chat"] — @Model.Crop</h1><a class="btn ghost" href="/Marketplace/Offers">← @L["Offers"]</a></div>
+<div class="card"><p style="color:var(--mut)">@Model.Offer.BuyerName · @Model.Offer.QuantityKg.ToString("N0") @L["kg"] × ₹@Model.Offer.PricePerKg.ToString("N2")</p>
+<div class="chat-log" style="max-height:50vh">@if (!Model.Messages.Any()) { <div class="empty">@L["Common.NoData"]</div> }
+@foreach (var m in Model.Messages) { <div class="msg @(m.FromTenantId == Model.Mine ? "me" : "bot")"><small><b>@m.FromName</b> · @KrushiMitra.Web.Services.IndiaTime.FromUtc(m.CreatedAtUtc).ToString("dd-MM HH:mm")</small>
+@m.Text</div> }</div>
+<form method="post" class="quick" style="margin-top:10px;flex-wrap:nowrap">@Html.AntiForgeryToken()<input name="text" maxlength="500" required autocomplete="off" /><button class="btn">@L["Tc.Send"]</button></form></div>

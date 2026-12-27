@@ -1,0 +1,19 @@
+@model List<KrushiMitra.Web.Controllers.PartyRow>
+@{ ViewData["Title"] = L["Nav.Khata"]; }
+<div class="pagehead"><h1><svg class="i" aria-hidden="true"><use href="/icons/lucide.svg#notebook-tabs"/></svg> @L["Nav.Khata"]</h1>@if (Me.HasPermission(Modules2.Vets, "Manage")) { <div class="quick"><a class="btn alt" href="/OpeningDues">@L["Od.Title"]</a></div> }</div><div class="card banner"><img src="~/img/ledger.svg" asp-append-version="true" alt="" width="220" height="130" /><p>@L["Khata.About"]</p></div>
+@await Html.PartialAsync("_Msg")@if (TempData["Err"] is string e) { <div class="alert err pop">@L[e]</div> }
+<div class="grid g2"><div class="card kpi"><div class="l">@L["Khata.ToReceive"]</div><div class="v pos">₹@(((decimal)ViewBag.Receive).ToString("N0"))</div></div><div class="card kpi"><div class="l">@L["Khata.ToPay"]</div><div class="v neg">₹@(((decimal)ViewBag.Pay).ToString("N0"))</div></div></div>
+<div class="grid g2" style="margin-top:12px">
+  <partial name="_Pie" model="@(new PieChart(L["Nav.Khata"], new() { (L["Khata.ToReceive"], (decimal)ViewBag.Receive), (L["Khata.ToPay"], (decimal)ViewBag.Pay) }))" />
+  <partial name="_Pie" model="@(new PieChart(L["Khata.ToReceive"], Model.Where(r => r.Balance > 0).Select(r => (r.Party.Name, r.Balance)).ToList()))" />
+</div>
+@if (Me.HasPermission(Modules2.Khata, "Add")) {
+<form asp-action="Speak" method="post" class="card" style="margin-top:12px">@Html.AntiForgeryToken()<label><svg class="i" aria-hidden="true"><use href="/icons/lucide.svg#mic"/></svg> @L["Khata.Speak"]</label><input id="voicetext" name="text" maxlength="300" required placeholder="@L["Khata.SpeakHint"]" /><div class="quick" style="margin-top:8px"><button type="button" class="btn alt" id="mic" hidden><svg class="i" aria-hidden="true"><use href="/icons/lucide.svg#mic"/></svg> @L["Khata.Mic"]</button><button class="btn">@L["Khata.Understand"]</button></div></form>
+<details class="card" style="margin-top:12px"><summary><b><svg class="i" aria-hidden="true"><use href="/icons/lucide.svg#plus"/></svg> @L["Khata.NewParty"]</b></summary><form asp-action="AddParty" method="post">@Html.AntiForgeryToken()<div class="formgrid">
+<div><label>@L["Common.Name"]</label><input name="Name" required maxlength="80" /></div><div><label>@L["Auth.Phone"]</label><input name="Phone" type="tel" maxlength="15" /></div>
+<div><label>@L["Khata.Kind"]</label><select name="Kind">@foreach (var k in Enum.GetValues<PartyKind>()) { <option value="@k">@L["Khata.Kind" + k]</option> }</select></div><div><label>@L["Auth.Village"]</label><input name="Village" maxlength="80" /></div></div><div class="quick" style="margin-top:8px"><button class="btn">@L["Common.Save"]</button></div></form></details> }
+<form method="get" class="quick" style="margin:12px 0"><input name="q" value="@ViewBag.Q" placeholder="@L["Khata.Search"]" style="max-width:260px" /><button class="btn alt"><svg class="i" aria-hidden="true"><use href="/icons/lucide.svg#search"/></svg></button></form>
+@if (!Model.Any()) { <div class="card empty"><div class="big"><svg class="i" aria-hidden="true"><use href="/icons/lucide.svg#notebook-tabs"/></svg></div>@L["Common.NoData"]</div> }
+@foreach (var r in Model.Paged(Context)) { <a href="/Khata/Party/@r.Party.Id" class="card" style="display:flex;justify-content:space-between;gap:10px;margin-bottom:8px;color:inherit"><span><b>@r.Party.Name</b><br /><small style="color:var(--mut)">@L["Khata.Kind" + r.Party.Kind] @r.Party.Village @(r.Party.DueDate != null && r.Balance > 0 ? "· " + r.Party.DueDate.Value.ToString("dd-MM-yyyy") : "")</small></span>
+ <span style="text-align:right"><b class="@(r.Balance >= 0 ? "pos" : "neg")">₹@Math.Abs(r.Balance).ToString("N0")</b><br /><small style="color:var(--mut)">@(r.Balance > 0 ? L["Khata.ToReceive"] : r.Balance < 0 ? L["Khata.ToPay"] : L["Khata.Settled"])</small></span></a> }<partial name="_Pager" model='"page"' />
+<script src="~/js/voice.js"></script>

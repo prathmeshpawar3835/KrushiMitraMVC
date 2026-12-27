@@ -1,0 +1,19 @@
+@model KrushiMitra.Web.Controllers.CaseVm
+@{ ViewData["Title"] = L["Qb.Title"]; }
+<div class="card"><div class="pagehead"><h1><svg class="i" aria-hidden="true"><use href="/icons/lucide.svg#receipt-indian-rupee"/></svg> @L["Qb.Title"]</h1><a class="btn ghost" href="/VetWork/Create">@L["Qb.Full"]</a></div>
+<form method="post" id="caseForm" autocomplete="off">@Html.AntiForgeryToken() @await Html.PartialAsync("_Errors")
+<partial name="_Customer" />
+<div class="formgrid"><div><label asp-for="FarmerName">@L["Common.Name"] *</label><input asp-for="FarmerName" required /></div>
+<div><label asp-for="FarmerPhone">@L["Auth.Phone"]</label><input asp-for="FarmerPhone" type="tel" /></div><div><label asp-for="Animal">@L["F.Species"]</label><select asp-for="Animal" asp-items="L.EnumList<Species>()"></select></div></div>
+<input type="hidden" asp-for="Village" /><input type="hidden" name="Date" value="@KrushiMitra.Web.Services.IndiaTime.Now.ToString("yyyy-MM-dd")" /><input type="hidden" name="ToKhata" value="true" />
+<label asp-for="Disease">@L["Vw.Disease"] *</label><input asp-for="Disease" required />
+<div class="quick" style="margin-top:6px">@foreach (var d in ((List<string>)ViewBag.Diseases).Concat(Enumerable.Range(1, 6).Select(i => L["Vw.D" + i].Value)).Distinct().Take(8)) { <button type="button" class="chip" data-fill="Disease">@d</button> }</div>
+<label style="margin-top:12px">@L["Vw.MedicinesUsed"]</label>
+<partial name="_MedLines" model="Model" />
+<div class="formgrid" style="margin-top:12px"><div><label asp-for="VisitFee">@L["Vet.Fee"] ₹</label><input asp-for="VisitFee" type="number" min="0" step="0.01" /></div><div><label asp-for="Paid">@L["Vw.PaidNow"] ₹</label><input asp-for="Paid" type="number" min="0" step="0.01" />
+<div class="quick" style="margin-top:6px"><button type="button" class="chip" data-paid="all">@L["Qb.PaidAll"]</button><button type="button" class="chip" data-paid="none">@L["Qb.Credit"]</button></div></div></div>
+<div class="total">@L["Vw.Total"]: <b id="total">₹0</b> · @L["Vw.Balance"]: <b id="balance">₹0</b></div>
+<button class="btn" style="width:100%;margin-top:12px"><svg class="i" aria-hidden="true"><use href="/icons/lucide.svg#circle-check"/></svg> @L["Qb.Save"]</button></form></div>
+<script src="~/js/medsearch.js" asp-append-version="true"></script>
+<script src="~/js/vet.js" asp-append-version="true"></script>
+<script src="~/js/quickbill.js" asp-append-version="true"></script>

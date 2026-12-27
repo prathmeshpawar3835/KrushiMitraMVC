@@ -1,0 +1,5 @@
+@model string
+@{ var lang = System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName; }
+<form asp-controller="Home" asp-action="SetLanguage" method="post" class="auth-lang"><input type="hidden" name="returnUrl" value="@Model" />
+  @foreach (var c in new[] { ("mr", "मराठी"), ("hi", "हिंदी"), ("en", "English") }) { <button name="culture" value="@c.Item1" class="chip @(lang == c.Item1 ? "on" : "")">@c.Item2</button> }
+</form>

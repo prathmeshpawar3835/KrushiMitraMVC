@@ -1,0 +1,6 @@
+@model KrushiMitra.Web.Controllers.DairyHistory
+@{ ViewData["Title"] = Model.Title; }
+<div class="pagehead"><h1>@Model.Title · @L["Dy.History"]</h1></div>
+<partial name="_Nav" />
+<div class="quick" style="margin-bottom:12px"><a class="btn alt" href="/Dairy/Member/@Model.Member">← @Model.Title</a></div>
+<partial name="_DairyHistory" model="Model" />

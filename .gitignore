@@ -1,0 +1,10 @@
+bin/
+obj/
+*.db
+*.db-shm
+*.db-wal
+run.log
+.vs/
+appsettings.Production.json
+.env
+**/App_Data/uploads/

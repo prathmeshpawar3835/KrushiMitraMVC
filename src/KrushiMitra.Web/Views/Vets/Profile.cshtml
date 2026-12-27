@@ -1,0 +1,15 @@
+@model KrushiMitra.Web.Controllers.VetVm
+@{ ViewData["Title"] = L["Vet.Profile"]; }
+<div class="card"><h1><svg class="i" aria-hidden="true"><use href="/icons/lucide.svg#id-card"/></svg> @L["Vet.Profile"]</h1><p class="alert">@L["Vet.ProfileNote"]</p>
+<form method="post">@Html.AntiForgeryToken() @await Html.PartialAsync("_Errors")
+<div class="formgrid">
+<div><label asp-for="Name">@L["Common.Name"] *</label><input asp-for="Name" /></div><div><label asp-for="Phone">@L["Auth.Phone"] *</label><input asp-for="Phone" type="tel" /></div>
+<div><label asp-for="Qualification">@L["Vet.Qualification"] *</label><input asp-for="Qualification" placeholder="@L["B.V.Sc. & A.H."]" /></div><div><label asp-for="RegistrationNumber">@L["Vet.RegNo"] *</label><input asp-for="RegistrationNumber" /></div>
+<div><label asp-for="ClinicName">@L["Vet.Clinic"]</label><input asp-for="ClinicName" /></div><div><label asp-for="Address">@L["Vet.Address"]</label><input asp-for="Address" /></div>
+<div><label asp-for="Village">@L["Auth.Village"] *</label><input asp-for="Village" /></div><div><label asp-for="Taluka">@L["Auth.Taluka"] *</label><input asp-for="Taluka" /></div><div><label asp-for="District">@L["Auth.District"] *</label><input asp-for="District" /></div>
+<div><label asp-for="UpiId">@L["Upi.Id"]</label><input asp-for="UpiId" placeholder="name@bank" autocomplete="off" /></div>
+<div><label asp-for="Timings">@L["Vet.Timings"]</label><input asp-for="Timings" /></div><div><label asp-for="VisitFee">@L["Vet.Fee"] ₹</label><input asp-for="VisitFee" type="number" min="0" /></div></div>
+<label asp-for="Services">@L["Vet.Services"]</label><textarea asp-for="Services" rows="2"></textarea>
+<label style="display:flex;gap:8px;align-items:center"><input type="checkbox" asp-for="HomeVisit" value="true" style="width:auto" />@L["Vet.HomeVisit"]</label>
+<label style="display:flex;gap:8px;align-items:center"><input type="checkbox" asp-for="IsListed" value="true" style="width:auto" />@L["Vet.Consent"]</label>
+<div class="quick" style="margin-top:12px"><button class="btn">@L["Common.Save"]</button></div></form></div>

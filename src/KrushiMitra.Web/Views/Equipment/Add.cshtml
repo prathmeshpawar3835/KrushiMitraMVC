@@ -1,0 +1,6 @@
+@model KrushiMitra.Web.Controllers.EquipVm
+@{ ViewData["Title"] = L["Equipment"]; }
+<div class="card"><h1>@L["Equipment"]</h1><form method="post">@Html.AntiForgeryToken() @await Html.PartialAsync("_Errors")<div class="formgrid">
+<div><label asp-for="Kind">@L["Type"]</label><select asp-for="Kind" asp-items="L.EnumList<EquipmentKind>()"></select></div><div><label asp-for="Title">@L["Common.Name"]</label><input asp-for="Title" /></div><div><label asp-for="ServiceArea">@L["Service area"]</label><input asp-for="ServiceArea" /></div>
+<div><label asp-for="RatePerHour">@L["₹ / hour"]</label><input asp-for="RatePerHour" type="number" step="1" /></div><div><label asp-for="RatePerDay">@L["₹ / day"]</label><input asp-for="RatePerDay" type="number" step="1" /></div><div><label style="display:flex;gap:8px;margin-top:34px"><input type="checkbox" asp-for="IsRegulated" value="true" style="width:auto" /> @L["Regulated service"]</label></div></div>
+<label asp-for="Description">@L["Common.Notes"]</label><textarea asp-for="Description" rows="2"></textarea><div class="quick" style="margin-top:12px"><button class="btn">@L["Common.Save"]</button><a class="btn ghost" href="/Equipment/My">@L["Common.Cancel"]</a></div></form></div>

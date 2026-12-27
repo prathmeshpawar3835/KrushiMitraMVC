@@ -1,0 +1,14 @@
+@model KrushiMitra.Web.Controllers.FarmVm
+@{ ViewData["Title"] = L["Nav.Farms"]; }
+<div class="card"><h1>@L["Nav.Farms"]</h1><form method="post">@Html.AntiForgeryToken() @await Html.PartialAsync("_Errors")
+<div class="formgrid">
+<div><label asp-for="Name">@L["Common.Name"]</label><input asp-for="Name" /><span asp-validation-for="Name" class="text-danger"></span></div>
+<div><label asp-for="SurveyNumber">@L["Farm.SurveyNo"]</label><input asp-for="SurveyNumber" /></div>
+<div><label asp-for="AreaAcres">@L["Farm.Area"]</label><input asp-for="AreaAcres" type="number" step="0.01" /><span asp-validation-for="AreaAcres" class="text-danger"></span></div>
+<div><label asp-for="Ownership">@L["Ownership"]</label><select asp-for="Ownership" asp-items="L.EnumList<LandOwnership>()"></select></div>
+<div><label asp-for="Village">@L["Auth.Village"]</label><input asp-for="Village" /></div><div><label asp-for="Taluka">@L["Auth.Taluka"]</label><input asp-for="Taluka" /></div><div><label asp-for="District">@L["Auth.District"]</label><input asp-for="District" /></div>
+<div><label asp-for="SoilType">@L["Farm.Soil"]</label><input asp-for="SoilType" list="rl-soil" /></div><div><label asp-for="IrrigationSource">@L["Farm.Irrigation"]</label><input asp-for="IrrigationSource" list="rl-water" /></div>
+<div><label asp-for="AnnualBudget">@L["Farm.Budget"]</label><input asp-for="AnnualBudget" type="number" step="1" /></div></div>
+<div class="quick" style="margin-top:14px"><button class="btn">@L["Common.Save"]</button><a class="btn ghost" href="/Farms">@L["Common.Cancel"]</a></div></form></div>
+<partial name="_List" model='"rl-soil"' />
+<partial name="_List" model='"rl-water"' />

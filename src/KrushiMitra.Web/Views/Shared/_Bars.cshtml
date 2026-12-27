@@ -1,0 +1,17 @@
+@model KrushiMitra.Web.Services.BarChart
+@using System.Globalization
+@{
+    var inr = new CultureInfo("en-IN"); string V(decimal v) => (Model.Money ? "₹" : "") + v.ToString("N0", inr);
+    var max = Math.Max(1, Model.Items.Count == 0 ? 1 : Model.Items.Max(m => Math.Max(m.A, m.B)));
+}
+<div class="card chart">
+  <h2>@Model.Title</h2>
+  <div class="bars">
+    @foreach (var m in Model.Items) {
+      <div class="bar"><div class="pair"><i data-pct="@((int)(m.A * 100 / max))" style="height:0" title="@m.Label · @Model.First: @V(m.A)"></i>@if (Model.Second != null) { <i class="b" data-pct="@((int)(m.B * 100 / max))" style="height:0" title="@m.Label · @Model.Second: @V(m.B)"></i> }</div>@m.Label</div> }
+  </div>
+  <div class="keys"><span><i class="s1"></i>@Model.First</span>@if (Model.Second != null) { <span><i class="s2"></i>@Model.Second</span> }</div>
+  <details><summary>@L["Ch.Table"]</summary><table><tbody>
+    @foreach (var m in Model.Items) { <tr><td>@m.Label</td><td class="num">@V(m.A)</td>@if (Model.Second != null) { <td class="num">@V(m.B)</td> }</tr> }
+  </tbody></table></details>
+</div>

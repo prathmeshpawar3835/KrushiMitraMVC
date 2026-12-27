@@ -1,0 +1,7 @@
+@model KrushiMitra.Web.Controllers.WorkerVm
+@{ ViewData["Title"] = L["Labour.AddWorker"]; }
+<div class="card"><h1>@L["Labour.AddWorker"]</h1><form method="post">@Html.AntiForgeryToken() @await Html.PartialAsync("_Errors")<div class="formgrid">
+<div><label asp-for="Name">@L["Common.Name"]</label><input asp-for="Name" /></div><div><label asp-for="Phone">@L["Auth.Phone"]</label><input asp-for="Phone" type="tel" /></div>
+<div><label asp-for="WageType">@L["Labour.WageType"]</label><select asp-for="WageType" asp-items="L.EnumList<WageType>()"></select></div><div><label asp-for="Rate">@L["Labour.Rate"]</label><input asp-for="Rate" type="number" step="1" /></div>
+<div><label asp-for="OvertimeRate">@L["Labour.Overtime"] ₹/h</label><input asp-for="OvertimeRate" type="number" step="1" /></div><div><label style="display:flex;gap:8px;align-items:center;margin-top:34px"><input type="checkbox" asp-for="IsPermanent" value="true" style="width:auto" /> @L["Permanent"]</label></div></div>
+<div class="quick" style="margin-top:14px"><button class="btn">@L["Common.Save"]</button><a class="btn ghost" href="/Labour">@L["Common.Cancel"]</a></div></form></div>

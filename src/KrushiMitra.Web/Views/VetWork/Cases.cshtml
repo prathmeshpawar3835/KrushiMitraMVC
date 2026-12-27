@@ -1,0 +1,6 @@
+@model List<VetCase>
+@{ ViewData["Title"] = L["Vw.Bills"]; }
+<div class="pagehead"><h1><svg class="i" aria-hidden="true"><use href="/icons/lucide.svg#receipt-indian-rupee"/></svg> @L["Vw.Bills"]</h1><a class="btn" href="/VetWork/Create"><svg class="i" aria-hidden="true"><use href="/icons/lucide.svg#plus"/></svg> @L["Vw.NewBill"]</a></div>
+<form method="get" class="quick" style="margin-bottom:12px"><input name="q" value="@ViewBag.Q" placeholder="@L["Vw.Search"]" style="max-width:280px" /><button class="btn alt"><svg class="i" aria-hidden="true"><use href="/icons/lucide.svg#search"/></svg></button></form>
+@if (!Model.Any()) { <div class="card empty"><div class="big"><svg class="i" aria-hidden="true"><use href="/icons/lucide.svg#receipt-indian-rupee"/></svg></div>@L["Common.NoData"]</div> }
+@foreach (var c in Model.Paged(Context)) { <a class="card row" href="/VetWork/Bill/@c.Id"><span><b>@c.FarmerName</b> <small>@c.Village</small><br /><small>@c.Date.ToString("dd-MM-yyyy") · @L.E(c.Animal) · @c.Disease</small></span><span class="end"><b>₹@c.Total.ToString("N0")</b><br /><small class="@(c.Total > c.Paid ? "neg" : "pos")">@(c.Total > c.Paid ? L["Vw.Balance"].Value + " ₹" + (c.Total - c.Paid).ToString("N0") : L["Vw.PaidFull"].Value)</small></span></a> }<partial name="_Pager" model='"page"' />

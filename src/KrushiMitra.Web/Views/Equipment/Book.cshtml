@@ -1,0 +1,6 @@
+@model KrushiMitra.Web.Controllers.BookVm
+@{ var l = (EquipmentListing)ViewBag.Listing; ViewData["Title"] = L["Book"]; }
+<div class="card"><h1><svg class="i" aria-hidden="true"><use href="/icons/lucide.svg#calendar"/></svg> @l.Title</h1><div>₹@l.RatePerHour.ToString("N0")@L["/hr"] · ₹@l.RatePerDay.ToString("N0")@L["/day"]</div><form method="post">@Html.AntiForgeryToken() @await Html.PartialAsync("_Errors")<input type="hidden" asp-for="ListingId" /><div class="formgrid">
+<div><label asp-for="Start">@L["Start"]</label><input asp-for="Start" type="datetime-local" /></div><div><label asp-for="End">@L["End"]</label><input asp-for="End" type="datetime-local" /></div></div>
+<label asp-for="Address">@L["Work location / address"]</label><input asp-for="Address" /><p style="color:var(--mut);font-size:13px">@L["The provider must confirm. Payment is settled directly with the provider; online payment is not integrated."]</p>
+<div class="quick"><button class="btn">@L["Common.Submit"]</button><a class="btn ghost" href="/Equipment">@L["Common.Cancel"]</a></div></form></div>

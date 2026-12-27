@@ -1,0 +1,19 @@
+@model List<KrushiMitra.Web.Controllers.UserRow>
+@{ ViewData["Title"] = L["Users"]; }
+@{ var plans = (List<SubscriptionPlan>)ViewBag.Plans; var kinds = (Dictionary<Guid, TenantKind>)ViewBag.Kinds; var ends = (Dictionary<Guid, DateTime>)ViewBag.Ends; }
+@await Html.PartialAsync("_Msg")
+@if (TempData["Err"] is string err) { <div class="alert err pop">@L[err]</div> }
+@if (TempData["backup"] is string backup) { <div class="alert ok">@L["Bk.Done"] <b>@backup</b></div> }
+@if (Me.HasPermission(Modules.Admin, "Manage")) {
+<details class="card" style="margin-bottom:12px"><summary><b>+ @L["Acc.NewUser"]</b></summary>
+<form method="post" action="/AdminAccounts/Create">@Html.AntiForgeryToken()<div class="formgrid">
+  <div><label>@L["Common.Name"]</label><input name="fullName" required maxlength="80" /></div>
+  <div><label>@L["Auth.Phone"]</label><input name="phone" type="tel" required maxlength="15" /></div>
+  <div><label>@L["Auth.AccountType"]</label><select name="kind">@foreach (var t in KrushiMitra.Web.Controllers.AccountTypes.All) { <option value="@t.Key">@L[t.Value.LabelKey]</option> }</select></div>
+  <div><label>@L["Pw.Temp"]</label><input name="password" type="password" autocomplete="new-password" minlength="8" required /></div>
+</div><div class="quick" style="margin-top:10px"><button class="btn">@L["Common.Save"]</button></div></form></details>
+<form method="post" action="/AdminAccounts/Backup" style="margin-bottom:12px">@Html.AntiForgeryToken()<button class="btn alt">@L["Bk.Take"]</button></form> }
+<h1><svg class="i" aria-hidden="true"><use href="/icons/lucide.svg#users"/></svg> @L["Users"]</h1><div class="card tablewrap"><table><thead><tr><th>@L["Common.Name"]</th><th>@L["Auth.Email"]</th><th>@L["Roles"]</th><th>@L["Common.Status"]</th><th></th></tr></thead><tbody>
+@foreach (var r in Model.Paged(Context)) { var locked = r.U.LockoutEnd > DateTimeOffset.UtcNow; <tr><td>@r.U.FullName</td><td>@(r.U.Email?.EndsWith(KrushiMitra.Web.Controllers.AppUserEmail.NoEmail) == true ? r.U.PhoneNumber : r.U.Email)</td><td>@string.Join(", ", r.Roles.Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries).Select(x => L.E(x)))</td><td><span class="badge @(locked ? "low" : "")">@(locked ? L["Locked"].Value : L["Active"].Value)</span></td>
+ <td>@if (Me.HasPermission(Modules.Admin, "Manage") && !r.Roles.Contains(Roles.SuperAdmin)) { <a class="btn sm alt" href="/Admin/Menu/@r.U.Id">@L["Adm.Menu"]</a> <form method="post" action="/AdminAccounts/Reset" class="quick" style="margin:6px 0">@Html.AntiForgeryToken()<input type="hidden" name="id" value="@r.U.Id" /><input name="password" type="password" autocomplete="new-password" minlength="8" required placeholder="@L["Pw.New"]" style="max-width:170px" /><button class="btn sm alt">@L["Pw.Reset"]</button></form> <form asp-action="ToggleLock" asp-route-id="@r.U.Id" method="post"><button class="btn sm @(locked ? "" : "danger")">@(locked ? L["Unlock"].Value : L["Lock"].Value)</button></form> }
+ @if (Me.HasPermission(Modules.Admin, "Manage") && kinds.TryGetValue(r.U.TenantId, out var kind) && plans.Any(p => p.Audience == kind)) { <form asp-action="GrantPlan" method="post" class="quick" style="margin-top:6px"><input type="hidden" name="userId" value="@r.U.Id" /><select name="planId" style="max-width:190px">@foreach (var p in plans.Where(p => p.Audience == kind)) { <option value="@p.Id">@L[p.Name] ₹@p.PriceInr.ToString("N0")</option> }</select><button class="btn sm alt">@L["Sub.Grant"]</button></form> @if (ends.TryGetValue(r.U.TenantId, out var till)) { <small>@L["valid till"] @till.ToString("dd-MM-yyyy")</small> } }</td></tr> }</tbody></table></div><partial name="_Pager" model='"page"' />

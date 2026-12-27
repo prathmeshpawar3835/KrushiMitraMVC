@@ -1,0 +1,7 @@
+@model KrushiMitra.Web.Controllers.LoanVm
+@{ ViewData["Title"] = L["Nav.Loans"]; }
+<div class="card"><h1>@L["Nav.Loans"]</h1><form method="post">@Html.AntiForgeryToken() @await Html.PartialAsync("_Errors")<div class="formgrid">
+<div><label asp-for="Kind">@L["Common.Type"]</label><select asp-for="Kind" asp-items="L.EnumList<LoanKind>()"></select></div><div><label asp-for="Lender">@L["Loan.Lender"]</label><input asp-for="Lender" /></div>
+<div><label asp-for="Principal">@L["Loan.Principal"]</label><input asp-for="Principal" type="number" step="1" /></div><div><label asp-for="AnnualInterestPercent">@L["Loan.Rate"]</label><input asp-for="AnnualInterestPercent" type="number" step="0.01" /></div>
+<div><label asp-for="TenureMonths">@L["Loan.Tenure"]</label><input asp-for="TenureMonths" type="number" /></div><div><label asp-for="StartDate">@L["Common.Date"]</label><input asp-for="StartDate" type="date" /></div></div>
+<div class="quick" style="margin-top:14px"><button class="btn">@L["Common.Save"]</button><a class="btn ghost" href="/Loans">@L["Common.Cancel"]</a></div></form></div>

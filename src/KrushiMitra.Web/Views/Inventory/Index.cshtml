@@ -1,0 +1,8 @@
+@model List<InventoryItem>
+@{ ViewData["Title"] = L["Nav.Inventory"]; }
+<div class="pagehead"><h1>@L["Nav.Inventory"]</h1>@if (Me.HasPermission(Modules.Inventory, "Add")) { <a class="btn" href="/Inventory/Create"><svg class="i" aria-hidden="true"><use href="/icons/lucide.svg#plus"/></svg> @L["Common.Add"]</a> }</div>
+@if (!Model.Any()) { <div class="card empty"><div class="big"><svg class="i" aria-hidden="true"><use href="/icons/lucide.svg#package"/></svg></div>@L["Common.NoData"]</div> } else {
+<div class="card tablewrap"><table><thead><tr><th>@L["Inv.Item"]</th><th>@L["Inv.Category"]</th><th class="num">@L["Inv.Stock"]</th><th class="num">@L["Inv.UnitCost"]</th><th class="num">@L["Value"]</th><th></th></tr></thead><tbody>
+@foreach (var i in Model.Paged(Context)) { var low = i.MinStock > 0 && i.StockQuantity <= i.MinStock; <tr><td><b>@i.Name</b><div style="color:var(--mut);font-size:13px">@i.Manufacturer @i.ActiveIngredient</div></td><td>@L.E(i.Category)</td>
+ <td class="num"><span class="badge @(low ? "low" : "")">@i.StockQuantity.ToString("0.##") @L.E(i.Unit)</span></td><td class="num">₹@i.AverageCost.ToString("N2")</td><td class="num">₹@((i.StockQuantity * i.AverageCost).ToString("N0"))</td>
+ <td>@if (Me.HasPermission(Modules.Inventory, "Add")) { <a class="btn sm alt" href="/Inventory/StockIn/@i.Id"><svg class="i" aria-hidden="true"><use href="/icons/lucide.svg#plus"/></svg> @L["Inv.Purchase"]</a> } <partial name="_Row" model='new KrushiMitra.Web.Services.RowAct("item", i.Id, Me.HasPermission(Modules.Inventory, "Edit"), Me.HasPermission(Modules.Inventory, "Delete"))' /></td></tr> }</tbody></table></div><partial name="_Pager" model='"page"' /> }

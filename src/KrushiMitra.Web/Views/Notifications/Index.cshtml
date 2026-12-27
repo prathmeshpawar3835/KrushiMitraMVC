@@ -1,0 +1,19 @@
+@model List<Notification>
+@{ ViewData["Title"] = L["Nav.Notifications"]; var muted = (string[])ViewBag.Muted; var devices = (int)ViewBag.Devices; }
+<div class="pagehead" data-seen><h1><svg class="i" aria-hidden="true"><use href="/icons/lucide.svg#bell"/></svg> @L["Nav.Notifications"]</h1><div class="quick"><a class="btn alt" href="/Notifications/Sms"><svg class="i" aria-hidden="true"><use href="/icons/lucide.svg#mail"/></svg> @L["SMS"]</a><form asp-action="MarkRead" method="post">@Html.AntiForgeryToken()<button class="btn sm ghost">@L["Mark all read"]</button></form></div></div>
+@await Html.PartialAsync("_Msg")
+<div class="card" style="margin-bottom:12px" id="push" data-unsupported="@L["Push.Unsupported"]" data-blocked="@L["Push.Blocked"]" data-failed="@L["Push.EnableFailed"]" data-on="@L["Push.IsOn"]">
+  <h2><svg class="i" aria-hidden="true"><use href="/icons/lucide.svg#phone"/></svg> @L["Push.Heading"]</h2><p style="color:var(--mut)">@L["Push.Intro"]</p>
+  @Html.AntiForgeryToken()
+  <div class="quick"><button type="button" class="btn" id="pushOn">@L["Push.TurnOn"]</button><button type="button" class="btn alt" id="pushTest" hidden>@L["Push.Test"]</button><button type="button" class="btn ghost" id="pushOff" hidden>@L["Push.TurnOff"]</button></div>
+  <p id="pushMsg" role="status"></p>
+  <div class="quick"><button type="button" class="btn alt" data-sound-toggle data-on="@L["Push.SoundOn"]" data-off="@L["Push.SoundOff"]">@L["Push.SoundOn"]</button><button type="button" class="btn ghost" data-sound-test>@L["Push.SoundTest"]</button></div>
+  <p style="color:var(--mut);font-size:13px">@L["Push.SoundHelp"]</p>
+  @if (devices > 0) {
+    <form asp-controller="Push" asp-action="Settings" method="post">@Html.AntiForgeryToken()<p><b>@L["Push.Which"]</b></p>
+      <div class="quick">@foreach (var g in KrushiMitra.Web.Controllers.PushController.Groups) { <label style="display:flex;gap:6px;align-items:center"><input type="checkbox" name="on" value="@g" style="width:auto" checked="@(!muted.Contains(g))" />@L["Push.Group." + g]</label> }</div>
+      <button class="btn sm" style="margin-top:8px">@L["Common.Save"]</button></form> }
+</div>
+@if (!Model.Any()) { <div class="card empty"><div class="big"><svg class="i" aria-hidden="true"><use href="/icons/lucide.svg#bell"/></svg></div>@L["Common.NoData"]</div> }
+@foreach (var n in Model.Paged(Context)) { <div class="card" style="margin-bottom:8px;@(n.IsRead ? "opacity:.6" : "")"><b>@n.Title</b><div>@n.Body</div><div style="color:var(--mut);font-size:12px">@KrushiMitra.Web.Services.IndiaTime.FromUtc(n.CreatedAtUtc).ToString("dd-MM-yyyy HH:mm")</div></div> }<partial name="_Pager" model='"page"' />
+<script src="~/js/push.js" asp-append-version="true"></script>

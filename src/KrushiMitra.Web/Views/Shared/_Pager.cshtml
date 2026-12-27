@@ -1,0 +1,27 @@
+@model string
+@{
+    var info = Context.Items[KrushiMitra.Web.Services.Paging.Slot(Model)] as KrushiMitra.Web.Services.PageInfo;
+    string Url(string name, string value) => Context.Request.Path + Microsoft.AspNetCore.Http.QueryString.Create(
+        Context.Request.Query.Where(q => q.Key != name && q.Key != "all").Select(q => new KeyValuePair<string, string?>(q.Key, q.Value.ToString()))
+            .Append(new KeyValuePair<string, string?>(name, value))).ToString();
+}
+@if (info is { Pages: > 1 })
+{
+<nav class="quick pager">
+    @if (info.Page > 1) { <a class="btn sm alt" href="@Url(Model, (info.Page - 1).ToString())" aria-label="‹">‹</a> }
+    @if (info.Page > 0)
+    {
+        var last = 0;
+        foreach (var n in Enumerable.Range(1, info.Pages).Where(n => n == 1 || n == info.Pages || Math.Abs(n - info.Page) <= 1))
+        {
+            if (n - last > 1) { <span class="gap">…</span> }
+            <a class="btn sm @(n == info.Page ? "on" : "")" href="@Url(Model, n.ToString())" aria-current="@(n == info.Page ? "page" : null)">@n</a>
+            last = n;
+        }
+        <small>@info.Page / @info.Pages</small>
+    }
+    @if (info.Page > 0 && info.Page < info.Pages) { <a class="btn sm alt" href="@Url(Model, (info.Page + 1).ToString())" aria-label="›">›</a> }
+    <small>(@info.Total)</small>
+    @if (info.Page > 0) { <a class="btn sm alt" href="@Url("all", "1")">@L["Common.ShowAll"]</a> } else { <a class="btn sm alt" href="@Url(Model, "1")">1 / @info.Pages</a> }
+</nav>
+}

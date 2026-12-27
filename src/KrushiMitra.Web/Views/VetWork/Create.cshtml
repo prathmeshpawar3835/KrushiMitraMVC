@@ -1,0 +1,29 @@
+@model KrushiMitra.Web.Controllers.CaseVm
+@{ ViewData["Title"] = L["Vw.NewBill"]; var meds = (List<VetMedicine>)ViewBag.Medicines; }
+<div class="card"><h1><svg class="i" aria-hidden="true"><use href="/icons/lucide.svg#receipt-indian-rupee"/></svg> @L["Vw.NewBill"]</h1>
+<div class="alert" id="draftBar" hidden><span>@L["Vc.DraftFound"]</span> <button type="button" class="btn sm" id="draftLoad">@L["Vc.DraftLoad"]</button> <button type="button" class="btn sm ghost" id="draftDrop"><svg class="i" role="img" aria-label="✕"><use href="/icons/lucide.svg#x"/></svg></button></div>
+<div class="alert err" id="offlineNote" hidden>@L["Vc.Offline"]</div>
+<form method="post" enctype="multipart/form-data" id="caseForm" data-draft="vetbill:@User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value">@Html.AntiForgeryToken() @await Html.PartialAsync("_Errors")<input type="hidden" asp-for="VisitId" />
+<h2><svg class="i" aria-hidden="true"><use href="/icons/lucide.svg#users"/></svg> @L["Vw.Farmer"]</h2>
+<partial name="_Customer" />
+<div class="formgrid"><div><label asp-for="FarmerName">@L["Common.Name"] *</label><input asp-for="FarmerName" autocomplete="off" /></div>
+<div><label asp-for="FarmerPhone">@L["Auth.Phone"]</label><input asp-for="FarmerPhone" type="tel" /></div><div><label asp-for="Village">@L["Auth.Village"]</label><input asp-for="Village" /></div><div><label asp-for="Date">@L["Common.Date"]</label><input asp-for="Date" type="date" /></div></div>
+<h2 style="margin-top:14px"><svg class="i" aria-hidden="true"><use href="/icons/lucide.svg#beef"/></svg> @L["Vw.Illness"]</h2>
+<div class="formgrid"><div><label asp-for="Animal">@L["F.Species"]</label><select asp-for="Animal" asp-items="L.EnumList<Species>()"></select></div><div><label asp-for="AnimalTag">@L["F.TagNo"]</label><input asp-for="AnimalTag" /></div>
+<div><label asp-for="Disease">@L["Vw.Disease"] *</label><input asp-for="Disease" list="diseases" autocomplete="off" /><button type="button" class="btn sm alt" data-mic="Disease" hidden><svg class="i" aria-hidden="true"><use href="/icons/lucide.svg#mic"/></svg></button><datalist id="diseases">@for (var i = 1; i <= 14; i++) { <option value="@L["Vw.D" + i]"></option> }</datalist></div></div>
+<label asp-for="Treatment">@L["Vw.Treatment"]</label><textarea asp-for="Treatment" rows="2"></textarea>
+<button type="button" class="btn sm alt" data-mic="Treatment" hidden><svg class="i" aria-hidden="true"><use href="/icons/lucide.svg#mic"/></svg> @L["Vc.Speak"]</button>
+<label><svg class="i" aria-hidden="true"><use href="/icons/lucide.svg#camera"/></svg> @L["Vp.Photos"]</label><input type="file" name="Photo" accept="image/jpeg,image/png,image/webp" multiple />
+<h2 style="margin-top:14px"><svg class="i" aria-hidden="true"><use href="/icons/lucide.svg#pill"/></svg> @L["Vw.MedicinesUsed"]</h2>
+<partial name="_MedLines" model="Model" />
+<h2 style="margin-top:14px"><svg class="i" aria-hidden="true"><use href="/icons/lucide.svg#calendar"/></svg> @L["Vc.Next"]</h2>
+<div class="formgrid"><div><label asp-for="NextDate">@L["Common.Date"]</label><input asp-for="NextDate" type="date" /></div><div><label asp-for="NextPurpose">@L["Vc.Purpose"]</label><input asp-for="NextPurpose" maxlength="120" placeholder="@L["Vc.PurposeHint"]" /></div></div>
+<h2 style="margin-top:14px">₹ @L["Vw.Money"]</h2>
+<div class="formgrid"><div><label asp-for="VisitFee">@L["Vet.Fee"] ₹</label><input asp-for="VisitFee" type="number" min="0" step="0.01" /></div><div><label asp-for="Paid">@L["Vw.PaidNow"] ₹</label><input asp-for="Paid" type="number" min="0" step="0.01" /></div></div>
+<div class="total">@L["Vw.Total"]: <b id="total">₹0</b> · @L["Vw.Balance"]: <b id="balance">₹0</b></div>
+<label style="display:flex;gap:8px;align-items:center"><input type="checkbox" asp-for="ToKhata" value="true" style="width:auto" />@L["Vw.ToKhata"]</label>
+<div class="quick" style="margin-top:12px"><button class="btn">@L["Common.Save"]</button><a class="btn ghost" href="/VetWork/Cases">@L["Common.Cancel"]</a></div></form></div>
+<script src="~/js/quickbill.js" asp-append-version="true"></script>
+<script src="~/js/medsearch.js" asp-append-version="true"></script>
+<script src="~/js/vet.js" asp-append-version="true"></script>
+<script src="~/js/vetextra.js" asp-append-version="true"></script>

@@ -1,0 +1,8 @@
+@{ var people = (List<KrushiMitra.Web.Controllers.Customer>)ViewBag.Customers; var inv = System.Globalization.CultureInfo.InvariantCulture; }
+@if (people.Count > 0)
+{
+  <label>@L["Qb.FindCustomer"]</label>
+  <select id="customer" data-search="@L["Qb.FindCustomer"]" data-none="@L["Qb.NewCustomer"]" aria-label="@L["Qb.FindCustomer"]"><option value="">—</option>
+  @for (var i = 0; i < people.Count; i++) { var p = people[i]; <option value="@i" data-name="@p.Name" data-phone="@p.Phone" data-village="@p.Village" data-due="@p.Due.ToString("0.##", inv)">@p.Name · @p.Phone · @p.Village</option> }</select>
+}
+<div class="alert" id="oldDue" hidden><svg class="i" aria-hidden="true"><use href="/icons/lucide.svg#wallet"/></svg> @L["Qb.OldDue"]: <b class="neg"></b></div>

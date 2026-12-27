@@ -1,0 +1,15 @@
+@{ ViewData["Title"] = L["Msg.Title"]; var sent = (List<(string Title, string Body, DateTime When, int Count)>)ViewBag.Sent; }
+<h1><svg class="i" aria-hidden="true"><use href="/icons/lucide.svg#send"/></svg> @L["Msg.Title"]</h1>
+@await Html.PartialAsync("_Msg")@if (TempData["Err"] is string err) { <div class="alert err pop">@L[err]</div> }
+@if (TempData["Farmers"] is int n) { <div class="alert">@string.Format(L["Msg.Done"].Value, n)</div> }
+<form asp-action="Message" method="post" class="card">@Html.AntiForgeryToken()<input type="hidden" name="once" value="@Guid.NewGuid()" />
+  <label>@L["Msg.Head"]</label><input name="title" required maxlength="100" />
+  <label>@L["Msg.Body"]</label><textarea name="body" required maxlength="500" rows="4"></textarea>
+  <label>@L["Sch.District"]</label><input name="district" maxlength="60" />
+  <button class="btn" style="margin-top:8px">@L["Msg.Send"] (@ViewBag.Farmers)</button>
+</form>
+@if (sent.Any())
+{
+  <h2 style="margin-top:16px">@L["Sch.Done"]</h2>
+  <div class="card tablewrap"><table><tbody>@foreach (var m in sent.Paged(Context)) { <tr><td>@m.When.ToString("dd-MM-yyyy HH:mm")</td><td><b>@m.Title</b><br/>@m.Body</td><td class="num">@string.Format(L["Sch.Count"].Value, m.Count)</td></tr> }</tbody></table></div><partial name="_Pager" model='"page"' />
+}

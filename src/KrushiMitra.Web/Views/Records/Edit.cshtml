@@ -1,0 +1,17 @@
+@model KrushiMitra.Web.Controllers.EditPage
+@{ ViewData["Title"] = L["Rec.Edit"]; }
+@await Html.PartialAsync("_Msg")
+<div class="card"><h1>@L["Rec.Edit"] — @L[Model.Title]</h1>
+<form method="post" action="/Records/Edit?kind=@Model.Kind&id=@Model.Id">@Html.AntiForgeryToken()
+<div class="formgrid">@foreach (var f in Model.Fields) {
+  <div><label for="@f.Name">@L[f.Label]</label>
+  @switch (f.Type) {
+    case "select": <select id="@f.Name" name="@f.Name">@foreach (var o in f.Options!) { <option value="@o.Value" selected="@(o.Value == f.Value)">@L[o.Text]</option> }</select> break;
+    case "check": <input id="@f.Name" name="@f.Name" type="checkbox" value="true" checked="@(f.Value == "true")" /> break;
+    case "number": <input id="@f.Name" name="@f.Name" type="number" step="0.01" min="0" value="@f.Value" required /> break;
+    case "date": <input id="@f.Name" name="@f.Name" type="date" value="@f.Value" /> break;
+    default: <input id="@f.Name" name="@f.Name" value="@f.Value" /> break;
+  }</div> }
+</div>
+<div class="quick" style="margin-top:14px"><button class="btn">@L["Common.Save"]</button><a class="btn ghost" href="@Model.Back">@L["Common.Cancel"]</a></div>
+</form></div>

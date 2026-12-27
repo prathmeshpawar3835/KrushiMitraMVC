@@ -1,0 +1,6 @@
+@model List<HarvestRecord>
+@{ ViewData["Title"] = L["Nav.Harvest"]; }
+<div class="pagehead"><h1>@L["Nav.Harvest"]</h1>@if (Me.HasPermission(Modules.Harvest, "Add")) { <a class="btn" href="/Harvest/Create"><svg class="i" aria-hidden="true"><use href="/icons/lucide.svg#plus"/></svg> @L["Common.Add"]</a> }</div>
+@if (!Model.Any()) { <div class="card empty"><div class="big"><svg class="i" aria-hidden="true"><use href="/icons/lucide.svg#shopping-basket"/></svg></div>@L["Common.NoData"]</div> } else {
+<div class="card tablewrap"><table><thead><tr><th>@L["Common.Date"]</th><th>@L["Crop.Crop"]</th><th>@L["Harvest.Grade"]</th><th class="num">@L["Harvest.Quantity"]</th><th class="num">@L["Harvest.Net"]</th><th class="num">@L["kg/"]@L["Common.Acres"]</th><th></th></tr></thead><tbody>
+@foreach (var h in Model.Paged(Context)) { <tr><td>@h.Date.ToString("dd-MM-yyyy")</td><td>@h.Crop?.CropMaster.Local()</td><td>@h.Grade</td><td class="num">@h.QuantityKg.ToString("N0")</td><td class="num">@h.NetKg.ToString("N0")</td><td class="num">@KrushiMitra.Application.Calculators.HarvestCalculator.YieldPerAcre(h.NetKg, h.Crop?.Plot?.AreaAcres ?? 0).ToString("N0")</td><td><partial name="_Row" model='new KrushiMitra.Web.Services.RowAct("harvest", h.Id, false, Me.HasPermission(Modules.Harvest, "Delete"))' /></td></tr> }</tbody></table></div><partial name="_Pager" model='"page"' /> }

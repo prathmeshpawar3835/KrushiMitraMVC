@@ -1,0 +1,16 @@
+@{ ViewData["Title"] = L["Voice entry"]; var draft = ViewBag.Draft as KrushiMitra.Application.Calculators.VoiceDraft; var crops = ViewBag.Crops as List<Crop>; }
+<h1><svg class="i" aria-hidden="true"><use href="/icons/lucide.svg#mic"/></svg> @L["Voice / quick entry"]</h1>
+<form method="post" class="card">@Html.AntiForgeryToken()<label>@L["Speak or type (Marathi / Hindi / English)"]</label><textarea id="voicetext" name="text" rows="3" maxlength="500">@ViewBag.Text</textarea>
+<div class="quick" style="margin-top:8px"><button type="button" class="btn alt" id="mic" hidden><svg class="i" aria-hidden="true"><use href="/icons/lucide.svg#mic"/></svg> @L["Speak"]</button><button class="btn">@L["Understand"]</button></div><p style="color:var(--mut);font-size:13px">@L["Speech recognition uses your browser's built-in feature (Chrome/Edge); text is parsed on our server by fixed rules. Nothing is saved until you confirm below."]</p></form>
+@if (draft != null) {
+ @if (!draft.Recognised) { <div class="alert">@L["Could not understand. Try e.g. \"2 एकर डाळिंबाला 2500 रुपयांची फवारणी\"."]</div> } else {
+ var farmCrop = crops?.FirstOrDefault(c => c.CropMasterId == draft.CropId);
+ <form asp-controller="Diary" asp-action="Create" method="post" class="card" style="margin-top:12px">@Html.AntiForgeryToken()<h2>@L["Confirm and save"]</h2><div class="formgrid">
+ <div><label>@L["Date"]</label><input type="date" name="Date" value="@DateTime.Today.ToString("yyyy-MM-dd")" /></div>
+ <div><label>@L["Activity"]</label><select name="Type" asp-items="L.EnumList<ActivityType>(draft.Type)"></select></div>
+ <div><label>@L["Crop"]</label><select name="CropId"><option value="">—</option>@foreach (var c in crops ?? new()) { <option value="@c.Id" selected="@(farmCrop?.Id == c.Id)">@c.CropMaster.Local()</option> }<partial name="_ReadyCrops" /></select></div>
+ <div><label>@L["Cost ₹"]</label><input type="number" name="Cost" step="1" value="@(draft.Amount ?? 0)" /></div></div>
+ <label>@L["Notes"]</label><input name="Notes" value="@ViewBag.Text" maxlength="500" /><input type="hidden" name="ClientRequestId" value="@Guid.NewGuid()" />
+ @if (draft.AreaAcres != null) { <p style="color:var(--mut)">@L["Detected area:"] @draft.AreaAcres acres (stored in notes only).</p> }
+ <div class="quick"><button class="btn">@L["Common.Save"]</button></div></form> } }
+<script src="~/js/voice.js"></script>

@@ -1,0 +1,24 @@
+@model KrushiMitra.Web.Controllers.PlanVm
+@{ ViewData["Title"] = L["Adm.Plans"]; }
+<h1><svg class="i" aria-hidden="true"><use href="/icons/lucide.svg#credit-card"/></svg> @L[Model.Id == null ? "Plan.New" : "Plan.Edit"]</h1>
+@foreach (var e in ViewData.ModelState.Values.SelectMany(v => v.Errors).Select(x => x.ErrorMessage).Distinct()) { <div class="alert err">@L[e]</div> }
+<form asp-action="Plan" method="post" class="card">@Html.AntiForgeryToken()<input type="hidden" name="Id" value="@Model.Id" />
+  <div class="formgrid">
+    <div><label>@L["Plan.Name"]</label><input name="Name" required maxlength="60" value="@Model.Name" /></div>
+    <div><label>@L["Plan.Code"]</label><input name="Code" required maxlength="20" value="@Model.Code" readonly="@(Model.Id != null)" /></div>
+    <div><label>@L["Plan.For"]</label><select name="Audience">@foreach (var k in new[] { TenantKind.Farmer, TenantKind.Vet, TenantKind.Dairy, TenantKind.Shop, TenantKind.Trader, TenantKind.Expert, TenantKind.EquipmentProvider }) { <option value="@k" selected="@(Model.Audience == k)">@L.E(k)</option> }</select></div>
+    <div><label>@L["Plan.Price"]</label><input type="number" name="PriceInr" min="0" step="0.01" value="@Model.PriceInr.ToString("0.##", System.Globalization.CultureInfo.InvariantCulture)" /></div>
+    <div><label>@L["Plan.Days"]</label><input type="number" name="BillingDays" min="1" max="36500" value="@Model.BillingDays" /></div>
+    <div><label>@L["Plan.Grace"]</label><input type="number" name="GraceDays" min="0" max="90" value="@Model.GraceDays" /></div>
+    <div><label>@L["farms"]</label><input type="number" name="MaxFarms" min="0" value="@Model.MaxFarms" /></div>
+    <div><label>@L["plots"]</label><input type="number" name="MaxPlots" min="0" value="@Model.MaxPlots" /></div>
+    <div><label>@L["Users"]</label><input type="number" name="MaxUsers" min="0" value="@Model.MaxUsers" /></div>
+    <div><label>@L["Plan.Ai"]</label><input type="number" name="AiRequestsPerMonth" min="0" value="@Model.AiRequestsPerMonth" /></div>
+    <div><label>@L["MB storage"]</label><input type="number" name="StorageMb" min="0" value="@Model.StorageMb" /></div>
+  </div>
+  <div class="quick" style="margin:10px 0">
+    @foreach (var (name, on, key) in new[] { ("VoiceEntry", Model.VoiceEntry, "Voice entry"), ("Weather", Model.Weather, "Weather"), ("MarketPrices", Model.MarketPrices, "Market prices"), ("AdvancedReports", Model.AdvancedReports, "Advanced reports"), ("Livestock", Model.Livestock, "Livestock"), ("IsActive", Model.IsActive, "Plan.Active") })
+    { <label><input type="checkbox" name="@name" value="true" checked="@on" /> @L[key]</label> }
+  </div>
+  <button class="btn">@L["Plan.Save"]</button> <a class="btn ghost" asp-action="Plans">@L["Ui.Close"]</a>
+</form>

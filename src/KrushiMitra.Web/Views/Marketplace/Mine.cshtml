@@ -1,0 +1,5 @@
+@model List<ProduceListing>
+@{ ViewData["Title"] = L["My listings"]; }
+<div class="pagehead"><h1>@L["My listings"]</h1><a class="btn" href="/Marketplace/Create"><svg class="i" aria-hidden="true"><use href="/icons/lucide.svg#plus"/></svg> @L["Common.Add"]</a></div>@await Html.PartialAsync("_Msg")
+@if (!Model.Any()) { <div class="card empty">@L["Common.NoData"]</div> } else {
+<div class="card tablewrap"><table><thead><tr><th>@L["Crop.Crop"]</th><th class="num">@L["kg"]</th><th class="num">@L["₹/kg"]</th><th>@L["Common.Status"]</th><th></th></tr></thead><tbody>@foreach (var l in Model.Paged(Context)) { <tr><td>@l.Crop @l.Variety</td><td class="num">@l.QuantityKg.ToString("N0")</td><td class="num">@l.ExpectedPricePerKg.ToString("N2")</td><td><span class="badge">@L.E(l.Status)</span></td><td>@if (l.Status == ListingStatus.Active) { <form asp-action="Close" asp-route-id="@l.Id" method="post"><button class="btn sm danger">@L["Common.Close"]</button></form> }</td></tr> }</tbody></table></div><partial name="_Pager" model='"page"' /> }

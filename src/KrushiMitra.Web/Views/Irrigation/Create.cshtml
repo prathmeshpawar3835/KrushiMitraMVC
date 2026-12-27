@@ -1,0 +1,9 @@
+@model KrushiMitra.Web.Controllers.IrrVm
+@{ ViewData["Title"] = L["Nav.Irrigation"]; }
+<div class="card"><h1>@L["Nav.Irrigation"]</h1><form method="post">@Html.AntiForgeryToken() @await Html.PartialAsync("_Errors")<div class="formgrid">
+<div><label asp-for="PlotId">@L["Crop.Plot"]</label><select asp-for="PlotId" data-add="/Farms">@if (((List<Plot>)ViewBag.Plots).Count == 0) { <option value="@Guid.Empty">@L["Rl.MyFarm"]</option> }@foreach (var p in (List<Plot>)ViewBag.Plots) { <option value="@p.Id">@p.Farm?.Name / @p.Name</option> }</select></div>
+<div><label asp-for="Date">@L["Common.Date"]</label><input asp-for="Date" type="date" /></div><div><label asp-for="Method">@L["Irr.Method"]</label><select asp-for="Method" asp-items="L.EnumList<IrrigationMethod>()"></select></div>
+<div><label asp-for="Source">@L["Irr.Source"]</label><select asp-for="Source" asp-items="L.EnumList<WaterSourceKind>()"></select></div>
+<div><label asp-for="DurationHours">@L["Irr.Duration"]</label><input asp-for="DurationHours" type="number" step="0.25" /></div><div><label asp-for="ElectricityUnits">@L["Irr.Electricity"]</label><input asp-for="ElectricityUnits" type="number" step="0.1" /></div>
+<div><label asp-for="DieselLiters">@L["Irr.Diesel"]</label><input asp-for="DieselLiters" type="number" step="0.1" /></div><div><label asp-for="Cost">@L["Common.Cost"]</label><input asp-for="Cost" type="number" step="1" /></div></div>
+<div class="quick" style="margin-top:14px"><button class="btn">@L["Common.Save"]</button><a class="btn ghost" href="/Irrigation">@L["Common.Cancel"]</a></div></form></div>

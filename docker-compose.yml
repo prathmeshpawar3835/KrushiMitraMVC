@@ -1,0 +1,15 @@
+# Copy .env.example to .env and set real values. Not run/verified in this environment (Docker not installed).
+services:
+  db:
+    image: postgres:16
+    environment: { POSTGRES_DB: krushimitra, POSTGRES_USER: km, POSTGRES_PASSWORD: "${POSTGRES_PASSWORD}" }
+    volumes: [ "pgdata:/var/lib/postgresql/data" ]
+  web:
+    build: .
+    depends_on: [ db ]
+    environment:
+      ASPNETCORE_ENVIRONMENT: Production
+      Database__Provider: Postgres
+      ConnectionStrings__Default: "Host=db;Database=krushimitra;Username=km;Password=${POSTGRES_PASSWORD}"
+    ports: [ "8080:8080" ]
+volumes: { pgdata: {} }

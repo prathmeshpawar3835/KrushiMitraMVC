@@ -1,0 +1,20 @@
+@{ ViewData["Title"] = L["Nav.Help"]; var vet = Me.HasPermission(Modules2.Vets, "Manage"); var admin = Me.IsSuperAdmin; }
+<h1><svg class="i" aria-hidden="true"><use href="/icons/lucide.svg#circle-help"/></svg> @L["Nav.Help"]</h1>
+@{ var dairy = Me.HasPermission(Modules2.Dairy, "Manage"); var questions = dairy ? Enumerable.Range(1, 6).Select(i => ("Help.DQ" + i, "Help.DA" + i)).ToArray()
+    : vet ? Enumerable.Range(1, 8).Select(i => ("Help.VQ" + i, "Help.VA" + i)).ToArray()
+    : admin ? Enumerable.Range(1, 4).Select(i => ("Help.AQ" + i, "Help.AA" + i)).ToArray()
+    : new[] {
+ ("Help.FDQ", "Help.FDA"),
+ ("How do I record a spray?", "Spray → New. Choose the crop, pick products from stock, enter tank counts. Stock is reduced and one expense is posted automatically."),
+ ("Why is the product cost not repeated in my P&L?", "Product cost is counted once when you buy it. A spray only adds its labour/machine costs, so nothing is double counted."),
+ ("Can I use the app without internet?", "You can open the app shell and queue expense entries; they sync when you are online. Other changes need a connection."),
+ ("Is the AI advice reliable?", "AI answers are suggestions only. Pesticide doses and mixtures are never given — follow the product label and ask an agriculture expert."),
+ ("How are SMS messages sent?", "The SMS composer opens your own phone's messaging app. You press send; we cannot know delivery."),
+ ("Where does weather and price data come from?", "Weather from Open-Meteo, prices from the Government Open Data platform when the administrator has configured it. If unavailable, we show nothing rather than guess."),
+ ("How do I delete my account or export my data?", "Open Privacy from the user menu: export gives a JSON file; deletion needs your password."),
+ ("Who can see my data?", "Only users in your own account and the roles you give them. Experts see farm figures only if you tick consent when asking.") }; }
+@foreach (var (q, a) in questions)
+{ <details class="card" style="margin-bottom:8px"><summary><b>@L[q]</b></summary><p>@L[a]</p></details> }
+@if (Me.HasPermission(Modules2.Support, "Add")) { <p><a class="btn alt" href="/m/tickets/create"><svg class="i" aria-hidden="true"><use href="/icons/lucide.svg#headset"/></svg> @L["Contact support"]</a></p> }
+
+<p><a href="/img/photo/credits.html">@L["Ui.PhotoCredits"]</a></p>

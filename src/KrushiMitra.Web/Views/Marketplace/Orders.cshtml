@@ -1,0 +1,17 @@
+@model KrushiMitra.Web.Controllers.OrdersVm
+@{ ViewData["Title"] = L["Orders"]; }
+<h1>@L["Orders"]</h1>@await Html.PartialAsync("_Msg")
+@foreach (var (title, list, seller) in new[] { (L["Buying"].Value, Model.Buying, false), (L["Selling"].Value, Model.Selling, true) }) {
+<h2 style="margin-top:14px">@title</h2>
+@if (!list.Any()) { <div class="card empty">@L["Common.NoData"]</div> } else { <div class="grid g2">@foreach (var o in list.Paged(Context)) { <div class="card"><div class="pagehead"><h2>@o.Crop</h2><span class="badge">@L.E(o.Status)</span></div>
+ <div>@o.QuantityKg.ToString("N0") @L["kg"] × ₹@o.PricePerKg.ToString("N2") = <b>₹@o.Total.ToString("N0")</b> @L["· paid ₹"]@o.PaidAmount.ToString("N0")</div>
+ <div style="color:var(--mut)">@(seller ? "Buyer: " + o.BuyerName : "Seller: " + o.SellerName) @if (Model.Phones.TryGetValue(o.Id, out var ph) && ph != "") { <span>· <svg class="i" aria-hidden="true"><use href="/icons/lucide.svg#phone"/></svg> @ph</span> }</div>
+ @if (o.DisputeNote != null) { <div class="alert err">@L["Dispute:"] @o.DisputeNote</div> }
+ @if (Me.HasPermission(Modules2.Marketplace, "Edit")) { <div class="quick" style="margin-top:8px">
+  @if (seller && o.Status == OrderStatus.Confirmed) { <form asp-action="SetStatus" method="post"><input type="hidden" name="id" value="@o.Id" /><button name="status" value="Dispatched" class="btn sm"><svg class="i" aria-hidden="true"><use href="/icons/lucide.svg#tractor"/></svg> @L["Dispatched"]</button></form> }
+  @if (!seller && o.Status == OrderStatus.Dispatched) { <form asp-action="SetStatus" method="post"><input type="hidden" name="id" value="@o.Id" /><button name="status" value="Delivered" class="btn sm"><svg class="i" aria-hidden="true"><use href="/icons/lucide.svg#package"/></svg> @L["Received"]</button></form> }
+  @if (o.Status is OrderStatus.Pending or OrderStatus.Confirmed) { <form asp-action="SetStatus" method="post"><input type="hidden" name="id" value="@o.Id" /><button name="status" value="Cancelled" class="btn sm danger">@L["Cancel"]</button></form> }
+  @if (o.Status is OrderStatus.Dispatched or OrderStatus.Delivered) { <form asp-action="SetStatus" method="post" class="quick"><input type="hidden" name="id" value="@o.Id" /><input name="note" placeholder="@L["Dispute reason"]" style="width:150px" /><button name="status" value="Disputed" class="btn sm danger"><svg class="i" aria-hidden="true"><use href="/icons/lucide.svg#flag"/></svg></button></form> }
+  @if (!seller && o.PaidAmount < o.Total) { <form asp-action="Pay" method="post" class="quick"><input type="hidden" name="id" value="@o.Id" /><input name="amount" type="number" step="1" placeholder="@L["₹ paid"]" style="width:100px" /><button class="btn sm alt">@L["Common.Pay"]</button></form> }
+  @if (!seller && o.Status == OrderStatus.Delivered) { <form asp-controller="Reviews" asp-action="Create" method="post" class="quick"><input type="hidden" name="kind" value="Seller" /><input type="hidden" name="targetTenantId" value="@o.SellerTenantId" /><input type="hidden" name="returnUrl" value="/Marketplace/Orders" /><select name="rating" style="width:70px"><option>5</option><option>4</option><option>3</option><option>2</option><option>1</option></select><button class="btn sm alt">⭐</button></form> }
+ </div> } </div> }</div><partial name="_Pager" model='"page"' /> } }

@@ -1,0 +1,8 @@
+@model KrushiMitra.Web.Services.NavItem[]
+@{ ViewData["Title"] = L["Adm.Menu"]; var user = (AppUser)ViewBag.User; var hidden = (HashSet<string>)ViewBag.Hidden; }
+<div class="pagehead"><h1><svg class="i" aria-hidden="true"><use href="/icons/lucide.svg#menu"/></svg> @L["Adm.Menu"] — @user.FullName</h1><a class="btn ghost" href="/Admin/Users">@L["Users"]</a></div>
+@await Html.PartialAsync("_Msg")
+<p class="alert">@L["Adm.MenuHint"]</p>
+<form method="post" class="card">@Html.AntiForgeryToken()<div class="grid g3">
+@foreach (var n in Model) { <label style="display:flex;gap:8px;align-items:center"><input type="checkbox" name="show" value="@n.Url" style="width:auto" checked="@(!hidden.Contains(n.Url))" disabled="@(n.Url == "/")" /><svg class="i" aria-hidden="true"><use href="/icons/lucide.svg#@n.Icon"/></svg> @L[n.Key]</label> }
+</div><button class="btn" style="margin-top:12px">@L["Common.Save"]</button></form>

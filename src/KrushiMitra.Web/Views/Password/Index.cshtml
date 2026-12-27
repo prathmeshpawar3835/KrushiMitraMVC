@@ -1,0 +1,9 @@
+@{ ViewData["Title"] = L["Pw.Title"]; }
+@await Html.PartialAsync("_Msg")
+<div class="card" style="max-width:460px"><h1>@L["Pw.Title"]</h1>
+<form method="post">@Html.AntiForgeryToken()
+  <label for="current">@L["Pw.Current"]</label><input id="current" name="current" type="password" autocomplete="current-password" required />
+  <label for="password">@L["Pw.New"]</label><input id="password" name="password" type="password" autocomplete="new-password" minlength="8" required />
+  <label for="again">@L["Pw.Again"]</label><input id="again" name="again" type="password" autocomplete="new-password" minlength="8" required />
+  <div class="quick" style="margin-top:14px"><button class="btn">@L["Common.Save"]</button><a class="btn ghost" href="/Profile">@L["Common.Cancel"]</a></div>
+</form></div>

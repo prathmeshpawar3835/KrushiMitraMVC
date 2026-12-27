@@ -1,0 +1,5 @@
+@model CommunityPost
+@{ ViewData["Title"] = Model.Title; var cs = (List<CommunityComment>)ViewBag.Comments; }
+<div class="card"><h1>@Model.Title</h1><div style="white-space:pre-wrap">@Model.Body</div><div style="color:var(--mut);font-size:13px"><svg class="i" aria-hidden="true"><use href="/icons/lucide.svg#users"/></svg> @Model.AuthorName · @Model.CreatedAtUtc.ToString("dd-MM-yyyy") @(Model.IsHidden ? "· hidden pending review" : "")</div></div>
+<h2 style="margin-top:14px">@L["Answers"]</h2>@foreach (var c in cs.Paged(Context)) { <div class="card" style="margin-bottom:8px;@(c.ByExpert ? "border-left:4px solid var(--g)" : "")"><b>@c.AuthorName</b> @(c.ByExpert ? "👨‍🔬 expert" : "")<div style="white-space:pre-wrap">@c.Body</div></div> }<partial name="_Pager" model='"page"' />
+@if (Me.HasPermission(Modules2.Community, "Add") && !Model.IsHidden) { <form asp-action="Comment" method="post" class="card">@Html.AntiForgeryToken()<input type="hidden" name="id" value="@Model.Id" /><textarea name="body" rows="2" required maxlength="1500"></textarea><div class="quick" style="margin-top:8px"><button class="btn">@L["Common.Submit"]</button></div></form> }

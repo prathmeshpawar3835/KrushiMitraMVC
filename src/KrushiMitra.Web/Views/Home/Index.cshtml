@@ -1,0 +1,38 @@
+@inject KrushiMitra.Web.Services.DairyFarmerService Dairies
+@inject KrushiMitra.Application.Abstractions.ICurrentUser Who
+@model KrushiMitra.Web.Controllers.DashboardVm
+@using System.Globalization
+@{ ViewData["Title"] = L["Nav.Dashboard"]; var inr = new CultureInfo("en-IN"); string M(decimal v) => "₹" + v.ToString("N0", inr);
+   
+   var profit = Model.Income - Model.Expenses; }
+<div class="hero art"><div><h1>@L["Auth.Welcome"], @User.FindFirst("name_full")?.Value</h1><div>@L["App.Tagline"]</div></div><img src="/img/farm.svg" alt="" width="480" height="270" /></div>
+@await Html.PartialAsync("_Msg")
+<div class="quick" style="margin-bottom:14px">
+  @if (Me.HasPermission(Modules.Spray, "Add")) { <a class="btn" href="/Spray/Create"><svg class="i" aria-hidden="true"><use href="/icons/lucide.svg#droplets"/></svg> @L["Nav.Spray"]</a> }
+  @if (Me.HasPermission(Modules.Finance, "Add")) { <a class="btn alt" href="/Finance/Create">₹ @L["Fin.Expense"]</a> }
+  @if (Me.HasPermission(Modules.Harvest, "Add")) { <a class="btn alt" href="/Harvest/Create"><svg class="i" aria-hidden="true"><use href="/icons/lucide.svg#shopping-basket"/></svg> @L["Nav.Harvest"]</a> }
+  @if (Me.HasPermission(Modules.Sales, "Add")) { <a class="btn alt" href="/Sales/Create"><svg class="i" aria-hidden="true"><use href="/icons/lucide.svg#receipt-indian-rupee"/></svg> @L["Nav.Sales"]</a> }
+</div>
+<div class="bento">
+  <div class="card kpi feature w2 h2"><svg class="i" aria-hidden="true"><use href="/icons/lucide.svg#wallet"/></svg><div class="l">@L["Dash.Profit"]</div><div class="v @(profit >= 0 ? "pos" : "neg")">@M(profit)</div></div>
+  <div class="card kpi"><svg class="i" aria-hidden="true"><use href="/icons/lucide.svg#indian-rupee"/></svg><div class="l">@L["Dash.Income"]</div><div class="v">@M(Model.Income)</div></div>
+  <div class="card kpi"><svg class="i" aria-hidden="true"><use href="/icons/lucide.svg#receipt-indian-rupee"/></svg><div class="l">@L["Dash.Expenses"]</div><div class="v">@M(Model.Expenses)</div></div>
+  <div class="card kpi"><svg class="i" aria-hidden="true"><use href="/icons/lucide.svg#wheat"/></svg><div class="l">@L["Dash.TotalFarms"]</div><div class="v"><span data-count="@Model.Farms">@Model.Farms</span></div></div>
+  <div class="card kpi"><svg class="i" aria-hidden="true"><use href="/icons/lucide.svg#sprout"/></svg><div class="l">@L["Dash.ActiveCrops"]</div><div class="v"><span data-count="@Model.ActiveCrops">@Model.ActiveCrops</span></div></div>
+  <div class="card kpi"><svg class="i" aria-hidden="true"><use href="/icons/lucide.svg#leaf"/></svg><div class="l">@L["Dash.TotalLand"]</div><div class="v">@Model.Acres.ToString("0.##") @L["Common.Acres"]</div></div>
+  <div class="card kpi"><svg class="i" aria-hidden="true"><use href="/icons/lucide.svg#chart-pie"/></svg><div class="l">@L["Dash.PerAcre"]</div><div class="v">@M(Model.Acres > 0 ? Model.Expenses / Model.Acres : 0)</div></div>
+  <div class="card kpi"><svg class="i" aria-hidden="true"><use href="/icons/lucide.svg#calendar"/></svg><div class="l">@L["Dash.Pending"]</div><div class="v">@M(Model.Pending)</div></div>
+  <div class="card kpi"><svg class="i" aria-hidden="true"><use href="/icons/lucide.svg#package"/></svg><div class="l">@L["Dash.LowStock"]</div><div class="v @(Model.LowStock > 0 ? "neg" : "")">@Model.LowStock</div></div>
+</div>
+<div class="grid g2" style="margin-top:14px">
+  <partial name="_Pie" model="@(new PieChart(L["Dash.ExpenseByCategory"], Model.ByCategory.Select(c => (L.E(c.Label).ToString()!, c.Value)).ToList()))" />
+  <partial name="_Pie" model="@(new PieChart(L["Ch.PaidDue"], new() { (L["Ch.Paid"], Model.Expenses - Model.Pending), (L["Ch.Due"], Model.Pending) }))" />
+  <partial name="_Bars" model="@(new BarChart(L["Dash.MonthlyTrend"], L["Fin.Expense"], L["Fin.Income"], Model.Monthly.Select(m => (m.Month, m.Expense, m.Income)).ToList()))" />
+</div>
+<p class="alert" style="margin-top:14px">ℹ @L["Dash.Disclaimer"]</p>
+
+@if (Who.HasPermission(Modules2.Dairy, "View") && !Who.HasPermission(Modules2.Dairy, "Manage"))
+{
+    var mine = await Dairies.MembershipsAsync(Who.TenantId);
+    if (mine.Count > 0) { <a class="card" href="/MyDairy" style="display:block;margin-top:12px;color:inherit"><h2><svg class="i" aria-hidden="true"><use href="/icons/lucide.svg#milk"/></svg> @L["Dy.MyMilk"]</h2><span>@string.Join(" · ", mine.Select(m => m.Dairy))</span></a> }
+}

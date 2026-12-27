@@ -1,0 +1,7 @@
+@{ var role = (AppRole)ViewBag.Role; var granted = (HashSet<string>)ViewBag.Granted; ViewData["Title"] = L.E(role.Name); var canEdit = Me.HasPermission(Modules.Roles, "Manage"); }
+<div class="pagehead"><h1><svg class="i" aria-hidden="true"><use href="/icons/lucide.svg#key-round"/></svg> @L.E(role.Name)</h1><a class="btn ghost" href="/Admin/RoleList">@L["← Roles"]</a></div>
+@await Html.PartialAsync("_Msg")
+<p class="alert">@L["Changes apply after the affected users sign in again (their sessions are invalidated on save)."]</p>
+<form method="post">@Html.AntiForgeryToken()<div class="card tablewrap"><table><thead><tr><th>@L["Module"]</th>@foreach (var a in PermissionActions.All) { <th>@L["Act." + a]</th> }</tr></thead><tbody>
+@foreach (var m in Modules.All) { <tr><td><b>@L["Mod." + m]</b></td>@foreach (var a in PermissionActions.All) { <td><input type="checkbox" name="grant" value="@(m + "." + a)" style="width:auto" checked="@granted.Contains($"{m}.{a}")" disabled="@(!canEdit)" /></td> }</tr> }</tbody></table></div>
+@if (canEdit) { <button class="btn" style="margin-top:12px">@L["Common.Save"]</button> }</form>

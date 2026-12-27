@@ -1,0 +1,15 @@
+@model KrushiMitra.Web.Controllers.OwnDoctor
+@{ ViewData["Title"] = Model.Party.Name; var entries = (List<KhataEntry>)ViewBag.Entries; }
+<div class="pagehead"><h1><svg class="i" aria-hidden="true"><use href="/icons/lucide.svg#stethoscope"/></svg> @Model.Party.Name</h1><div class="quick">@if (!string.IsNullOrEmpty(Model.Party.Phone)) { <a class="btn alt" href="tel:@Model.Party.Phone"><svg class="i" aria-hidden="true"><use href="/icons/lucide.svg#phone"/></svg> @Model.Party.Phone</a> }<a class="btn alt" href="/DoctorAccounts"><svg class="i" aria-hidden="true"><use href="/icons/lucide.svg#notebook-tabs"/></svg> @L["Vd.Title"]</a></div></div>
+@await Html.PartialAsync("_Msg")@if (TempData["Err"] is string e) { <div class="alert err pop">@L[e]</div> }
+<div class="grid g4" style="margin-bottom:12px"><div class="card kpi"><div class="l">@L["Vw.Total"]</div><div class="v">₹@Model.Billed.ToString("N0")</div></div><div class="card kpi"><div class="l">@L["Vd.Paid"]</div><div class="v pos">₹@Model.Paid.ToString("N0")</div></div><div class="card kpi"><div class="l">@L["Vw.Balance"]</div><div class="v neg">₹@Model.Due.ToString("N0")</div></div></div>
+@if (ViewBag.Registered == true) { <div class="alert">@L["Vd.Registered.NoAdd"]</div> }
+else {
+<form asp-action="Add" asp-route-id="@Model.Party.Id" method="post" class="card">@Html.AntiForgeryToken()<div class="formgrid">
+<div><label>@L["Common.Date"]</label><input type="date" name="date" value="@KrushiMitra.Web.Services.IndiaTime.Now.ToString("yyyy-MM-dd")" /></div>
+<div><label>@L["Vd.BillAmount"] ₹</label><input type="number" name="bill" min="0" step="0.01" value="0" /></div>
+<div><label>@L["Vd.Paid"] ₹</label><input type="number" name="paid" min="0" step="0.01" value="0" /></div>
+<div><label>@L["Vd.For"]</label><input name="note" maxlength="200" /></div></div><button class="btn" style="margin-top:8px">@L["Common.Save"]</button></form>
+}
+<div class="card tablewrap" style="margin-top:12px"><table><tbody>@foreach (var x in entries.Paged(Context)) { <tr><td>@x.Date.ToString("dd-MM-yyyy")</td><td>@x.Note</td><td class="num @(x.Gave ? "pos" : "neg")">@(x.Gave ? L["Vd.Paid"] : L["Vw.Bill"]) ₹@x.Amount.ToString("N0")</td></tr> }</tbody></table></div><partial name="_Pager" model='"page"' />
+@if (ViewBag.Registered != true) { <p><a href="/Khata/Party/@Model.Party.Id">@L["Vd.Edit"]</a></p> }

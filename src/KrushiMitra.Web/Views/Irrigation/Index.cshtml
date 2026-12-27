@@ -1,0 +1,8 @@
+@model List<IrrigationRecord>
+@{ ViewData["Title"] = L["Nav.Irrigation"]; }
+<div class="pagehead"><h1>@L["Nav.Irrigation"]</h1>@if (Me.HasPermission(Modules.Irrigation, "Add")) { <a class="btn" href="/Irrigation/Create"><svg class="i" aria-hidden="true"><use href="/icons/lucide.svg#plus"/></svg> @L["Common.Add"]</a> }</div>
+@await Html.PartialAsync("_Msg")
+@if (!Model.Any()) { <div class="card empty"><div class="big"><svg class="i" aria-hidden="true"><use href="/icons/lucide.svg#shower-head"/></svg></div>@L["Common.NoData"]</div> } else {
+<div class="grid g4" style="margin-bottom:12px"><div class="card kpi"><div class="l">@L["Irr.Duration"]</div><div class="v">@Model.Sum(i => i.DurationHours).ToString("0.#")</div></div><div class="card kpi"><div class="l">@L["Irr.Electricity"]</div><div class="v">@Model.Sum(i => i.ElectricityUnits).ToString("0.#")</div></div><div class="card kpi"><div class="l">@L["Common.Cost"]</div><div class="v">₹@Model.Sum(i => i.Cost).ToString("N0")</div></div></div>
+<div class="card tablewrap"><table><thead><tr><th>@L["Common.Date"]</th><th>@L["Irr.Method"]</th><th>@L["Irr.Source"]</th><th class="num">@L["Irr.Duration"]</th><th class="num">@L["Common.Cost"]</th><th></th></tr></thead><tbody>
+@foreach (var i in Model.Paged(Context)) { <tr><td>@i.Date.ToString("dd-MM-yyyy")</td><td>@L.E(i.Method)</td><td>@L.E(i.Source)</td><td class="num">@i.DurationHours.ToString("0.#")</td><td class="num">₹@i.Cost.ToString("N0")</td><td><partial name="_Row" model='new KrushiMitra.Web.Services.RowAct("irrigation", i.Id, false, Me.HasPermission(Modules.Irrigation, "Delete"))' /></td></tr> }</tbody></table></div><partial name="_Pager" model='"page"' /> }

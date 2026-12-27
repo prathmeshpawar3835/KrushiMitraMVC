@@ -1,0 +1,24 @@
+@model KrushiMitra.Web.Controllers.DairyDash
+@{ ViewData["Title"] = L["Dy.Title"]; var am = Model.Today.Where(c => c.Shift == MilkShift.Morning).Sum(c => c.Litres); var pm = Model.Today.Where(c => c.Shift == MilkShift.Evening).Sum(c => c.Litres); var total = am + pm;
+   var came = Model.Today.Select(c => c.MemberId).Distinct().Count(); var share = Model.Members > 0 ? Math.Min(100, came * 100 / Model.Members) : 0;
+   var fat = total > 0 ? Model.Today.Sum(c => c.Fat * c.Litres) / total : 0; var max = Math.Max(1, Model.Days.Max(d => d.Litres)); }
+<div class="pagehead"><h1><svg class="i" aria-hidden="true"><use href="/icons/lucide.svg#milk"/></svg> @L["Dy.Title"]</h1><a class="btn" href="/Dairy/Collect"><svg class="i" aria-hidden="true"><use href="/icons/lucide.svg#plus"/></svg> @L["Dy.Collect"]</a></div>
+<partial name="_Nav" />
+@if ((int)(ViewBag.Pending ?? 0) > 0) { <a class="alert pulse" href="/Dairy/Requests">@L["Dy.Requests"]: @ViewBag.Pending</a> }
+@if (Model.NeedsRate) { <a class="alert err" href="/Dairy/Rates">@L["Dy.NoRate"]</a> }
+<div class="grid g4">
+  <div class="card kpi"><svg class="i" aria-hidden="true"><use href="/icons/lucide.svg#milk"/></svg><div class="l">@L["Dy.TodayMilk"]</div><div class="v">@total.ToString("0.##") L</div><small>☀ @am.ToString("0.##") · 🌙 @pm.ToString("0.##")</small></div>
+  <div class="card kpi"><svg class="i" aria-hidden="true"><use href="/icons/lucide.svg#indian-rupee"/></svg><div class="l">@L["Dy.TodayAmount"]</div><div class="v">₹@Model.Today.Sum(c => c.Amount).ToString("N0")</div><small>@L["Dy.AvgFat"] @fat.ToString("0.0#")</small></div>
+  <div class="card kpi"><svg class="i" aria-hidden="true"><use href="/icons/lucide.svg#wallet"/></svg><div class="l">@L["Dy.ToPay"]</div><div class="v neg">₹@Model.ToPay.ToString("N0")</div><small>@L["Dy.Members"]: @Model.Members</small></div>
+  <div class="card kpi"><svg class="i" aria-hidden="true"><use href="/icons/lucide.svg#receipt-indian-rupee"/></svg><div class="l">@L["Dy.ToReceive"]</div><div class="v pos">₹@Model.ToReceive.ToString("N0")</div><small>@L["Dy.CustomerToday"] @Model.CustomerToday.ToString("0.##") L</small></div>
+</div>
+<div class="card" style="margin:16px 0"><div class="quick" style="justify-content:space-between"><h2 style="margin:0">@L["Dy.CameToday"]</h2><b>@came / @Model.Members</b></div>
+  <div class="progressline" role="img" aria-label="@share%"><i style="width:@share%"></i></div></div>
+<div class="card"><h2>@L["Dy.Last14"]</h2>
+  <div class="bars">@foreach (var d in Model.Days) { <div title="@d.Date.ToString("dd-MM"): @d.Litres.ToString("0.##") L · ₹@d.Amount.ToString("N0")"><small>@(d.Litres > 0 ? d.Litres.ToString("0.#") : "")</small><i style="height:@((int)(d.Litres / max * 100))px"></i><small>@d.Date.ToString("dd")</small></div> }</div>
+</div>
+@if (Model.Alerts.Any()) { <div class="card" style="margin-top:12px"><h2>@L["Dy.Alerts"]</h2>@foreach (var a in Model.Alerts) { <div class="quick" style="justify-content:space-between"><a href="/Dairy/Member/@a.Member.Id">@a.Member.Code · @a.Member.Name</a><span class="neg">@L[a.Key]: @a.Was.ToString("0.0#") → @a.Now.ToString("0.0#") (@a.Date.ToString("dd-MM"))</span></div> }<small>@L["Dy.AlertHint"]</small></div> }
+<div class="grid g2" style="margin-top:12px">
+  <partial name="_Pie" model="@(new KrushiMitra.Web.Services.PieChart(L["Dy.TodayMix"], Enum.GetValues<MilkType>().Select(t => (L["Dy." + t].Value, Model.Today.Where(c => c.MilkType == t).Sum(c => c.Litres))).ToList(), false))" />
+  <div class="card"><h2>@L["Dy.LowStock"]</h2>@if (!Model.LowStock.Any()) { <div class="empty">@L["Common.NoData"]</div> }@foreach (var s in Model.LowStock) { <div class="quick"><b>@s.Name</b><span class="neg">@s.Quantity.ToString("0.##") @s.Unit</span></div> }</div>
+</div>

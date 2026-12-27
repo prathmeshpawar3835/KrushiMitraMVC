@@ -1,0 +1,8 @@
+@model List<ExpertProfile>
+@{ ViewData["Title"] = L["Nav.Experts"]; var rt = (Dictionary<Guid, double>)ViewBag.Ratings; }
+<div class="pagehead"><h1><svg class="i" aria-hidden="true"><use href="/icons/lucide.svg#graduation-cap"/></svg> @L["Nav.Experts"]</h1><div class="quick"><a class="btn alt" href="/Experts/Inbox">@L["Consultations"]</a>@if (Me.HasPermission(Modules2.Experts, "Manage")) { <a class="btn" href="/Experts/Profile">@L["My profile"]</a> }</div></div>
+<p class="alert">@L["Advice from experts is their own professional opinion. AI suggestions in this app are not expert advice."]</p>
+<form method="get" class="quick" style="margin-bottom:12px"><input name="q" placeholder="@L["Name, crop, district"]" /><button class="btn alt"><svg class="i" aria-hidden="true"><use href="/icons/lucide.svg#search"/></svg></button></form>
+@if (!Model.Any()) { <div class="card empty">@L["Common.NoData"]</div> }
+<div class="grid g2">@foreach (var e in Model.Paged(Context)) { <div class="card"><div class="pagehead"><h2>@e.Name</h2><span class="badge"><svg class="i" aria-hidden="true"><use href="/icons/lucide.svg#circle-check"/></svg> @L["verified"]</span></div><div>@e.Qualification</div><div style="color:var(--mut)">@e.Specialization · @e.District @(rt.TryGetValue(e.TenantId, out var r) ? "· ⭐ " + r.ToString("0.0") : "")</div><div class="v" style="font-weight:700">@(e.FeeInr == 0 ? L["Free"].Value : "₹" + e.FeeInr.ToString("N0"))</div>
+ @if (e.TenantId != Me.TenantId && Me.HasPermission(Modules2.Experts, "Add")) { <a class="btn sm" style="margin-top:8px" href="/Experts/Ask/@e.Id">@L["Ask a question"]</a> } </div> }</div><partial name="_Pager" model='"page"' />

@@ -1,0 +1,14 @@
+@model List<VetProfile>
+<div class="grid g2">@foreach (var v in Model.Paged(Context)) {
+  var digits = new string(v.Phone.Where(char.IsDigit).ToArray()); var wa = digits.Length == 10 ? "91" + digits : digits;
+  <article class="card vet">
+    <div class="vet-head"><span class="vet-av"><svg class="i" aria-hidden="true"><use href="/icons/lucide.svg#stethoscope"/></svg></span><div><h2>@v.Name</h2><div>@v.Qualification · <span class="badge"><svg class="i" aria-hidden="true"><use href="/icons/lucide.svg#circle-check"/></svg> @L["Vet.Verified"]</span></div></div></div>
+    @if (!string.IsNullOrEmpty(v.ClinicName)) { <div><b>@v.ClinicName</b></div> }
+    <div style="color:var(--mut)"><svg class="i" aria-hidden="true"><use href="/icons/lucide.svg#flag"/></svg> @(string.IsNullOrEmpty(v.Address) ? "" : v.Address + ", ")@v.Village, @L["Auth.Taluka"] @v.Taluka</div>
+    @if (!string.IsNullOrEmpty(v.Services)) { <div>@v.Services</div> }
+    <div style="color:var(--mut)">@if (!string.IsNullOrEmpty(v.Timings)) { <span><svg class="i" aria-hidden="true"><use href="/icons/lucide.svg#calendar"/></svg> @v.Timings</span> } @if (v.VisitFee > 0) { <span> · @L["Vet.Fee"] ₹@v.VisitFee.ToString("N0")</span> } @if (v.HomeVisit) { <span> · <svg class="i" aria-hidden="true"><use href="/icons/lucide.svg#house"/></svg> @L["Vet.HomeVisit"]</span> }</div>
+    <div style="font-size:12px;color:var(--mut)">@L["Vet.RegNo"]: @v.RegistrationNumber</div>
+    <div class="vet-phone"><svg class="i" aria-hidden="true"><use href="/icons/lucide.svg#phone"/></svg> @v.Phone</div>
+    <div class="quick"><a class="btn" href="/Visits/New/@v.Id"><svg class="i" aria-hidden="true"><use href="/icons/lucide.svg#inbox"/></svg> @L["Vw.Request"]</a><a class="btn alt" href="tel:@v.Phone.Replace(" ", "")"><svg class="i" aria-hidden="true"><use href="/icons/lucide.svg#phone"/></svg> @L["Vet.Call"]</a><a class="btn alt" href="https://wa.me/@wa" target="_blank" rel="noopener noreferrer"><svg class="i" aria-hidden="true"><use href="/icons/lucide.svg#messages-square"/></svg> @L["WhatsApp"]</a></div>
+  </article> }
+</div><partial name="_Pager" model='"page"' />

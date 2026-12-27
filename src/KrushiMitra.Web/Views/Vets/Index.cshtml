@@ -1,0 +1,10 @@
+@model KrushiMitra.Web.Services.VetSearch
+@{ ViewData["Title"] = L["Nav.Vets"]; var ready = !string.IsNullOrWhiteSpace(Model.Taluka) && !string.IsNullOrWhiteSpace(Model.District); }
+<div class="pagehead"><h1><svg class="i" aria-hidden="true"><use href="/icons/lucide.svg#stethoscope"/></svg> @L["Nav.Vets"]</h1><a class="btn alt" href="/DoctorAccounts"><svg class="i" aria-hidden="true"><use href="/icons/lucide.svg#notebook-tabs"/></svg> @L["Vd.Title"]</a><a class="btn alt" href="/Visits/Mine"><svg class="i" aria-hidden="true"><use href="/icons/lucide.svg#inbox"/></svg> @L["Vw.MyRequests"]</a></div>@await Html.PartialAsync("_Msg")
+<details class="card" style="margin-bottom:12px" open="@(!ready)"><summary><b><svg class="i" aria-hidden="true"><use href="/icons/lucide.svg#flag"/></svg> @L["Vet.MyPlace"]:</b> @Model.Village @(ready ? "· " + L["Auth.Taluka"] + " " + Model.Taluka + " · " + Model.District : "")</summary>
+  <form asp-action="SetLocation" method="post">@Html.AntiForgeryToken()<div class="formgrid"><div><label>@L["Auth.Village"]</label><input name="village" value="@Model.Village" maxlength="60" /></div><div><label>@L["Auth.Taluka"]</label><input name="taluka" value="@Model.Taluka" maxlength="60" required /></div><div><label>@L["Auth.District"]</label><input name="district" value="@Model.District" maxlength="60" required /></div></div><button class="btn sm" style="margin-top:8px">@L["Common.Save"]</button></form></details>
+@if (ready) {
+  <div class="quick" style="margin-bottom:12px"><a class="chip @(Model.ByVillage ? "" : "on")" href="/Vets">@L["Vet.InTaluka"]</a><a class="chip @(Model.ByVillage ? "on" : "")" href="/Vets?scope=village">@L["Vet.InVillage"]</a></div>
+  if (Model.Vets.Count == 0) { <div class="card empty"><div class="big"><svg class="i" aria-hidden="true"><use href="/icons/lucide.svg#stethoscope"/></svg></div>@L["Vet.None"]</div> } else { <partial name="_Cards" model="Model.Vets" /> }
+} else { <div class="alert">@L["Vet.NeedPlace"]</div> }
+<p style="color:var(--mut);font-size:13px">@L["Vet.Note"]</p>

@@ -1,0 +1,35 @@
+@model List<DairyRate>
+@{ ViewData["Title"] = L["Dy.Rates"]; var inv = System.Globalization.CultureInfo.InvariantCulture; var now = DateTime.Today;
+   string N(decimal d) => d.ToString("0.##", inv);
+   var current = Model.Where(r => r.EffectiveFrom <= now).GroupBy(r => r.MilkType).ToDictionary(g => g.Key, g => g.First()); }
+<div class="pagehead"><h1>@L["Dy.Rates"]</h1></div>
+<partial name="_Nav" />
+<div class="card"><b>@L["Dy.RateEasy"]</b><br /><small>@L["Dy.RateEasyHint"]</small></div>
+<div class="grid g2" style="margin-top:12px">
+@foreach (var t in Enum.GetValues<MilkType>()) {
+  var has = current.TryGetValue(t, out var r); var buffalo = t == MilkType.Buffalo;
+  // usual starting figures; the price itself is always the dairy's own
+  var fat = has ? r!.BaseFat : buffalo ? 6.0m : 3.5m; var snf = has ? r!.BaseSnf : buffalo ? 9.0m : 8.5m;
+  var fatStep = has ? r!.FatStep : buffalo ? 0.50m : 0.30m; var snfStep = has ? r!.SnfStep : 0.20m;
+  var from = Model.Any(x => x.MilkType == t) ? now : new DateTime(now.Year, now.Month, 1);
+  <form method="post" asp-action="AddRate" class="card ratecard">@Html.AntiForgeryToken()<input type="hidden" name="milkType" value="@t" />
+    <h2>@L["Dy." + t] @if (has) { <span class="badge">₹@r!.BaseRate.ToString("0.00")</span> } else { <span class="badge low">@L["Dy.RateMissing"]</span> }</h2>
+    <label>@L["Dy.PriceFor"] @fat.ToString("0.0") / @snf.ToString("0.0") (₹ / L)</label>
+    <div class="stepper"><button type="button" class="btn alt" data-step="-1">−1</button><input name="baseRate" type="number" step="0.01" min="0.01" max="500" inputmode="decimal" required value="@(has ? N(r!.BaseRate) : "")" /><button type="button" class="btn alt" data-step="1">+1</button></div>
+    <p class="ratepeek" data-peek></p>
+    <details><summary>@L["Dy.RateAdvanced"]</summary><div class="formgrid">
+      <div><label>@L["Dy.BaseFat"]</label><input name="baseFat" type="number" step="0.1" min="0.1" max="15" value="@N(fat)" required /></div>
+      <div><label>@L["Dy.BaseSnf"]</label><input name="baseSnf" type="number" step="0.1" min="0.1" max="15" value="@N(snf)" required /></div>
+      <div><label>@L["Dy.FatStep"]</label><input name="fatStep" type="number" step="0.01" min="0" max="20" value="@N(fatStep)" required /></div>
+      <div><label>@L["Dy.SnfStep"]</label><input name="snfStep" type="number" step="0.01" min="0" max="20" value="@N(snfStep)" required /></div>
+      <div><label>@L["Dy.From"]</label><input name="effectiveFrom" type="date" value="@from.ToString("yyyy-MM-dd", inv)" /></div></div></details>
+    <div class="quick" style="margin-top:8px"><button class="btn">@L["Common.Save"]</button></div>
+  </form>
+}
+</div>
+@if (Model.Count > 0) { <h2>@L["Dy.RateHistory"]</h2> }
+@foreach (var r in Model.Paged(Context)) { <div class="card" style="margin-top:12px"><div class="quick" style="justify-content:space-between"><b>@L["Dy." + r.MilkType] · @r.EffectiveFrom.ToString("dd-MM-yyyy")</b><small>@r.BaseFat.ToString("0.0#") / @r.BaseSnf.ToString("0.0#") = ₹@r.BaseRate.ToString("0.00")</small>
+  <form method="post" asp-action="DeleteRate" asp-route-id="@r.Id" data-confirm="@L["Dy.ConfirmDelete"]">@Html.AntiForgeryToken()<button class="btn alt" aria-label="@L["Dy.Delete"]">✕</button></form></div>
+  <details><summary>@L["Dy.Chart"]</summary><div class="tablewrap"><table><thead><tr><th>Fat \ SNF</th>@for (var j = -3; j <= 3; j++) { <th class="num">@((r.BaseSnf + j * 0.1m).ToString("0.0"))</th> }</tr></thead><tbody>
+  @for (var i = -5; i <= 10; i++) { var f = r.BaseFat + i * 0.1m; <tr><th>@f.ToString("0.0")</th>@for (var j = -3; j <= 3; j++) { <td class="num">@DairyMath.Rate(r, f, r.BaseSnf + j * 0.1m).ToString("0.00")</td> }</tr> }
+  </tbody></table></div></details></div> }<partial name="_Pager" model='"page"' />

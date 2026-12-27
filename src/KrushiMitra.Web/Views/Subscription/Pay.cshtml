@@ -1,0 +1,5 @@
+@{ ViewData["Title"] = L["Pay"]; var plan = (SubscriptionPlan)ViewBag.Plan; }
+<div class="card"><h1>@plan.Name — ₹@(((decimal)ViewBag.Amount).ToString("N0"))</h1>@if ((bool)ViewBag.Test) { <p class="alert">@L["Test mode — use Razorpay's published test cards. No real money is charged."]</p> }
+<form id="payform" asp-action="Verify" method="post">@Html.AntiForgeryToken()<input type="hidden" name="razorpay_order_id" /><input type="hidden" name="razorpay_payment_id" /><input type="hidden" name="razorpay_signature" /></form>
+<button class="btn" id="paybtn" data-key="@ViewBag.Key" data-order="@ViewBag.Order" data-amount="@(((decimal)ViewBag.Amount * 100).ToString("0"))" data-name="KrushiMitra" data-desc="@plan.Name">@L["Pay securely"]</button> <a class="btn ghost" href="/Subscription">@L["Common.Cancel"]</a></div>
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script><script src="~/js/pay.js"></script>

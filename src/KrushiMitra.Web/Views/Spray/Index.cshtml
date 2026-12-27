@@ -1,0 +1,9 @@
+@model List<SprayRecord>
+@{ ViewData["Title"] = L["Nav.Spray"]; }
+<div class="pagehead"><h1>@L["Nav.Spray"]</h1>@if (Me.HasPermission(Modules.Spray, "Add")) { <a class="btn" href="/Spray/Create"><svg class="i" aria-hidden="true"><use href="/icons/lucide.svg#plus"/></svg> @L["Common.Add"]</a> }</div>
+@await Html.PartialAsync("_Msg")
+<p class="alert"><svg class="i" aria-hidden="true"><use href="/icons/lucide.svg#triangle-alert"/></svg> @L["Spray.Safety"]</p>
+@if (!Model.Any()) { <div class="card empty"><div class="big"><svg class="i" aria-hidden="true"><use href="/icons/lucide.svg#droplets"/></svg></div>@L["Common.NoData"]</div> } else {
+<div class="card tablewrap"><table><thead><tr><th>@L["Common.Date"]</th><th>@L["Crop.Crop"]</th><th>@L["Spray.Pest"]</th><th>@L["Spray.Product"]</th><th class="num">@L["Spray.Total"]</th><th class="num">@L["Spray.PerAcre"]</th><th>@L["Spray.Next"]</th><th></th></tr></thead><tbody>
+@foreach (var s in Model.Paged(Context)) { <tr><td>@s.SprayDate.ToString("dd-MM-yyyy")</td><td>@s.Crop?.CropMaster.Local()</td><td>@s.PestOrDisease</td><td>@string.Join(", ", s.Items.Select(i => $"{i.InventoryItem?.Name} {i.Quantity:0.##}"))</td>
+ <td class="num">₹@s.TotalCost.ToString("N0")</td><td class="num">₹@KrushiMitra.Application.Calculators.SprayCalculator.PerAcre(s.TotalCost, s.AreaAcres).ToString("N0")</td><td>@s.NextSprayDate?.ToString("dd-MM-yyyy")</td><td><partial name="_Row" model='new KrushiMitra.Web.Services.RowAct("spray", s.Id, false, Me.HasPermission(Modules.Spray, "Delete"))' /></td></tr> }</tbody></table></div><partial name="_Pager" model='"page"' /> }

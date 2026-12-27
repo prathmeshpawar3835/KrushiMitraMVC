@@ -1,0 +1,24 @@
+@{ ViewData["Title"] = L["Ai.Keys"]; var p = (KrushiMitra.Web.Services.AiProviderOptions?)ViewBag.Provider; var end = (string?)ViewBag.AiEnd; var market = (string?)ViewBag.MarketEnd; }
+<h1><svg class="i" aria-hidden="true"><use href="/icons/lucide.svg#key-round"/></svg> @L["Ai.Keys"]</h1>
+@await Html.PartialAsync("_Msg")@if (TempData["Ok"] is string ok) { <div class="alert">@L[ok]</div> }
+@if (TempData["Err"] is string err) { <div class="alert err pop">@L[err] @TempData["Why"]</div> }
+<div class="card"><h2>@L["Nav.Assistant"]</h2>
+  <p style="color:var(--mut)">@L["Ai.Note"]</p>
+  <form asp-action="AiSave" method="post" autocomplete="off">@Html.AntiForgeryToken()
+    <div class="formgrid">
+      <div><label>@L["Ai.Service"]</label><select name="type"><option value="Gemini" selected="@(p?.Type != "OpenAI")">Google Gemini</option><option value="OpenAI" selected="@(p?.Type == "OpenAI")">OpenAI / Groq / Ollama</option></select></div>
+      <div><label>@L["Ai.Model"]</label><input name="model" required maxlength="100" value="@(p?.Model ?? "gemini-flash-latest")" /></div>
+      <div><label>@L["Ai.Url"]</label><input name="baseUrl" maxlength="200" value="@p?.BaseUrl" /></div>
+      <div><label>@L["Ai.Key"] @if (end != null) { <span class="badge">@L["Ai.Saved"] @end</span> }</label><input type="password" name="apiKey" maxlength="500" autocomplete="new-password" /></div>
+    </div>
+    <button class="btn" style="margin-top:8px">@L["Ai.Save"]</button>
+  </form>
+  <div class="quick" style="margin-top:8px">
+    <form asp-action="AiTest" method="post">@Html.AntiForgeryToken()<button class="btn alt">@L["Ai.Test"]</button></form>
+    @if (p != null) { <form asp-action="KeyRemove" asp-route-which="ai" method="post">@Html.AntiForgeryToken()<button class="btn ghost">@L["Ai.Remove"]</button></form> }
+  </div>
+</div>
+<div class="card" style="margin-top:12px"><h2>@L["Ai.Market"] @if (market != null) { <span class="badge">@L["Ai.Saved"] @market</span> }</h2>
+  <form asp-action="MarketKey" method="post" autocomplete="off">@Html.AntiForgeryToken()<label>@L["Ai.Key"]</label><input type="password" name="apiKey" required maxlength="500" autocomplete="new-password" /><button class="btn" style="margin-top:8px">@L["Ai.Save"]</button></form>
+  @if (market != null) { <form asp-action="KeyRemove" asp-route-which="market" method="post" style="margin-top:8px">@Html.AntiForgeryToken()<button class="btn ghost">@L["Ai.Remove"]</button></form> }
+</div>

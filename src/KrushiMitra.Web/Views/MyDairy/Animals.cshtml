@@ -1,0 +1,10 @@
+@model List<KrushiMitra.Web.Controllers.AnimalProfit>
+@{ ViewData["Title"] = L["Dy.AnimalProfit"]; var month = (DateTime)ViewBag.Month; var inv = System.Globalization.CultureInfo.InvariantCulture; }
+<div class="pagehead"><h1>@L["Dy.AnimalProfit"]</h1></div>
+<div class="quick" style="margin-bottom:12px"><a class="btn alt" href="/MyDairy">← @L["Dy.MyMilk"]</a><form method="get" class="quick"><input type="month" name="month" value="@month.ToString("yyyy-MM", inv)" /><button class="btn alt">@L["Dy.Show"]</button></form></div>
+<p>@L["Dy.AnimalHint"]</p>
+<div class="quick" style="margin-bottom:12px"><a class="btn alt" href="/m/animals">@L["Nav.Animals"]</a><a class="btn alt" href="/m/milk">@L["Nav.Milk"]</a><a class="btn alt" href="/m/vet">@L["Nav.Vet"]</a></div>
+@if (!Model.Any()) { <div class="card empty">@L["Common.NoData"]</div> }
+@foreach (var a in Model.Paged(Context)) { var net = a.Income - a.Feed - a.Care;
+  <div class="card" style="margin-top:8px"><div class="quick" style="justify-content:space-between"><b>@a.Animal.TagNo @a.Animal.Name</b><b class="@(net >= 0 ? "pos" : "neg")">₹@net.ToString("N0")</b></div>
+  <small>@a.Litres.ToString("0.##") L · @L["Dy.Income"] ₹@a.Income.ToString("N0") · @L["Dy.FeedCost"] ₹@a.Feed.ToString("N0") · @L["Dy.CareCost"] ₹@a.Care.ToString("N0")</small></div> }<partial name="_Pager" model='"page"' />

@@ -1,0 +1,34 @@
+@model List<DairyCollection>
+@{ ViewData["Title"] = L["Dy.Collect"]; var members = (List<DairyMember>)ViewBag.Members; var rates = (List<DairyRate>)ViewBag.Rates; var on = (DateTime)ViewBag.Date; var shift = (MilkShift)ViewBag.Shift;
+   var inv = System.Globalization.CultureInfo.InvariantCulture; var names = members.ToDictionary(m => m.Id, m => m.Code + " " + m.Name); var given = Model.Select(c => c.MemberId).ToHashSet(); var owner = Me.HasPermission(Modules2.Dairy, "Manage"); var litres = Model.Sum(c => c.Litres); var last = (Dictionary<Guid, DairyCollection>)ViewBag.Last; }
+<div class="pagehead"><h1>@L["Dy.Collect"]</h1></div>
+<partial name="~/Views/Dairy/_Nav.cshtml" />
+<form method="get" class="quick daypick" style="margin-bottom:12px"><input type="date" name="date" value="@on.ToString("yyyy-MM-dd", inv)" max="@DateTime.Today.ToString("yyyy-MM-dd", inv)" />
+  <select name="shift">@foreach (var s in Enum.GetValues<MilkShift>()) { <option value="@s" selected="@(s == shift)">@L["Dy.Shift" + s]</option> }</select><button class="btn alt">@L["Dy.Show"]</button></form>
+<div id="offlineBox" class="alert" hidden><b>@L["Dy.OfflineQueued"]: <span id="offlineCount"></span></b><div id="offlineErrors"></div></div>
+<video id="scanView" class="card" playsinline hidden style="width:100%;max-width:360px"></video>
+<form method="post" action="/Dairy/Collect" class="card collect-big" id="collectForm" data-owner="@ViewBag.Owner" data-offline="@L["Dy.SavedOffline"]" data-say="@L["Dy.SayAgain"]" data-nomember="@L["Dy.NoMember"]" data-norate="@(rates.Count == 0 ? L["Dy.NoRate"].Value : "")" data-askcode="@L["Dy.AskCode"]" data-asklitres="@L["Dy.AskLitres"]" data-askfat="@L["Dy.AskFat"]" data-asksnf="@L["Dy.AskSnf"]" data-asksave="@L["Dy.AskSave"]" data-nomic="@L["Dy.NoMic"]" data-blocked="@L["Dy.MicBlocked"]" data-neterr="@L["Dy.MicNet"]">@Html.AntiForgeryToken()
+  <div class="voicebar"><button type="button" class="btn alt" id="collectMic" hidden><svg class="i" aria-hidden="true"><use href="/icons/lucide.svg#mic"/></svg> @L["Dy.Speak"]</button><b id="voiceSay" aria-live="polite"></b></div>
+  <input type="hidden" name="date" value="@on.ToString("yyyy-MM-dd", inv)" /><input type="hidden" name="shift" value="@shift" />
+  <datalist id="memberList">@foreach (var m in members) { <option value="@m.Code">@m.Name</option> }</datalist>
+  <div id="memberData" hidden>@foreach (var m in members) { var p = last.GetValueOrDefault(m.Id); <i data-code="@m.Code" data-name="@m.Name" data-type="@m.MilkType" data-litres="@p?.Litres.ToString("0.##", inv)" data-fat="@p?.Fat.ToString("0.0#", inv)" data-snf="@p?.Snf.ToString("0.0#", inv)"></i> }</div>
+  <div id="rateData" hidden>@foreach (var r in rates) { <i data-type="@r.MilkType" data-fat="@r.BaseFat.ToString(inv)" data-snf="@r.BaseSnf.ToString(inv)" data-rate="@r.BaseRate.ToString(inv)" data-fatstep="@r.FatStep.ToString(inv)" data-snfstep="@r.SnfStep.ToString(inv)"></i> }</div>
+  <div class="formgrid">
+    <div><label>@L["Dy.Code"]</label><input name="code" list="memberList" inputmode="numeric" required autofocus autocomplete="off" /><small id="memberName"></small></div>
+    <div><label>@L["Dy.MilkType"]</label><select name="milkType">@foreach (var t in Enum.GetValues<MilkType>()) { <option value="@t">@L["Dy." + t]</option> }</select></div>
+    <div><label>@L["Dy.Litres"]</label><input name="litres" type="number" step="0.01" min="0.01" max="2000" inputmode="decimal" required /></div>
+    <div><label>Fat</label><input name="fat" type="number" step="0.1" min="0.1" max="15" inputmode="decimal" required /></div>
+    <div><label>SNF</label><input name="snf" type="number" step="0.1" min="0" max="15" inputmode="decimal" value="8.5" required /></div>
+  </div>
+  <div id="lastEntry" class="lasthint" hidden>@L["Dy.LastTime"]: <span></span> <button type="button" class="btn alt">@L["Dy.SameAgain"]</button></div>
+  <div class="quick" style="margin-top:10px"><b id="preview"></b><button class="btn"><svg class="i" aria-hidden="true"><use href="/icons/lucide.svg#circle-check"/></svg> @L["Common.Save"]</button>
+  <button type="button" class="btn alt" id="collectScan" hidden>@L["Dy.Scan"]</button></div>
+<small>@L["Dy.SpeakHint"]</small>
+</form>
+@if (Model.Count > 0) { <div class="quick" style="margin-top:8px"><a class="btn alt" href="/Dairy/Receipt/@Model[0].Id" target="_blank">@L["Dy.LastReceipt"]</a></div> }
+@if (members.Any(m => !given.Contains(m.Id))) { <div class="card" style="margin-top:12px"><b>@L["Dy.NotYet"] (@members.Count(m => !given.Contains(m.Id)))</b><div class="quick">@foreach (var m in members.Where(m => !given.Contains(m.Id))) { <button type="button" class="btn alt" data-pick="@m.Code">@m.Code @m.Name</button> }</div></div> }
+<div class="card kpi" style="margin-top:12px"><div class="l">@L["Dy.Shift" + shift] · @on.ToString("dd-MM-yyyy")</div><div class="v">@litres.ToString("0.##") L · ₹@Model.Sum(c => c.Amount).ToString("N0")</div><small>@Model.Count / @members.Count</small></div>
+<div class="card tablewrap" style="margin-top:12px"><table><thead><tr><th>@L["Common.Name"]</th><th class="num">@L["Dy.Litres"]</th><th class="num">Fat</th><th class="num">SNF</th><th class="num">@L["Dy.Rate"]</th><th class="num">₹</th><th></th></tr></thead><tbody>
+@foreach (var c in Model.Paged(Context)) { <tr><td>@if (owner) { <a href="/Dairy/Member/@c.MemberId">@names.GetValueOrDefault(c.MemberId, "—")</a> } else { @names.GetValueOrDefault(c.MemberId, "—") }</td><td class="num">@c.Litres.ToString("0.##")</td><td class="num">@c.Fat.ToString("0.0#")</td><td class="num">@c.Snf.ToString("0.0#")</td><td class="num">@c.Rate.ToString("0.00")</td><td class="num">@c.Amount.ToString("0.00")</td>
+  <td class="quick"><a class="btn alt" href="/Dairy/Receipt/@c.Id" target="_blank" aria-label="@L["Dy.Print"]">🖨</a>@if (owner) { <form method="post" action="/Dairy/DeleteCollection/@c.Id" data-confirm="@L["Dy.ConfirmDelete"]">@Html.AntiForgeryToken()<button class="btn alt" aria-label="@L["Dy.Delete"]">✕</button></form> }</td></tr> }
+</tbody></table></div><partial name="_Pager" model='"page"' />

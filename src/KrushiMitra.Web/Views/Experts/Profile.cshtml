@@ -1,0 +1,6 @@
+@model KrushiMitra.Web.Controllers.ExpertVm
+@{ ViewData["Title"] = L["Expert profile"]; }
+<div class="card"><h1>@L["Expert profile"]</h1>@if (!(bool)ViewBag.Verified) { <p class="alert"><svg class="i" aria-hidden="true"><use href="/icons/lucide.svg#calendar"/></svg> @L["Not verified yet. An administrator checks your qualification before you appear in the directory."]</p> }<form method="post">@Html.AntiForgeryToken() @await Html.PartialAsync("_Errors")<div class="formgrid">
+<div><label asp-for="Name">@L["Common.Name"]</label><input asp-for="Name" /></div><div><label asp-for="Qualification">@L["Qualification"]</label><input asp-for="Qualification" /></div><div><label asp-for="Specialization">@L["Specialization"]</label><input asp-for="Specialization" /></div>
+<div><label asp-for="District">@L["Auth.District"]</label><input asp-for="District" /></div><div><label asp-for="FeeInr">Fee ₹ (0 = free)</label><input asp-for="FeeInr" type="number" step="1" /></div></div>
+<label asp-for="Bio">@L["About"]</label><textarea asp-for="Bio" rows="3"></textarea><div class="quick" style="margin-top:12px"><button class="btn">@L["Common.Save"]</button></div></form></div>

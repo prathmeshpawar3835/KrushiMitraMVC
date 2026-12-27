@@ -1,0 +1,11 @@
+@model List<KrushiMitra.Web.Controllers.CropPnl>
+@{ ViewData["Title"] = L["Rep.ProfitLoss"]; }
+<div class="pagehead"><h1>@L["Rep.ProfitLoss"]</h1>@if (Me.HasPermission(Modules.Reports, "Export")) { <a class="btn alt" href="/Reports/Csv"><svg class="i" aria-hidden="true"><use href="/icons/lucide.svg#download"/></svg> @L["Rep.ExportCsv"]</a> }</div>
+@if (!Model.Any()) { <div class="card empty"><div class="big"><svg class="i" aria-hidden="true"><use href="/icons/lucide.svg#chart-pie"/></svg></div>@L["Common.NoData"]</div> } else {
+<div class="grid g2" style="margin-bottom:12px">
+  <partial name="_Pie" model="@(new PieChart(L["Ch.CropExpense"], Model.GroupBy(r => r.Crop).Select(g => (g.Key, g.Sum(r => r.R.Expenses))).ToList()))" />
+  <partial name="_Pie" model="@(new PieChart(L["Ch.CropIncome"], Model.GroupBy(r => r.Crop).Select(g => (g.Key, g.Sum(r => r.R.Revenue))).ToList()))" />
+</div>
+<div class="card tablewrap"><table><thead><tr><th>@L["Crop.Crop"]</th><th class="num">@L["Fin.Expense"]</th><th class="num">@L["Fin.Income"]</th><th class="num">@L["Dash.Profit"]</th><th class="num">@L["Rep.Margin"]</th><th class="num">@L["Rep.CostPerKg"]</th><th class="num">@L["Rep.CostPerQuintal"]</th><th class="num">@L["Rep.ProfitPerAcre"]</th><th class="num">@L["Rep.Roi"]</th></tr></thead><tbody>
+@foreach (var r in Model.Paged(Context)) { <tr><td><b>@r.Crop</b><div style="font-size:12px;color:var(--mut)">@r.Plot · @r.Acres.ToString("0.##") @L["Common.Acres"] · @r.NetKg.ToString("N0") @L["kg"]</div></td><td class="num">₹@r.R.Expenses.ToString("N0")</td><td class="num">₹@r.R.Revenue.ToString("N0")</td>
+ <td class="num @(r.R.Profit >= 0 ? "pos" : "neg")">₹@r.R.Profit.ToString("N0")</td><td class="num">@r.R.MarginPercent%</td><td class="num">@(r.NetKg > 0 ? "₹" + r.R.CostPerKg : "—")</td><td class="num">@(r.NetKg > 0 ? "₹" + r.R.CostPerQuintal.ToString("N0") : "—")</td><td class="num">₹@r.R.ProfitPerAcre.ToString("N0")</td><td class="num">@r.R.RoiPercent%</td></tr> }</tbody></table></div><partial name="_Pager" model='"page"' /> }

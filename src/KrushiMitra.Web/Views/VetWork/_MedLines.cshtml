@@ -1,0 +1,11 @@
+@model KrushiMitra.Web.Controllers.CaseVm
+@{ var meds = (List<VetMedicine>)ViewBag.Medicines; const int Rows = 10; }
+@for (var i = 0; i < Rows; i++) {
+  var line = i < Model.Lines.Count ? Model.Lines[i] : null;
+  <div class="medline" hidden="@(i > 0 && line?.MedicineId == null)">
+    <select name="Lines[@i].MedicineId" class="med" data-search="@L["Vw.FindMedicine"]" data-none="@L["Vw.NotFound"]" aria-label="@L["Vw.Medicine"]"><option value="">— @L["Vw.Choose"] —</option>@foreach (var x in meds) { <option value="@x.Id" data-find="@x.Form" data-rate="@x.SellRate.ToString("0.##", System.Globalization.CultureInfo.InvariantCulture)" selected="@(line?.MedicineId == x.Id)">@x.Name (@L["Vw.Form." + x.Form]) · @L["Vw.Stock"] @x.Stock.ToString("0.##")</option> }</select>
+    <input name="Lines[@i].Quantity" class="qty" type="number" min="0" step="0.01" placeholder="@L["Vw.Qty"]" aria-label="@L["Vw.Qty"]" value="@(line?.Quantity > 0 ? line.Quantity!.Value.ToString(System.Globalization.CultureInfo.InvariantCulture) : "")" />
+    <input name="Lines[@i].Rate" class="rate" type="number" min="0" step="0.01" placeholder="@L["Vw.Rate"]" aria-label="@L["Vw.Rate"]" value="@(line?.Rate > 0 ? line.Rate!.Value.ToString(System.Globalization.CultureInfo.InvariantCulture) : "")" />
+    <b class="amt">₹0</b>
+  </div> }
+<button type="button" class="btn sm alt" id="addLine"><svg class="i" aria-hidden="true"><use href="/icons/lucide.svg#plus"/></svg> @L["Vw.AddMedicine"]</button> <a href="/VetWork/Medicines">@L["Vw.NewMedicine"]</a>

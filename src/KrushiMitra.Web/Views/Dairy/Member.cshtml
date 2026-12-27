@@ -1,0 +1,53 @@
+@model DairyStatement
+@{ var m = Model.Member; ViewData["Title"] = m.Name; var stock = (List<DairyStock>)ViewBag.Stock; var inv = System.Globalization.CultureInfo.InvariantCulture; var today = DateTime.Today.ToString("yyyy-MM-dd", inv);
+   var slip = $"{ViewBag.Dairy}\n{m.Code} {m.Name}\n{Model.From:dd-MM} → {Model.To:dd-MM-yyyy}\n{L["Dy.Litres"]}: {Model.Litres:0.##}\n{L["Dy.MilkAmount"]}: ₹{Model.MilkAmount:0.##}\n{L["Dy.Cuts"]}: ₹{Model.Cuts:0.##}\n{L["Dy.Paid"]}: ₹{Model.Paid:0.##}\n{L["Dy.Balance"]}: ₹{Model.Closing:0.##}"; }
+<div class="pagehead"><h1>@m.Code · @m.Name</h1></div>
+<partial name="_Nav" />
+<div class="quick" style="margin-bottom:12px">
+  <form method="get" class="quick"><input type="date" name="from" value="@Model.From.ToString("yyyy-MM-dd", inv)" /><input type="date" name="to" value="@Model.To.ToString("yyyy-MM-dd", inv)" /><button class="btn alt">@L["Dy.Show"]</button></form>
+  <a class="btn alt" href="/Dairy/Card/@m.Id">@L["Dy.Card"]</a>
+  <a class="btn" href="/Dairy/History/@m.Id">@L["Dy.History"]</a>
+  <button type="button" class="btn alt" data-print>@L["Dy.Print"]</button>
+  @if (m.Phone != null) { <a class="btn alt" href="https://wa.me/91@(m.Phone)?text=@Uri.EscapeDataString(slip)" target="_blank" rel="noopener">WhatsApp</a> }
+  @if (ViewBag.Registered == true) { <span class="badge">@L["Dy.Registered"]</span> }
+</div>
+<div class="card quick" style="justify-content:space-between">
+  <span>@L["Dy.LinkCode"]: <b>@m.LinkCode</b> @if (ViewBag.Registered == true) { <span class="badge">@L["Dy.Linked"]</span> } else { <small>@L["Dy.LinkHint"]</small> }</span>
+  @if (m.LinkedTenantId == null) { <form method="post" asp-action="NewCode" asp-route-id="@m.Id" data-confirm="@L["Dy.ConfirmNewCode"]">@Html.AntiForgeryToken()<button class="btn alt">@L["Dy.NewCode"]</button></form> }
+</div>
+<partial name="_Statement" model="Model" />
+@if (ViewBag.Upi is KrushiMitra.Web.Services.UpiPay upi) { <div class="card" style="margin-top:12px"><partial name="_UpiQr" model="upi" /></div> }
+<div class="grid g2" style="margin-top:12px">
+  <form method="post" asp-action="PayMember" class="card">@Html.AntiForgeryToken()<input type="hidden" name="memberId" value="@m.Id" /><h2>@L["Dy.Pay"]</h2><div class="formgrid">
+    <div><label>₹</label><input name="amount" type="number" step="0.01" min="0.01" required value="@(DairyMath.Suggested(Model) > 0 ? DairyMath.Suggested(Model).ToString("0.00", inv) : "")" /></div>
+    <div><label>@L["Khata.Date"]</label><input name="date" type="date" value="@today" max="@today" /></div>
+    <div><label>@L["Dy.Mode"]</label><select name="mode"><option value="Cash">@L["Dy.Cash"]</option><option value="Upi">UPI</option><option value="Bank">@L["Dy.Bank"]</option></select></div>
+    <div><label>@L["Dy.Note"]</label><input name="note" maxlength="200" /></div></div>
+    @if (m.UpiId != null || m.BankDetails != null) { <small>@m.UpiId @m.BankDetails</small> }
+    <div class="quick" style="margin-top:8px"><button class="btn">@L["Common.Save"]</button></div></form>
+  <form method="post" asp-action="Adjust" class="card">@Html.AntiForgeryToken()<input type="hidden" name="memberId" value="@m.Id" /><h2>@L["Dy.Adjust"]</h2><div class="formgrid">
+    <div><label>@L["Dy.Kind"]</label><select name="kind">@foreach (var k in Enum.GetValues<DairyAdjustKind>()) { <option value="@k">@L["Dy.Adj" + k]</option> }</select></div>
+    <div><label>₹</label><input name="amount" type="number" step="0.01" min="0" value="0" /></div>
+    <div><label>@L["Dy.FeedItem"]</label><select name="stockId"><option value="">—</option>@foreach (var s in stock) { <option value="@s.Id">@s.Name (@s.Quantity.ToString("0.##") @s.Unit)</option> }</select></div>
+    <div><label>@L["Dy.Qty"]</label><input name="quantity" type="number" step="0.01" min="0" value="0" /></div>
+    <div><label>@L["Khata.Date"]</label><input name="date" type="date" value="@today" max="@today" /></div>
+    <div><label>@L["Dy.Note"]</label><input name="note" maxlength="200" /></div></div><small>@L["Dy.FeedHint"]</small>
+    <div class="quick" style="margin-top:8px"><button class="btn">@L["Common.Save"]</button></div></form>
+</div>
+@if (Model.Adjustments.Any() || Model.Payments.Any()) {
+<div class="card" style="margin-top:12px"><h2>@L["Dy.Undo"]</h2>
+@foreach (var a in Model.Adjustments.Paged(Context, "adj")) { <form method="post" asp-action="DeleteAdjustment" asp-route-id="@a.Id" class="quick" data-confirm="@L["Dy.ConfirmDelete"]">@Html.AntiForgeryToken()<span>@a.Date.ToString("dd-MM") · @L["Dy.Adj" + a.Kind] · ₹@a.Amount.ToString("0.##")</span><button class="btn alt">✕</button></form> }<partial name="_Pager" model='"adj"' />
+@foreach (var p in Model.Payments.Paged(Context, "pay")) { <form method="post" asp-action="DeletePayment" asp-route-id="@p.Id" class="quick" data-confirm="@L["Dy.ConfirmDelete"]">@Html.AntiForgeryToken()<span>@p.Date.ToString("dd-MM") · @L["Dy.Paid"] · ₹@p.Amount.ToString("0.##")</span><button class="btn alt">✕</button></form> }<partial name="_Pager" model='"pay"' />
+</div> }
+<details class="card" style="margin-top:12px"><summary><b>@L["Dy.EditMember"]</b></summary>
+<form method="post" asp-action="SaveMember">@Html.AntiForgeryToken()<input type="hidden" name="Id" value="@m.Id" /><div class="formgrid">
+  <div><label>@L["Dy.Code"]</label><input value="@m.Code" disabled /><small>@L["Dy.CodeFixed"]</small></div>
+  <div><label>@L["Common.Name"]</label><input name="Name" required maxlength="80" value="@m.Name" /></div>
+  <div><label>@L["Auth.Phone"]</label><input name="Phone" type="tel" maxlength="15" value="@m.Phone" /></div>
+  <div><label>@L["Auth.Village"]</label><input name="Village" maxlength="80" value="@m.Village" /></div>
+  <div><label>@L["Dy.MilkType"]</label><select name="MilkType">@foreach (var t in Enum.GetValues<MilkType>()) { <option value="@t" selected="@(t == m.MilkType)">@L["Dy." + t]</option> }</select></div>
+  <div><label>UPI ID</label><input name="UpiId" maxlength="60" value="@m.UpiId" /></div>
+  <div><label>@L["Dy.Bank"]</label><input name="BankDetails" maxlength="120" value="@m.BankDetails" /></div>
+  <div><label>@L["Dy.Installment"]</label><input name="Installment" type="number" step="1" min="0" value="@m.Installment.ToString("0", inv)" /></div>
+  <div><label>@L["Dy.Active"]</label><select name="IsActive"><option value="true" selected="@m.IsActive">✔</option><option value="false" selected="@(!m.IsActive)">✕</option></select></div>
+</div><div class="quick" style="margin-top:8px"><button class="btn">@L["Common.Save"]</button></div></form></details>

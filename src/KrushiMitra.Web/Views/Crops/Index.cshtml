@@ -1,0 +1,7 @@
+@model List<Crop>
+@{ ViewData["Title"] = L["Nav.Crops"]; string N(CropMaster? m) => System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName switch { "mr" => m?.NameMr ?? "", "hi" => m?.NameHi ?? "", _ => m?.NameEn ?? "" }; }
+<div class="pagehead"><h1>@L["Nav.Crops"]</h1>@if (Me.HasPermission(Modules.Crops, "Add")) { <a class="btn" href="/Crops/Create"><svg class="i" aria-hidden="true"><use href="/icons/lucide.svg#plus"/></svg> @L["Common.Add"]</a> }</div>
+@await Html.PartialAsync("_Msg")
+@if (!Model.Any()) { <div class="card empty"><div class="big"><svg class="i" aria-hidden="true"><use href="/icons/lucide.svg#sprout"/></svg></div>@L["Common.NoData"]</div> } else {
+<div class="card tablewrap"><table><thead><tr><th>@L["Crop.Crop"]</th><th>@L["Crop.Variety"]</th><th>@L["Crop.Plot"]</th><th>@L["Crop.Stage"]</th><th>@L["Crop.Sowing"]</th><th>@L["Crop.Harvest"]</th><th></th></tr></thead><tbody>
+@foreach (var c in Model.Paged(Context)) { <tr><td><b>@N(c.CropMaster)</b></td><td>@c.Variety</td><td>@c.Plot?.Farm?.Name / @c.Plot?.Name</td><td><span class="badge">@c.GrowthStage</span></td><td>@c.SowingDate?.ToString("dd-MM-yyyy")</td><td>@c.ExpectedHarvestDate?.ToString("dd-MM-yyyy")</td><td><partial name="_Row" model='new KrushiMitra.Web.Services.RowAct("crop", c.Id, Me.HasPermission(Modules.Crops, "Edit"), Me.HasPermission(Modules.Crops, "Delete"))' /></td></tr> }</tbody></table></div><partial name="_Pager" model='"page"' /> }

@@ -1,0 +1,10 @@
+@model KrushiMitra.Web.Services.UpiPay
+@if (Model != null)
+{
+  <div class="upiqr">
+    <img src="@Model.Image" alt="UPI QR" width="200" height="200" />
+    <div><b>@L["Upi.Scan"]: ₹@Model.Amount.ToString("N0")</b><div>@Model.Id</div>
+    <a class="btn sm noprint" href="@Model.Link">@L["Upi.Open"]</a>
+    <p>@L["Upi.Hint"]</p></div>
+  </div>
+}

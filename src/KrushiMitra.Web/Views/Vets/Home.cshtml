@@ -1,0 +1,24 @@
+@model VetProfile
+@{ ViewData["Title"] = L["Nav.Dashboard"]; }
+<div class="hero art"><div><h1>@User.FindFirst("name_full")?.Value</h1><div>@L["Vet.HomeSub"]</div></div><img src="/img/vet.svg" alt="" width="480" height="270" /></div>@await Html.PartialAsync("_Msg")
+@if (Model == null) { <div class="alert">@L["Vet.FillProfile"] <a href="/Vets/Profile">@L["Vet.Profile"]</a></div> }
+else if (!Model.IsListed) { <div class="alert">@L["Vet.NotListed"]</div> }
+else if (!Model.IsVerified) { <div class="alert"><svg class="i" aria-hidden="true"><use href="/icons/lucide.svg#calendar"/></svg> @L["Vet.Pending"]</div> }
+else { <div class="alert ok"><svg class="i" aria-hidden="true"><use href="/icons/lucide.svg#circle-check"/></svg> @L["Vet.Live"] @Model.Village, @L["Auth.Taluka"] @Model.Taluka</div> }
+@{ var t = (KrushiMitra.Web.Controllers.VetTotals)ViewBag.Today; var mo = (KrushiMitra.Web.Controllers.VetTotals)ViewBag.Month; }
+<div class="quick" style="margin-bottom:12px"><a class="btn" href="/VetWork/Create"><svg class="i" aria-hidden="true"><use href="/icons/lucide.svg#plus"/></svg> @L["Vw.NewBill"]</a><a class="btn alt" href="/VetWork/Purchases"><svg class="i" aria-hidden="true"><use href="/icons/lucide.svg#package"/></svg> @L["Vw.Purchases"]</a><a class="btn alt" href="/Visits/Inbox"><svg class="i" aria-hidden="true"><use href="/icons/lucide.svg#inbox"/></svg> @L["Vw.Requests"] (@ViewBag.Waiting)</a></div>
+@foreach (var (title, x) in new[] { ("Vw.Today", t), ("Vw.Month", mo) }) {
+<h2>@L[title]</h2><div class="grid g4" style="margin-bottom:12px"><a class="card kpi" href="/VetWork/Cases"><div class="l">@L["Vw.Treated"]</div><div class="v">@x.Cases</div></a><div class="card kpi"><div class="l">@L["Vw.Total"]</div><div class="v">₹@x.Billed.ToString("N0")</div></div><div class="card kpi"><div class="l">@L["Vw.Collected"]</div><div class="v pos">₹@x.Collected.ToString("N0")</div></div><a class="card kpi" href="/VetWork/Purchases"><div class="l">@L["Vw.Purchases"]</div><div class="v neg">₹@x.Purchases.ToString("N0")</div></a></div> }
+<div class="grid g4">
+  <a class="card kpi" href="/Khata"><div class="l">@L["Khata.ToReceive"]</div><div class="v pos">₹@(((decimal)ViewBag.Receive).ToString("N0"))</div></a>
+  <a class="card kpi" href="/Khata"><div class="l">@L["Khata.ToPay"]</div><div class="v neg">₹@(((decimal)ViewBag.Pay).ToString("N0"))</div></a>
+  <a class="card kpi" href="/Khata"><div class="l">@L["Vet.Customers"]</div><div class="v">@ViewBag.Parties</div></a>
+</div>
+<div class="quick" style="margin-top:14px"><a class="btn" href="/Khata"><svg class="i" aria-hidden="true"><use href="/icons/lucide.svg#notebook-tabs"/></svg> @L["Nav.Khata"]</a><a class="btn alt" href="/Vets/Profile"><svg class="i" aria-hidden="true"><use href="/icons/lucide.svg#id-card"/></svg> @L["Vet.Profile"]</a><a class="btn alt" href="/Notifications"><svg class="i" aria-hidden="true"><use href="/icons/lucide.svg#bell"/></svg> @L["Nav.Notifications"]</a></div>
+
+<div class="grid g2" style="margin-top:14px">
+  <partial name="_Pie" model="@(new PieChart(L["Ch.Collection"], new() { (L["Vw.Collected"], mo.Collected), (L["Ch.Due"], mo.Billed - mo.Collected) }))" />
+  <partial name="_Pie" model="@(new PieChart(L["Ch.Diseases"], (List<(string, decimal)>)ViewBag.Diseases, false))" />
+  <partial name="_Bars" model="@(new BarChart(L["Ch.Trend"], L["Vw.Total"], L["Vw.Collected"], (List<(string, decimal, decimal)>)ViewBag.Trend))" />
+  <partial name="_Pie" model="@(new PieChart(L["Nav.Khata"], new() { (L["Khata.ToReceive"], (decimal)ViewBag.Receive), (L["Khata.ToPay"], (decimal)ViewBag.Pay) }))" />
+</div>

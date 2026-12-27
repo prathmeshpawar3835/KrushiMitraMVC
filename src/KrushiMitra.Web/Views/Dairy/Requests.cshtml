@@ -1,0 +1,21 @@
+@model List<KrushiMitra.Web.Controllers.DairyRequestRow>
+@{ ViewData["Title"] = L["Dy.Requests"]; var inv = System.Globalization.CultureInfo.InvariantCulture; }
+<div class="pagehead"><h1>@L["Dy.Requests"]</h1></div>
+<partial name="_Nav" />
+@if (!Model.Any()) { <div class="card empty">@L["Common.NoData"]</div> }
+@foreach (var row in Model.Paged(Context))
+{ var r = row.Request;
+  <div class="card" style="margin-top:8px">
+    <div class="quick" style="justify-content:space-between"><b><a href="/Dairy/Member/@r.MemberId">@row.Member?.Code · @row.Member?.Name</a> · @L["Dy.Req" + r.Kind]@(r.Amount > 0 ? $" · ₹{r.Amount:0.##}" : "")</b><span class="badge">@L["Dy.Status" + r.Status]</span></div>
+    <small>@r.CreatedAtUtc.AddMinutes(330).ToString("dd-MM-yyyy HH:mm") · @r.Message</small>
+    @if (r.Reply != null) { <div>↳ @r.Reply</div> }
+    @if (r.Status == DairyRequestStatus.Pending)
+    {
+      <form method="post" asp-action="Answer" asp-route-id="@r.Id" class="quick" style="margin-top:8px">@Html.AntiForgeryToken()
+        @if (r.Kind == DairyRequestKind.Advance) { <input name="amount" type="number" step="0.01" min="0" value="@r.Amount.ToString("0.##", inv)" aria-label="₹" /> }
+        <input name="reply" maxlength="200" placeholder="@L["Dy.Reply"]" />
+        <button class="btn" name="accept" value="true">@L["Dy.Accept"]</button><button class="btn alt" name="accept" value="false">@L["Dy.Reject"]</button></form>
+      @if (r.Kind == DairyRequestKind.Advance) { <small>@L["Dy.AdvanceHint"]</small> }
+    }
+  </div>
+}<partial name="_Pager" model='"page"' />

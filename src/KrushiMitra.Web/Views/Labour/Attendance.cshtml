@@ -1,0 +1,7 @@
+@model KrushiMitra.Web.Controllers.AttVm
+@{ ViewData["Title"] = L["Labour.Attendance"]; }
+<div class="card"><h1>@L["Labour.Attendance"]</h1><form method="post">@Html.AntiForgeryToken() @await Html.PartialAsync("_Errors")<div class="formgrid">
+<div><label asp-for="WorkerId">@L["Labour.Worker"]</label><select asp-for="WorkerId" data-add="/Labour/AddWorker">@foreach (var w in (List<Worker>)ViewBag.Workers) { <option value="@w.Id">@w.Name (₹@w.Rate.ToString("N0"))</option> }</select></div>
+<div><label asp-for="Date">@L["Common.Date"]</label><input asp-for="Date" type="date" /></div><div><label asp-for="UnitsWorked">@L["Labour.Units"]</label><input asp-for="UnitsWorked" type="number" step="0.25" /></div>
+<div><label asp-for="OvertimeHours">@L["Labour.Overtime"]</label><input asp-for="OvertimeHours" type="number" step="0.5" /></div><div><label asp-for="PaidAmount">@L["Fin.Paid"]</label><input asp-for="PaidAmount" type="number" step="1" /></div></div>
+<div class="quick" style="margin-top:14px"><button class="btn">@L["Common.Save"]</button><a class="btn ghost" href="/Labour">@L["Common.Cancel"]</a></div></form></div>

@@ -1,0 +1,6 @@
+@model List<KrushiMitra.Web.Controllers.Hit>
+@{ ViewData["Title"] = L["Find.Title"]; var q = (string)ViewBag.Q; }
+<div class="pagehead"><h1>@L["Find.Title"]</h1></div>
+<form method="get" class="quick"><input name="q" value="@q" maxlength="60" autofocus style="max-width:340px" /><button class="btn" aria-label="@L["Find.Title"]"><svg class="i" aria-hidden="true"><use href="/icons/lucide.svg#search"/></svg></button></form>
+@if (q.Length >= 2 && !Model.Any()) { <div class="card empty">@L["Common.NoData"]</div> }
+@foreach (var g in Model.GroupBy(h => h.Group)) { <div class="card" style="margin-top:12px"><h2>@L[g.Key]</h2>@foreach (var h in g) { <div class="quick" style="justify-content:space-between"><a href="@h.Url">@h.Title</a><small style="color:var(--mut)">@h.Detail</small></div> }</div> }

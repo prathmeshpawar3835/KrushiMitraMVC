@@ -1,0 +1,5 @@
+@model List<SupportTicket>
+@{ ViewData["Title"] = L["Tickets"]; }<h1><svg class="i" aria-hidden="true"><use href="/icons/lucide.svg#headset"/></svg> @L["Support tickets"]</h1>
+@if (!Model.Any()) { <div class="card empty">@L["No tickets"]</div> }
+@foreach (var t in Model.Paged(Context)) { <div class="card" style="margin-bottom:8px"><div class="pagehead"><h2>@t.Subject</h2><span class="badge">@L.E(t.Kind) · @L.E(t.Status)</span></div><div style="white-space:pre-wrap">@t.Message</div>
+ <form asp-action="ReplyTicket" method="post" class="quick" style="margin-top:8px"><input type="hidden" name="id" value="@t.Id" /><input name="reply" value="@t.Reply" placeholder="@L["Reply"]" style="flex:1" /><select name="status" asp-items="Html.GetEnumSelectList<TicketStatus>()" style="width:auto"></select><button class="btn sm">@L["Common.Save"]</button></form></div> }<partial name="_Pager" model='"page"' />

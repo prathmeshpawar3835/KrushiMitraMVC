@@ -1,0 +1,5 @@
+@model KrushiMitra.Web.Controllers.DairyHistory
+@{ ViewData["Title"] = L["Dy.History"]; }
+<div class="pagehead"><h1>@L["Dy.History"] @Model.Title</h1></div>
+<div class="quick" style="margin-bottom:12px"><a class="btn alt" href="/MyDairy">← @L["Dy.MyMilk"]</a><a class="btn alt" href="/MyDairy/Csv/@Model.Member?from=@Model.From?.ToString("yyyy-MM-dd")&to=@Model.To?.ToString("yyyy-MM-dd")&type=@Model.Type">Excel (CSV)</a></div>
+<partial name="_DairyHistory" model="Model" />

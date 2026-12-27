@@ -1,0 +1,3 @@
+@model List<PriceHistory>
+@{ var p = (ShopProduct)ViewBag.Product; ViewData["Title"] = p.Name; var max = Model.Count == 0 ? 1 : Model.Max(h => h.Price); }
+<h1>@p.Name — price history</h1><div class="card"><div class="bars">@foreach (var h in Model) { <div class="bar"><i data-pct="@((int)(h.Price / max * 100))" style="height:0"></i>₹@h.Price.ToString("0")<br />@h.CreatedAtUtc.ToString("dd/MM")</div> }</div></div>

@@ -1,0 +1,21 @@
+@model KrushiMitra.Web.Controllers.LoginVm
+@{ ViewData["Title"] = L["Nav.Login"]; ViewData["AuthPage"] = true; }
+<div class="auth">
+  @await Html.PartialAsync("_AuthSide")
+  <section class="auth-form">
+    @await Html.PartialAsync("_AuthLang", "/Account/Login")
+    <h1>@L["Auth.Welcome"]</h1>
+    <p class="auth-sub">@L["Auth.WelcomeSub"]</p>
+    <form method="post">@Html.AntiForgeryToken()<input type="hidden" asp-for="ReturnUrl" />
+      @await Html.PartialAsync("_Errors")
+      <label asp-for="Email">@L["Auth.PhoneOrEmail"]</label>
+      <input asp-for="Email" autocomplete="username" placeholder="9876543210" autofocus />
+      <label asp-for="Password">@L["Auth.Password"]</label>
+      <div class="pw"><input asp-for="Password" autocomplete="current-password" /><button type="button" data-eye="Password" aria-label="@L["Auth.ShowPassword"]" title="@L["Auth.ShowPassword"]"><svg class="i" aria-hidden="true"><use href="/icons/lucide.svg#eye"/></svg></button></div>
+      <label class="check"><input type="checkbox" asp-for="RememberMe" />@L["Auth.RememberMe"]</label>
+      <button class="btn auth-go">@L["Nav.Login"] →</button>
+    </form>
+    <div class="auth-or"><span>@L["Auth.NewHere"]</span></div>
+    <a class="btn alt auth-go" href="/Account/Register">@L["Nav.Register"]</a>
+  </section>
+</div>

@@ -1,0 +1,5 @@
+@model KrushiMitra.Web.Controllers.OfferVm
+@{ var l = (ProduceListing)ViewBag.Listing; ViewData["Title"] = L["Offer"]; }
+<div class="card"><h1><svg class="i" aria-hidden="true"><use href="/icons/lucide.svg#messages-square"/></svg> @l.Crop — @l.QuantityKg.ToString("N0") @L["kg"] @@ ₹@l.ExpectedPricePerKg.ToString("N2")</h1><form method="post">@Html.AntiForgeryToken() @await Html.PartialAsync("_Errors")<input type="hidden" asp-for="ListingId" /><div class="formgrid">
+<div><label asp-for="PricePerKg">@L["Sale.Rate"]</label><input asp-for="PricePerKg" type="number" step="0.01" /></div><div><label asp-for="QuantityKg">@L["kg"]</label><input asp-for="QuantityKg" type="number" step="1" /></div></div>
+<label asp-for="Message">@L["Message"]</label><textarea asp-for="Message" rows="2"></textarea><div class="quick" style="margin-top:12px"><button class="btn">@L["Common.Submit"]</button><a class="btn ghost" href="/Marketplace">@L["Common.Cancel"]</a></div></form></div>

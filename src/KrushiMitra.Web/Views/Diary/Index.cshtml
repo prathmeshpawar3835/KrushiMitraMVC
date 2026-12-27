@@ -1,0 +1,10 @@
+@model List<DiaryEntry>
+@{ ViewData["Title"] = L["Nav.Diary"]; var cur = (ActivityType?)ViewBag.Type; var groups = Model.Paged(Context).GroupBy(d => d.Date.Date); }
+<div class="pagehead"><h1>@L["Nav.Diary"]</h1>@if (Me.HasPermission(Modules.Diary, "Add")) { <a class="btn" href="/Diary/Create"><svg class="i" aria-hidden="true"><use href="/icons/lucide.svg#plus"/></svg> @L["Common.Add"]</a> }</div>
+@await Html.PartialAsync("_Msg")
+<div class="quick" style="margin-bottom:12px"><a class="chip @(cur == null ? "on" : "")" href="/Diary">@L["All"]</a>@foreach (var t in Enum.GetValues<ActivityType>()) { <a class="chip @(cur == t ? "on" : "")" href="/Diary?type=@t">@L.E(t)</a> }</div>
+@if (!Model.Any()) { <div class="card empty"><div class="big"><svg class="i" aria-hidden="true"><use href="/icons/lucide.svg#book-open"/></svg></div>@L["Common.NoData"]</div> }
+@foreach (var g in groups) { <div class="card" style="margin-bottom:10px"><h2><svg class="i" aria-hidden="true"><use href="/icons/lucide.svg#calendar"/></svg> @g.Key.ToString("dd MMM yyyy")</h2>
+ @foreach (var d in g) { <div class="hbar"><span class="badge" style="width:auto">@L.E(d.Type)</span><span style="flex:1;width:auto">@d.Notes</span><span style="width:auto">@(d.Cost > 0 ? "₹" + d.Cost.ToString("N0") : "")</span>
+  @if (Me.HasPermission(Modules.Diary, "Add")) { <a class="btn sm ghost" href="/Diary/Create?copy=@d.Id">⧉ @L["Common.Copy"]</a> } <partial name="_Row" model='new KrushiMitra.Web.Services.RowAct("diary", d.Id, Me.HasPermission(Modules.Diary, "Edit"), Me.HasPermission(Modules.Diary, "Delete"))' /></div> } </div> }
+<partial name="_Pager" model='"page"' />

@@ -1,0 +1,4 @@
+@model KrushiMitra.Web.Controllers.PostVm
+@{ ViewData["Title"] = L["Nav.Community"]; }
+<div class="card"><h1>@L["Nav.Community"]</h1><form method="post">@Html.AntiForgeryToken() @await Html.PartialAsync("_Errors")<label asp-for="Group">@L["Group (crop / village / topic)"]</label><input asp-for="Group" /><label asp-for="Title">@L["F.Subject"]</label><input asp-for="Title" /><label asp-for="Body">@L["F.Message"]</label><textarea asp-for="Body" rows="5"></textarea>
+<p style="color:var(--mut);font-size:13px">@L["Only your name is shown. Do not post phone numbers or private documents."]</p><div class="quick"><button class="btn">@L["Common.Submit"]</button><a class="btn ghost" href="/Community">@L["Common.Cancel"]</a></div></form></div>

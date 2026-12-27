@@ -1,0 +1,12 @@
+@model List<DairyExpense>
+@{ ViewData["Title"] = L["Dy.Expenses"]; var today = DateTime.Today.ToString("yyyy-MM-dd", System.Globalization.CultureInfo.InvariantCulture); }
+<div class="pagehead"><h1>@L["Dy.Expenses"]</h1></div>
+<partial name="_Nav" />
+<form method="post" asp-action="AddExpense" class="card">@Html.AntiForgeryToken()<div class="formgrid">
+  <div><label>@L["Dy.Kind"]</label><select name="kind">@foreach (var k in Enum.GetValues<DairyExpenseKind>()) { <option value="@k">@L["Dy.Exp" + k]</option> }</select></div>
+  <div><label>₹</label><input name="amount" type="number" step="0.01" min="0.01" required /></div><div><label>@L["Khata.Date"]</label><input name="date" type="date" value="@today" max="@today" /></div><div><label>@L["Dy.Note"]</label><input name="note" maxlength="200" /></div></div>
+  <div class="quick" style="margin-top:8px"><button class="btn">@L["Common.Save"]</button></div></form>
+<div class="card tablewrap" style="margin-top:12px"><table><thead><tr><th>@L["Khata.Date"]</th><th>@L["Dy.Kind"]</th><th class="num">₹</th><th>@L["Dy.Note"]</th><th></th></tr></thead><tbody>
+@foreach (var x in Model.Paged(Context)) { <tr><td>@x.Date.ToString("dd-MM-yyyy")</td><td>@L["Dy.Exp" + x.Kind]</td><td class="num">@x.Amount.ToString("N0")</td><td>@x.Note</td><td><form method="post" asp-action="DeleteExpense" asp-route-id="@x.Id" data-confirm="@L["Dy.ConfirmDelete"]">@Html.AntiForgeryToken()<button class="btn alt">✕</button></form></td></tr> }
+@if (!Model.Any()) { <tr><td colspan="5" class="empty">@L["Common.NoData"]</td></tr> }
+</tbody></table></div><partial name="_Pager" model='"page"' />

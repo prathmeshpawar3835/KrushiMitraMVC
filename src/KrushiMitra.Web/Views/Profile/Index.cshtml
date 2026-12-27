@@ -1,0 +1,19 @@
+@model KrushiMitra.Web.Controllers.ProfilePage
+@{ ViewData["Title"] = L["Me.Title"]; var u = Model.User;
+   var email = u.Email?.EndsWith(KrushiMitra.Web.Controllers.AppUserEmail.NoEmail) == true ? null : u.Email;
+   var rows = new (string Key, string? Value)[] {
+     ("Auth.Phone", u.PhoneNumber), ("Auth.Email", email), ("Roles", string.Join(", ", Model.Roles.Select(r => L.E(r)))),
+     ("Auth.BusinessName", Model.Tenant.Name == u.FullName ? null : Model.Tenant.Name),
+     ("Auth.Village", u.Village), ("Auth.Taluka", u.Taluka), ("Auth.District", u.District),
+     ("Me.Plan", Model.Plan == null ? null : L[Model.Plan.Name].Value), ("Me.Since", u.CreatedAtUtc.ToString("dd-MM-yyyy")),
+     ("Vet.Qualification", Model.Vet?.Qualification), ("Vet.RegNo", Model.Vet?.RegistrationNumber), ("Vet.Clinic", Model.Vet?.ClinicName) }; }
+<div class="card">
+  <div class="mehead"><span class="avatar big">@(u.FullName.Length > 0 ? System.Globalization.StringInfo.GetNextTextElement(u.FullName) : "?")</span><div><h1>@u.FullName</h1><span class="badge">@string.Join(", ", Model.Roles.Select(r => L.E(r)))</span></div></div>
+  <div class="tablewrap"><table><tbody>@foreach (var (key, value) in rows) { if (!string.IsNullOrWhiteSpace(value)) { <tr><td style="color:var(--mut)">@L[key]</td><td><b>@value</b></td></tr> } }</tbody></table></div>
+  <div class="quick" style="margin-top:12px">
+    @if (Model.Vet != null || Model.Tenant.Kind == KrushiMitra.Domain.Common.TenantKind.Vet) { <a class="btn" href="/Vets/Profile">@L["Vet.Profile"]</a> }
+    @if (!Me.IsSuperAdmin) { <a class="btn alt" href="/Subscription">@L["Nav.Subscription"]</a> }
+    <a class="btn alt" href="/Password">@L["Pw.Title"]</a><a class="btn alt" href="/Theme">@L["Th.Title"]</a><a class="btn ghost" href="/Privacy">@L["Me.Privacy"]</a>
+    <form asp-controller="Account" asp-action="Logout" method="post">@Html.AntiForgeryToken()<button class="btn ghost">@L["Nav.Logout"]</button></form>
+  </div>
+</div>

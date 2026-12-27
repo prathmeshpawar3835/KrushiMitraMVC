@@ -1,0 +1,9 @@
+@model KrushiMitra.Web.Controllers.ListingVm
+@{ ViewData["Title"] = L["Nav.Marketplace"]; }
+<div class="card"><h1>@L["Nav.Marketplace"]</h1><form method="post">@Html.AntiForgeryToken() @await Html.PartialAsync("_Errors")<div class="formgrid">
+<div><label asp-for="Crop">@L["Crop.Crop"]</label><input asp-for="Crop" /></div><div><label asp-for="Variety">@L["Crop.Variety"]</label><input asp-for="Variety" /></div><div><label asp-for="QuantityKg">@L["kg"]</label><input asp-for="QuantityKg" type="number" step="1" /></div>
+<div><label asp-for="Grade">@L["Harvest.Grade"]</label><input asp-for="Grade" /></div><div><label asp-for="ExpectedPricePerKg">@L["Sale.Rate"]</label><input asp-for="ExpectedPricePerKg" type="number" step="0.01" /></div><div><label asp-for="HarvestDate">@L["Nav.Harvest"]</label><input asp-for="HarvestDate" type="date" /></div>
+<div><label asp-for="Village">@L["Auth.Village"]</label><input asp-for="Village" /></div><div><label asp-for="District">@L["Auth.District"]</label><input asp-for="District" /></div><div><label asp-for="Delivery">@L["Delivery options"]</label><input asp-for="Delivery" /></div></div>
+<label asp-for="Description">@L["Common.Notes"]</label><textarea asp-for="Description" rows="2"></textarea>
+<p style="color:var(--mut);font-size:13px">@L["Your phone number is shared with a buyer only after you accept their offer."]</p>
+<div class="quick"><button class="btn">@L["Common.Save"]</button><a class="btn ghost" href="/Marketplace">@L["Common.Cancel"]</a></div></form></div>

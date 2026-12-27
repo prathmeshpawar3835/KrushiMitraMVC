@@ -1,0 +1,13 @@
+@model KrushiMitra.Web.Controllers.CropVm
+@{ ViewData["Title"] = L["Nav.Crops"]; var lang = System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName; }
+<div class="card"><h1>@L["Nav.Crops"]</h1><form method="post">@Html.AntiForgeryToken() @await Html.PartialAsync("_Errors")
+<div class="formgrid">
+<div><label asp-for="PlotId">@L["Crop.Plot"]</label><select asp-for="PlotId" data-add="/Farms">@if (((List<Plot>)ViewBag.Plots).Count == 0) { <option value="@Guid.Empty">@L["Rl.MyFarm"]</option> }@foreach (var p in (List<Plot>)ViewBag.Plots) { <option value="@p.Id">@p.Farm?.Name / @p.Name</option> }</select></div>
+<div><label asp-for="CropMasterId">@L["Crop.Crop"]</label><select asp-for="CropMasterId">@foreach (var c in (List<CropMaster>)ViewBag.Masters) { <option value="@c.Id">@(lang == "mr" ? c.NameMr : lang == "hi" ? c.NameHi : c.NameEn)</option> }</select></div>
+<div><label asp-for="Variety">@L["Crop.Variety"]</label><input asp-for="Variety" /></div><div><label asp-for="Season">@L["Season"]</label><input asp-for="Season" list="rl-season" /></div>
+<div><label asp-for="SowingDate">@L["Crop.Sowing"]</label><input asp-for="SowingDate" type="date" /></div><div><label asp-for="ExpectedHarvestDate">@L["Crop.Harvest"]</label><input asp-for="ExpectedHarvestDate" type="date" /></div>
+<div><label asp-for="PlantCount">@L["Plants"]</label><input asp-for="PlantCount" type="number" /></div><div><label asp-for="ExpectedYieldKg">@L["Expected yield (kg)"]</label><input asp-for="ExpectedYieldKg" type="number" step="1" /></div>
+<div><label asp-for="GrowthStage">@L["Crop.Stage"]</label><input asp-for="GrowthStage" list="rl-stage" /></div></div>
+<div class="quick" style="margin-top:14px"><button class="btn">@L["Common.Save"]</button><a class="btn ghost" href="/Crops">@L["Common.Cancel"]</a></div></form></div>
+<partial name="_List" model='"rl-season"' />
+<partial name="_List" model='"rl-stage"' />

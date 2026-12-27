@@ -1,0 +1,8 @@
+@model KrushiMitra.Web.Controllers.PolicyVm
+@{ ViewData["Title"] = L["Ins.Policy"]; }
+<div class="card"><h1>@L["Ins.Policy"]</h1><form method="post">@Html.AntiForgeryToken() @await Html.PartialAsync("_Errors")<div class="formgrid">
+<div><label asp-for="PolicyNumber">@L["Ins.Number"]</label><input asp-for="PolicyNumber" /></div><div><label asp-for="Insurer">@L["Ins.Insurer"]</label><input asp-for="Insurer" /></div>
+<div><label asp-for="CropId">@L["Crop.Crop"]</label><select asp-for="CropId"><option value="">—</option>@foreach (var c in (List<Crop>)ViewBag.Crops) { <option value="@c.Id">@c.CropMaster.Local()</option> }<partial name="_ReadyCrops" /></select></div>
+<div><label asp-for="Premium">@L["Ins.Premium"]</label><input asp-for="Premium" type="number" step="1" /></div><div><label asp-for="SumInsured">@L["Ins.Sum"]</label><input asp-for="SumInsured" type="number" step="1" /></div>
+<div><label asp-for="StartDate">@L["Common.Date"]</label><input asp-for="StartDate" type="date" /></div><div><label asp-for="EndDate">@L["Ins.Ends"]</label><input asp-for="EndDate" type="date" /></div></div>
+<div class="quick" style="margin-top:14px"><button class="btn">@L["Common.Save"]</button><a class="btn ghost" href="/Loans">@L["Common.Cancel"]</a></div></form></div>

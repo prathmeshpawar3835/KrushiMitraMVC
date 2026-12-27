@@ -1,0 +1,21 @@
+@model DairyCollection
+@{ Layout = null; var m = (DairyMember)ViewBag.Member; }
+<!doctype html>
+<html lang="mr"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" /><title>@L["Dy.Receipt"]</title>
+<style>body{font-family:sans-serif;width:54mm;margin:0 auto;font-size:12px}h1{font-size:14px;text-align:center;margin:6px 0}table{width:100%;border-collapse:collapse}td{padding:2px 0}td+td{text-align:right}hr{border:0;border-top:1px dashed #000}button{width:100%;padding:8px;margin-top:8px}@@media print{button,a{display:none}@@page{margin:0}}</style></head>
+<body data-auto-print>
+<h1>@ViewBag.Dairy</h1><hr />
+<table>
+<tr><td>@L["Khata.Date"]</td><td>@Model.Date.ToString("dd-MM-yyyy") @L["Dy.Shift" + Model.Shift]</td></tr>
+<tr><td>@L["Dy.Code"]</td><td>@m?.Code @m?.Name</td></tr>
+<tr><td>@L["Dy.MilkType"]</td><td>@L["Dy." + Model.MilkType]</td></tr>
+<tr><td>@L["Dy.Litres"]</td><td>@Model.Litres.ToString("0.00")</td></tr>
+<tr><td>Fat / SNF</td><td>@Model.Fat.ToString("0.0#") / @Model.Snf.ToString("0.0#")</td></tr>
+<tr><td>@L["Dy.Rate"]</td><td>@Model.Rate.ToString("0.00")</td></tr>
+<tr><td><b>₹</b></td><td><b>@Model.Amount.ToString("0.00")</b></td></tr>
+</table><hr />
+<button type="button" data-print>@L["Dy.Print"]</button>
+@{ var phone = string.Concat((m?.Phone ?? "").Where(char.IsDigit)); }
+@if (phone.Length >= 10) { <a href="https://wa.me/91@(phone[^10..])?text=@Uri.EscapeDataString($"{ViewBag.Dairy}\n{Model.Date:dd-MM-yyyy} · {Model.Litres:0.00} L · Fat {Model.Fat:0.0#} · ₹{Model.Amount:0.00}")" target="_blank" rel="noopener noreferrer" style="display:block;text-align:center;margin-top:8px">WhatsApp</a> }
+<script src="~/js/dairy.js" asp-append-version="true"></script>
+</body></html>

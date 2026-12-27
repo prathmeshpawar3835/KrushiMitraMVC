@@ -1,0 +1,16 @@
+@model KrushiMitra.Web.Controllers.TxVm
+@{ ViewData["Title"] = L["Qb.Title"]; var credit = Model.PaidAmount == 0; }
+<div class="card"><div class="pagehead"><h1><svg class="i" aria-hidden="true"><use href="/icons/lucide.svg#receipt-indian-rupee"/></svg> @L["Qb.Title"]</h1><a class="btn ghost" href="/DoctorAccounts">@L["Vd.Title"]</a></div>
+@await Html.PartialAsync("_Msg")
+<form method="post" id="offlineExpense" class="qform">@Html.AntiForgeryToken() @await Html.PartialAsync("_Errors")<input type="hidden" name="Date" value="@KrushiMitra.Web.Services.IndiaTime.Now.ToString("yyyy-MM-dd")" />
+<div class="pick">@foreach (var t in Enum.GetValues<TransactionType>()) { <label><input type="radio" name="Type" value="@t" checked="@(Model.Type == t)" /><span>@L.E(t)</span></label> }</div>
+<label>@L["Common.Amount"] ₹ *</label><input asp-for="Amount" type="number" min="0.01" step="0.01" inputmode="decimal" required value="@(Model.Amount > 0 ? Model.Amount.ToString(System.Globalization.CultureInfo.InvariantCulture) : "")" style="font-size:28px;font-weight:700" />
+<div class="quick" style="margin-top:6px">@foreach (var a in new[] { 100, 500, 1000, 5000 }) { <button type="button" class="chip" data-add="@a">+ ₹@a.ToString("N0")</button> }<button type="button" class="chip" data-add="0">@L["Qb.Clear"]</button></div>
+<label style="margin-top:12px">@L["Fin.Category"]</label>
+<div class="pick">@foreach (var c in Enum.GetValues<ExpenseCategory>()) { <label><input type="radio" name="Category" value="@((int)c)" checked="@(Model.Category == c)" /><span>@L.E(c)</span></label> }</div>
+<label style="margin-top:12px">@L["Fin.Mode"]</label>
+<div class="pick">@foreach (var p in new[] { PaymentMode.Cash, PaymentMode.Upi }) { <label><input type="radio" name="Mode" value="@p" checked="@(p == (Model.Mode == 0 ? PaymentMode.Cash : Model.Mode))" /><span>@L.E(p)</span></label> }</div>
+<div class="pick" style="margin-top:8px"><label><input type="radio" name="PaidAmount" value="" checked="@(!credit)" /><span>@L["Qb.PaidAll"]</span></label><label><input type="radio" name="PaidAmount" value="0" checked="@credit" /><span>@L["Qb.Credit"]</span></label></div>
+<label style="margin-top:12px">@L["Fin.Description"]</label><input name="Description" value="@Model.Description" maxlength="200" />
+<button class="btn" style="width:100%;margin-top:14px"><svg class="i" aria-hidden="true"><use href="/icons/lucide.svg#circle-check"/></svg> @L["Qb.Save"]</button></form></div>
+<script src="~/js/quickbill.js" asp-append-version="true"></script>

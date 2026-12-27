@@ -1,0 +1,19 @@
+@model KrushiMitra.Web.Controllers.InseminationVm
+@{ ViewData["Title"] = L["Vc.Ai"]; var rows = (List<VetInsemination>)ViewBag.Rows; }
+<div class="pagehead"><h1><svg class="i" aria-hidden="true"><use href="/icons/lucide.svg#dna"/></svg> @L["Vc.Ai"]</h1></div>@await Html.PartialAsync("_Msg")@if (TempData["Err"] is string e) { <div class="alert err pop">@L[e]</div> }
+<form asp-action="Inseminate" method="post" class="card">@Html.AntiForgeryToken()<div class="formgrid">
+<div><label>@L["Common.Date"]</label><input type="date" name="Date" value="@Model.Date.ToString("yyyy-MM-dd")" /></div>
+<div><label>@L["Common.Name"] *</label><input name="FarmerName" required maxlength="80" /></div>
+<div><label>@L["Auth.Phone"]</label><input name="FarmerPhone" type="tel" /></div>
+<div><label>@L["Auth.Village"]</label><input name="Village" maxlength="60" /></div>
+<div><label>@L["F.Species"]</label><select name="Animal" asp-items="L.EnumList<Species>()"></select></div>
+<div><label>@L["F.TagNo"]</label><input name="AnimalTag" maxlength="40" /></div>
+<div><label>@L["Vc.Semen"]</label><input name="SemenNo" maxlength="60" /></div></div>
+<p style="color:var(--mut);font-size:13px">@L["Vc.AiNote"]</p><button class="btn">@L["Common.Save"]</button></form>
+@foreach (var x in rows.Paged(Context)) { <div class="card" style="margin-top:8px"><div class="pagehead"><b>@x.FarmerName · @L.E(x.Animal) @x.AnimalTag</b><span class="badge">@L["Vc.R." + x.Result]</span></div>
+  <div>@L["Vc.AiDate"]: @x.Date.ToString("dd-MM-yyyy") @(x.SemenNo == null ? "" : "· " + x.SemenNo)</div>
+  <div style="color:var(--mut)">@L["Vc.CheckDate"]: @x.CheckDate.ToString("dd-MM-yyyy") · @L["Vc.Calving"]: @x.ExpectedCalving.ToString("dd-MM-yyyy")</div>
+  <div class="quick" style="margin-top:8px">
+  @foreach (var r in x.Result == InseminationOutcome.Waiting ? new[] { InseminationOutcome.Pregnant, InseminationOutcome.NotPregnant } : x.Result == InseminationOutcome.Pregnant ? new[] { InseminationOutcome.Calved } : Array.Empty<InseminationOutcome>()) {
+    <form asp-action="InseminationResult" asp-route-id="@x.Id" asp-route-result="@r" method="post">@Html.AntiForgeryToken()<button class="btn sm alt">@L["Vc.R." + r]</button></form> }
+  <form asp-action="DeleteInsemination" asp-route-id="@x.Id" method="post">@Html.AntiForgeryToken()<button class="btn sm danger"><svg class="i" role="img" aria-label="✕"><use href="/icons/lucide.svg#x"/></svg></button></form></div></div> }<partial name="_Pager" model='"page"' />

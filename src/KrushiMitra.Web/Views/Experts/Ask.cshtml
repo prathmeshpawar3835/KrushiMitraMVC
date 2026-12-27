@@ -1,0 +1,6 @@
+@model KrushiMitra.Web.Controllers.ConsultVm
+@{ var e = (ExpertProfile)ViewBag.Expert; ViewData["Title"] = L["Ask"]; }
+<div class="card"><h1>@L["Ask"] @e.Name</h1>@if (e.FeeInr > 0) { <p class="alert">@L["Fee ₹"]@e.FeeInr.ToString("N0"). @L["Online payment is not integrated; settle with the expert directly."]</p> }<form method="post">@Html.AntiForgeryToken() @await Html.PartialAsync("_Errors")<input type="hidden" asp-for="ExpertProfileId" />
+<label asp-for="Subject">@L["F.Subject"]</label><input asp-for="Subject" /><label asp-for="Message">@L["F.Message"]</label><textarea asp-for="Message" rows="4"></textarea>
+<label style="display:flex;gap:8px;align-items:center"><input type="checkbox" asp-for="ShareFarmReport" value="true" style="width:auto" /> @L["Share a summary of my farm finances and crops with this expert (I consent)"]</label>
+<div class="quick" style="margin-top:12px"><button class="btn">@L["Common.Submit"]</button><a class="btn ghost" href="/Experts">@L["Common.Cancel"]</a></div></form></div>

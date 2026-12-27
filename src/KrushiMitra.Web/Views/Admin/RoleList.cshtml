@@ -1,0 +1,6 @@
+@model List<AppRole>
+@{ ViewData["Title"] = L["Roles"]; }
+<h1><svg class="i" aria-hidden="true"><use href="/icons/lucide.svg#key-round"/></svg> @L["Roles"]</h1>
+<div class="card tablewrap"><table><thead><tr><th>@L["Role"]</th><th></th></tr></thead><tbody>
+@foreach (var r in Model.Paged(Context)) { <tr><td><b>@L.E(r.Name)</b> @if (r.IsSystem) { <span class="badge">@L["system"]</span> }</td><td>@if (r.Name != Roles.SuperAdmin) { <a class="btn sm alt" href="/Admin/Permissions/@r.Id">@L["Permissions"]</a> }</td></tr> }</tbody></table></div><partial name="_Pager" model='"page"' />
+@if (Me.HasPermission(Modules.Roles, "Add")) { <form asp-action="CreateRole" method="post" class="card quick" style="margin-top:14px"><input name="name" placeholder="@L["New custom role name"]" style="max-width:280px" required minlength="3" maxlength="60" /><button class="btn"><svg class="i" aria-hidden="true"><use href="/icons/lucide.svg#plus"/></svg> @L["Common.Add"]</button></form> }

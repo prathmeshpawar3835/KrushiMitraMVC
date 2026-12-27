@@ -1,0 +1,9 @@
+@model KrushiMitra.Web.Controllers.SaleVm
+@{ ViewData["Title"] = L["Nav.Sales"]; }
+<div class="card"><h1>@L["Nav.Sales"]</h1><form method="post">@Html.AntiForgeryToken() @await Html.PartialAsync("_Errors")<div class="formgrid">
+<div><label asp-for="CropId">@L["Crop.Crop"]</label><select asp-for="CropId" data-add="/Crops/Create">@foreach (var c in (List<Crop>)ViewBag.Crops) { <option value="@c.Id">@c.CropMaster.Local()</option> }<partial name="_ReadyCrops" /></select></div>
+<div><label asp-for="Date">@L["Common.Date"]</label><input asp-for="Date" type="date" /></div><div><label asp-for="Channel">@L["Sale.Channel"]</label><select asp-for="Channel" asp-items="L.EnumList<SaleChannel>()"></select></div>
+<div><label asp-for="BuyerName">@L["Sale.Buyer"]</label><input asp-for="BuyerName" /></div><div><label asp-for="QuantityKg">@L["kg"]</label><input asp-for="QuantityKg" type="number" step="0.01" /></div><div><label asp-for="RatePerKg">@L["Sale.Rate"]</label><input asp-for="RatePerKg" type="number" step="0.01" /></div>
+<div><label asp-for="Commission">@L["Sale.Commission"]</label><input asp-for="Commission" type="number" step="1" /></div><div><label asp-for="Transport">@L["Spray.Transport"]</label><input asp-for="Transport" type="number" step="1" /></div><div><label asp-for="Packaging">@L["Packaging"]</label><input asp-for="Packaging" type="number" step="1" /></div>
+<div><label asp-for="PaidAmount">@L["Fin.Paid"]</label><input asp-for="PaidAmount" type="number" step="1" /></div></div>
+<div class="quick" style="margin-top:14px"><button class="btn">@L["Common.Save"]</button><a class="btn ghost" href="/Sales">@L["Common.Cancel"]</a></div></form></div>

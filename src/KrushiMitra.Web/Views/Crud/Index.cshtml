@@ -1,0 +1,20 @@
+@model KrushiMitra.Web.Controllers.CrudVm
+@inject KrushiMitra.Web.Services.VetDirectory Vets
+@{ var s = Model.Spec; ViewData["Title"] = L[s.Title]; string Lbl(KrushiMitra.Web.Crud.Field f) { var k = "F." + f.Name; var r = L[k]; return r.ResourceNotFound ? f.Label : r.Value; }
+   string Show(KrushiMitra.Web.Crud.Field f, string v) { if (f.Kind == KrushiMitra.Web.Crud.FK.Select) return Model.Options[f.Options!].FirstOrDefault(o => o.Item1 == v).Item2 ?? ""; if (f.Kind == KrushiMitra.Web.Crud.FK.Enum) return L.E(v); if (f.Kind == KrushiMitra.Web.Crud.FK.Bool) return v == "true" ? "✔" : ""; if (f.Kind == KrushiMitra.Web.Crud.FK.Date && DateTime.TryParse(v, out var d)) return d.ToString("dd-MM-yyyy"); return v; }
+   var cols = s.ListColumns.Select(c => s.Fields.First(f => f.Name == c)).ToList(); }
+<div class="pagehead"><h1>@s.Icon @L[s.Title]</h1><div class="quick">
+ <form method="get" class="quick"><input name="q" value="@Model.Q" placeholder="@L["Common.Search"]" style="width:180px" /><button class="btn alt"><svg class="i" aria-hidden="true"><use href="/icons/lucide.svg#search"/></svg></button></form>
+ @if (Model.CanAdd) { <a class="btn" href="/m/@s.Slug/create"><svg class="i" aria-hidden="true"><use href="/icons/lucide.svg#plus"/></svg> @L["Common.Add"]</a> }</div></div>
+@await Html.PartialAsync("_Msg")
+@if (s.Slug == "schemes") { <p class="alert">ℹ @L["Scheme.Disclaimer"]</p> }
+@if ((s.Slug is "animals" or "milk" or "vet") && Me.HasPermission(KrushiMitra.Domain.Common.Modules2.Vets, "View")) { var near = await Vets.NearbyAsync();
+  <details class="card" style="margin-bottom:12px" open="@(s.Slug != "milk" && near.Vets.Count > 0)"><summary><b><svg class="i" aria-hidden="true"><use href="/icons/lucide.svg#stethoscope"/></svg> @L["Vet.Nearby"] (@near.Vets.Count)</b></summary>
+    @if (near.Vets.Count == 0) { <p>@L["Vet.None"] <a href="/Vets">@L["Vet.MyPlace"]</a></p> } else { <partial name="~/Views/Vets/_Cards.cshtml" model="near.Vets.Take(4).ToList()" /> <p><a href="/Vets">@L["Vet.All"]</a></p> }
+  </details> }
+@if (!Model.Rows.Any()) { <div class="card empty"><div class="big">@s.Icon</div>@L["Common.NoData"]</div> } else {
+<div class="card tablewrap"><table><thead><tr>@foreach (var c in cols) { <th>@Lbl(c)</th> }<th></th></tr></thead><tbody>
+@foreach (var r in Model.Rows.Paged(Context)) { <tr>@foreach (var c in cols) { <td>@Show(c, r[c.Name])</td> }
+ <td class="quick">@if (s.Slug == "schemes" && r["OfficialUrl"].StartsWith("http")) { <a class="btn sm alt" href="@r["OfficialUrl"]" target="_blank" rel="noopener noreferrer"><svg class="i" aria-hidden="true"><use href="/icons/lucide.svg#arrow-right"/></svg></a> }
+ @if (Model.CanEdit) { <a class="btn sm alt" href="/m/@s.Slug/edit/@r["Id"]">@L["Common.Edit"]</a> }
+ @if (Model.CanDelete) { <form method="post" action="/m/@s.Slug/delete/@r["Id"]">@Html.AntiForgeryToken()<button class="btn sm danger"><svg class="i" role="img" aria-label="✕"><use href="/icons/lucide.svg#x"/></svg></button></form> }</td></tr> }</tbody></table></div><partial name="_Pager" model='"page"' /> }

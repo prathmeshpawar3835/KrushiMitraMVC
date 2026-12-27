@@ -1,0 +1,31 @@
+@model KrushiMitra.Web.Controllers.ReminderPage
+@{ ViewData["Title"] = L["Rem.Title"]; var q = Context.Request.Query; var vaccine = q["vaccine"].ToString(); var date = q["date"].ToString(); var message = q["message"].ToString();
+   var today = KrushiMitra.Web.Services.IndiaTime.Now.ToString("yyyy-MM-dd");
+   var written = vaccine != "" ? $"{vaccine} · {(DateTime.TryParse(date, out var d) ? d.ToString("dd-MM-yyyy") : date)} · {Model.Village}{(message == "" ? "" : " · " + message)} — {Model.Doctor}" : ""; }
+<div class="pagehead"><h1><svg class="i" aria-hidden="true"><use href="/icons/lucide.svg#bell"/></svg> @L["Rem.Title"]</h1></div>
+@await Html.PartialAsync("_Msg")@if (TempData["Err"] is string e) { <div class="alert err pop">@L[e]</div> }
+@if (TempData["Sent"] is int sent) { <div class="alert">@string.Format(L["Rem.Sent"].Value, sent)</div> }
+@if (Model.Villages.Count == 0) { <div class="card empty">@L["Rem.NoVillage"]</div> }
+else
+{
+  <form method="get" class="card"><label>@L["Auth.Village"]</label><div class="quick"><select name="village" required style="max-width:320px">@foreach (var v in Model.Villages) { <option value="@v" selected="@(v == Model.Village)">@v</option> }</select><button class="btn alt">@L["Rem.Show"]</button></div></form>
+}
+@if (Model.Village != null)
+{
+  var app = Model.People.Count(p => p.Account != null);
+  <form method="post" class="card" style="margin-top:12px">@Html.AntiForgeryToken()<input type="hidden" name="village" value="@Model.Village" />
+    <b>@string.Format(L["Rem.Count"].Value, Model.People.Count, app)</b>
+    <div class="formgrid" style="margin-top:8px"><div><label>@L["Rem.Vaccine"] *</label><input name="vaccine" maxlength="80" required value="@vaccine" list="vaccines" /><datalist id="vaccines">@foreach (var n in new[] { "Rem.V.Fmd", "Rem.V.Hs", "Rem.V.Bq", "Rem.V.Lsd" }) { <option value="@L[n]"></option> }</datalist></div>
+    <div><label>@L["Common.Date"] *</label><input type="date" name="date" required min="@today" value="@date" /></div>
+    <div><label>@L["Rem.Message"]</label><input name="message" maxlength="200" value="@message" placeholder="@L["Rem.MessageHint"]" /></div></div>
+    @if (!Model.Verified) { <p class="alert">@L["Rem.NotVerified"]</p> }
+    <button class="btn" style="margin-top:8px" disabled="@(!Model.Verified || app == 0)">@L["Rem.Send"]</button>
+  </form>
+  <div class="card tablewrap" style="margin-top:12px"><p style="color:var(--mut)">@L["Rem.NoApp"]</p><table><tbody>
+  @foreach (var p in Model.People) {
+    <tr><td>@p.Name<br /><small>@p.Phone</small></td><td>@if (p.Account != null) { <span class="badge">@L["Rem.HasApp"]</span> }</td>
+    <td>@if (written != "") { <div class="quick"><a class="btn sm alt" target="_blank" rel="noopener noreferrer" href="https://wa.me/91@(p.Phone)?text=@Uri.EscapeDataString(written)">@L["WhatsApp"]</a> <a class="btn sm ghost" href="sms:@p.Phone?body=@Uri.EscapeDataString(written)">SMS</a></div> }</td></tr> }</tbody></table>
+  @if (written == "" && Model.People.Count > 0) {
+    <form method="get" class="quick" style="margin-top:8px"><input type="hidden" name="village" value="@Model.Village" /><input name="vaccine" maxlength="80" required placeholder="@L["Rem.Vaccine"]" style="max-width:220px" /><input type="date" name="date" required min="@today" style="max-width:180px" /><button class="btn sm alt">@L["Rem.Prepare"]</button></form> }
+  </div>
+}

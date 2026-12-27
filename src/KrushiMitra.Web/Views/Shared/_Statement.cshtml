@@ -1,0 +1,13 @@
+@model DairyStatement
+<div class="grid g4">
+  <div class="card kpi"><div class="l">@L["Dy.Litres"]</div><div class="v">@Model.Litres.ToString("0.##")</div></div>
+  <div class="card kpi"><div class="l">@L["Dy.MilkAmount"]</div><div class="v">₹@Model.MilkAmount.ToString("N0")</div></div>
+  <div class="card kpi"><div class="l">@L["Dy.Cuts"] / @L["Dy.Paid"]</div><div class="v">₹@Model.Cuts.ToString("N0") / ₹@Model.Paid.ToString("N0")</div></div>
+  <div class="card kpi"><div class="l">@L["Dy.Balance"]</div><div class="v @(Model.Closing >= 0 ? "pos" : "neg")">₹@Model.Closing.ToString("N0")</div><small>@L["Dy.Opening"] ₹@Model.Opening.ToString("N0")@(Model.Bonus > 0 ? $" · {L["Dy.AdjBonus"]} ₹{Model.Bonus:N0}" : "")</small></div>
+</div>
+<div class="card tablewrap" style="margin-top:12px"><table><thead><tr><th>@L["Khata.Date"]</th><th></th><th class="num">@L["Dy.Litres"]</th><th class="num">Fat</th><th class="num">SNF</th><th class="num">@L["Dy.Rate"]</th><th class="num">₹</th></tr></thead><tbody>
+@foreach (var c in Model.Milk) { <tr><td>@c.Date.ToString("dd-MM")</td><td>@(c.Shift == MilkShift.Morning ? "☀" : "🌙") @L["Dy." + c.MilkType]</td><td class="num">@c.Litres.ToString("0.##")</td><td class="num">@c.Fat.ToString("0.0#")</td><td class="num">@c.Snf.ToString("0.0#")</td><td class="num">@c.Rate.ToString("0.00")</td><td class="num">@c.Amount.ToString("0.00")</td></tr> }
+@foreach (var a in Model.Adjustments) { <tr><td>@a.Date.ToString("dd-MM")</td><td colspan="5">@L["Dy.Adj" + a.Kind] @a.Note</td><td class="num @(a.Kind == DairyAdjustKind.Bonus ? "pos" : "neg")">@(a.Kind == DairyAdjustKind.Bonus ? "+" : "−")@a.Amount.ToString("0.00")</td></tr> }
+@foreach (var p in Model.Payments) { <tr><td>@p.Date.ToString("dd-MM")</td><td colspan="5">@L["Dy.Paid"] (@p.Mode) @p.Note</td><td class="num neg">−@p.Amount.ToString("0.00")</td></tr> }
+@if (!Model.Milk.Any() && !Model.Adjustments.Any() && !Model.Payments.Any()) { <tr><td colspan="7" class="empty">@L["Common.NoData"]</td></tr> }
+</tbody></table></div>

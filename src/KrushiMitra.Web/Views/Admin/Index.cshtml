@@ -1,0 +1,14 @@
+@inject Microsoft.Extensions.Configuration.IConfiguration Config
+@using Microsoft.Extensions.Configuration
+@{ ViewData["Title"] = L["Nav.Admin"]; }
+<h1><svg class="i" aria-hidden="true"><use href="/icons/lucide.svg#shield-check"/></svg> @L["Nav.Admin"]</h1>
+<div class="grid g4"><div class="card kpi"><div class="l">@L["Adm.Farmers"]</div><div class="v">@ViewBag.Farmers</div></div><div class="card kpi"><div class="l">@L["Adm.NewFarmers"]</div><div class="v">@ViewBag.NewFarmers</div></div><div class="card kpi"><div class="l">@L["Adm.Users"]</div><div class="v">@ViewBag.Users</div></div><a class="card kpi" href="/Admin/Tickets"><div class="l">@L["Adm.OpenTickets"]</div><div class="v">@ViewBag.OpenTickets</div></a></div>
+<div class="grid g4" style="margin-top:14px">
+@foreach (var (url, icon, key) in new[] { ("/Admin/Users", "users", "Adm.Users"), ("/Admin/Verify", "circle-check", "Adm.Verify"), ("/Admin/RoleList", "key-round", "Adm.Roles"), ("/Admin/Plans", "credit-card", "Adm.Plans"), ("/Admin/Coupons", "tag", "Adm.Coupons"), ("/Admin/Moderation", "flag", "Adm.Moderation"), ("/Admin/Tickets", "headset", "Adm.Tickets"), ("/m/schemes", "landmark", "Nav.Schemes"), ("/Admin/Audit", "scroll-text", "Adm.Audit"), ("/Admin/Settings", "settings", "Adm.Settings") }) { <a class="card kpi" href="@url"><div class="v"><svg class="i" aria-hidden="true"><use href="/icons/lucide.svg#@icon"/></svg></div><div class="l">@L[key]</div></a> }
+</div>
+
+<div class="grid g2" style="margin-top:14px">
+  <partial name="_Pie" model="@(new PieChart(L["Ch.UsersByType"], ((List<(TenantKind, decimal)>)ViewBag.Kinds).Select(k => (KrushiMitra.Web.Controllers.AccountTypes.All.TryGetValue(k.Item1, out var a) ? L[a.LabelKey].Value : k.Item1.ToString(), k.Item2)).ToList(), false))" />
+  <partial name="_Pie" model="@(new PieChart(L["Adm.Tickets"], ((List<(TicketStatus, decimal)>)ViewBag.Tickets).Select(t => (L.E(t.Item1).ToString()!, t.Item2)).ToList(), false))" />
+  <partial name="_Bars" model="@(new BarChart(L["Ch.Joined"], L["Adm.Users"], null, (List<(string, decimal, decimal)>)ViewBag.Joined, false))" />
+</div>

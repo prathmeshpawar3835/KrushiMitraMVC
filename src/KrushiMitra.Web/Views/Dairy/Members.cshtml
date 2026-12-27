@@ -1,0 +1,27 @@
+@model List<KrushiMitra.Web.Controllers.DairyMemberRow>
+@{ ViewData["Title"] = L["Dy.Members"]; var asList = Context.Request.Query["view"] == "list"; }
+<div class="pagehead"><h1>@L["Dy.Members"]</h1>
+  <span class="switch"><a href="/Dairy/Members?q=@ViewBag.Q" class="@(asList ? "" : "on")" title="@L["Ui.Grid"]" aria-label="@L["Ui.Grid"]"><svg class="i" aria-hidden="true"><use href="/icons/lucide.svg#layout-dashboard"/></svg></a><a href="/Dairy/Members?view=list&q=@ViewBag.Q" class="@(asList ? "on" : "")" title="@L["Ui.List"]" aria-label="@L["Ui.List"]"><svg class="i" aria-hidden="true"><use href="/icons/lucide.svg#menu"/></svg></a></span></div>
+<partial name="_Nav" />
+<details class="card" open="@(!Model.Any() && ViewBag.Q == null)"><summary><b>+ @L["Dy.NewMember"]</b></summary>
+<form method="post" asp-action="SaveMember">@Html.AntiForgeryToken()<p>@L["Dy.NextCode"]: <b class="badge">@ViewBag.NextCode</b> <small>@L["Dy.CodeFixed"]</small></p><div class="formgrid">
+  <div><label>@L["Common.Name"]</label><input name="Name" required maxlength="80" /></div>
+  <div><label>@L["Auth.Phone"]</label><input name="Phone" type="tel" maxlength="15" /></div>
+  <div><label>@L["Dy.MilkType"]</label><select name="MilkType">@foreach (var t in Enum.GetValues<MilkType>()) { <option value="@t">@L["Dy." + t]</option> }</select></div>
+</div><details><summary>@L["Dy.More"]</summary><div class="formgrid">
+  <div><label>@L["Auth.Village"]</label><input name="Village" maxlength="80" value="@ViewBag.Village" /></div>
+  <div><label>UPI ID</label><input name="UpiId" maxlength="60" /></div>
+  <div><label>@L["Dy.Bank"]</label><input name="BankDetails" maxlength="120" /></div>
+  <div><label>@L["Dy.Installment"]</label><input name="Installment" type="number" step="1" min="0" value="0" /></div>
+</div></details>
+  <input type="hidden" name="IsActive" value="true" /><small>@L["Dy.PhoneHint"]</small><div class="quick" style="margin-top:8px"><button class="btn">@L["Common.Save"]</button></div></form></details>
+<form method="get" class="quick" style="margin:12px 0">@if (asList) { <input type="hidden" name="view" value="list" /> }<input name="q" value="@ViewBag.Q" placeholder="@L["Dy.Search"]" style="max-width:280px" /><button class="btn alt"><svg class="i" aria-hidden="true"><use href="/icons/lucide.svg#search"/></svg></button></form>
+@if (!Model.Any()) { <div class="card empty">@L["Common.NoData"]</div> }
+<div class="people @(asList ? "list" : "")">
+@foreach (var r in Model.Paged(Context)) { <a href="/Dairy/Member/@r.Member.Id" class="card person">
+  <span class="face">@(r.Member.Name.Length > 0 ? System.Globalization.StringInfo.GetNextTextElement(r.Member.Name) : "?")</span>
+  <span><b>@r.Member.Name</b><br /><small style="color:var(--mut)">@L["Dy." + r.Member.MilkType] · @r.Member.Phone @if (r.Registered) { <span class="badge">@L["Dy.Registered"]</span> } @if (!r.Member.IsActive) { <span class="badge low">@L["Dy.Inactive"]</span> }</small></span>
+  <span class="badge">@L["Dy.Code"] @r.Member.Code</span>
+  <span class="money"><small style="color:var(--mut)">@(r.Balance >= 0 ? L["Dy.ToPay"] : L["Dy.ToReceive"])</small><b class="@(r.Balance >= 0 ? "pos" : "neg")">₹@Math.Abs(r.Balance).ToString("N0")</b></span></a> }
+</div>
+<partial name="_Pager" model='"page"' />

@@ -1,0 +1,16 @@
+@model List<FinanceTransaction>
+@{ ViewData["Title"] = L["Nav.Finance"]; var all = (List<FinanceTransaction>)ViewBag.All; var exp = all.Where(t => t.Type == TransactionType.Expense).Sum(t => t.Amount); var inc = all.Where(t => t.Type == TransactionType.Income).Sum(t => t.Amount); }
+<div class="pagehead"><h1>@L["Nav.Finance"]</h1>@if (Me.HasPermission(Modules.Finance, "Add")) { <a class="btn" href="/Finance/Create"><svg class="i" aria-hidden="true"><use href="/icons/lucide.svg#plus"/></svg> @L["Common.Add"]</a> }</div>
+@await Html.PartialAsync("_Msg")
+<form method="get" class="quick" style="margin-bottom:12px"><input type="date" name="from" value="@(((DateTime?)ViewBag.From)?.ToString("yyyy-MM-dd"))" style="width:auto" /><input type="date" name="to" value="@(((DateTime?)ViewBag.To)?.ToString("yyyy-MM-dd"))" style="width:auto" />
+ <select name="category" style="width:auto"><option value="">@L["Fin.Category"]</option>@foreach (var c in Enum.GetValues<ExpenseCategory>()) { <option value="@c" selected="@((ExpenseCategory?)ViewBag.Category == c)">@L.E(c)</option> }</select><button class="btn alt">@L["Common.Search"]</button></form>
+<div class="grid g4" style="margin-bottom:12px"><div class="card kpi"><div class="l">@L["Fin.Expense"]</div><div class="v">₹@exp.ToString("N0")</div></div><div class="card kpi"><div class="l">@L["Fin.Income"]</div><div class="v">₹@inc.ToString("N0")</div></div><div class="card kpi"><div class="l">@L["Fin.Outstanding"]</div><div class="v">₹@all.Sum(t => t.Outstanding).ToString("N0")</div></div></div>
+<div class="grid g2" style="margin-bottom:12px">
+  <partial name="_Pie" model="@(new PieChart(L["Dash.ExpenseByCategory"], all.Where(t => t.Type == TransactionType.Expense).GroupBy(t => t.Category).Select(g => (L.E(g.Key?.ToString() ?? L["Other"].Value).ToString()!, g.Sum(t => t.Amount))).ToList()))" />
+  <partial name="_Bars" model="@(new BarChart(L["Ch.Trend"], L["Fin.Expense"], L["Fin.Income"], ChartData.SixMonths(all, t => t.Date, t => t.Type == TransactionType.Expense ? t.Amount : 0, t => t.Type == TransactionType.Income ? t.Amount : 0, DateTime.Today)))" />
+</div>
+@if (!Model.Any()) { <div class="card empty"><div class="big">₹</div>@L["Common.NoData"]</div> } else {
+<div class="card tablewrap"><table><thead><tr><th>@L["Common.Date"]</th><th>@L["Fin.Category"]</th><th>@L["Fin.Description"]</th><th class="num">@L["Common.Amount"]</th><th class="num">@L["Fin.Outstanding"]</th><th></th></tr></thead><tbody>
+@foreach (var t in Model.Paged(Context)) { <tr><td>@t.Date.ToString("dd-MM-yyyy")</td><td>@(t.Type == TransactionType.Income ? L["Fin.Income"].Value : L.E(t.Category))<div style="font-size:12px;color:var(--mut)">@L.E(t.Source)</div></td><td>@t.Description</td>
+ <td class="num @(t.Type == TransactionType.Income ? "pos" : "")">@(t.Type == TransactionType.Income ? "+" : "−")₹@t.Amount.ToString("N0")</td><td class="num">@(t.Outstanding > 0 ? "₹" + t.Outstanding.ToString("N0") : "")</td>
+ <td>@if (t.Source == TransactionSource.Manual && Me.HasPermission(Modules.Finance, "Delete")) { <form asp-action="Delete" asp-route-id="@t.Id" method="post"><button class="btn sm danger"><svg class="i" role="img" aria-label="✕"><use href="/icons/lucide.svg#x"/></svg></button></form> }</td></tr> }</tbody></table></div><partial name="_Pager" model='"page"' /> }

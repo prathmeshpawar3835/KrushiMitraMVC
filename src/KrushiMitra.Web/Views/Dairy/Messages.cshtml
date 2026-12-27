@@ -1,0 +1,10 @@
+@model List<DairyMember>
+@{ ViewData["Title"] = L["Dy.Messages"]; var text = ViewBag.Text as string; }
+<div class="pagehead"><h1>@L["Dy.Messages"]</h1></div>
+<partial name="_Nav" />
+@if (TempData["Sent"] is int sent) { <div class="alert ok">@L["Dy.SentCount"]: @sent</div> }
+<form method="post" asp-action="Send" class="card">@Html.AntiForgeryToken()<label>@L["Dy.Message"]</label><textarea name="text" maxlength="500" rows="3" required>@text</textarea><small>@L["Dy.MessageHint"]</small>
+  <p><label><input type="checkbox" data-check-all /> @L["Dy.AllMembers"]</label></p>
+  @foreach (var m in Model) { <div class="quick" style="justify-content:space-between"><label><input type="checkbox" name="ids" value="@m.Id" /> @m.Code · @m.Name</label>
+    <span>@if (m.LinkedTenantId != null) { <span class="badge">@L["Dy.Registered"]</span> } else if (m.Phone != null && text != null) { <a class="btn alt" href="https://wa.me/91@(m.Phone)?text=@Uri.EscapeDataString(ViewBag.Dairy + ": " + text)" target="_blank" rel="noopener">WhatsApp</a> }</span></div> }
+  <div class="quick" style="margin-top:10px"><button class="btn">@L["Dy.Send"]</button></div></form>

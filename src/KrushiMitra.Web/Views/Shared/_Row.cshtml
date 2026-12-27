@@ -1,0 +1,6 @@
+@using KrushiMitra.Web.Services
+@model RowAct
+<span class="rowact">
+@if (Model.Edit) { <a class="btn sm alt" href="/Records/Edit?kind=@Model.Kind&id=@Model.Id" title="@L["Rec.Edit"]" aria-label="@L["Rec.Edit"]"><svg class="i" aria-hidden="true"><use href="/icons/lucide.svg#settings"/></svg></a> }
+@if (Model.Delete) { <form method="post" action="/Records/Delete?kind=@Model.Kind&id=@Model.Id" data-confirm="@L["Rec.Sure"]">@Html.AntiForgeryToken()<button class="btn sm danger" title="@L["Rec.Remove"]" aria-label="@L["Rec.Remove"]"><svg class="i" aria-hidden="true"><use href="/icons/lucide.svg#x"/></svg></button></form> }
+</span>

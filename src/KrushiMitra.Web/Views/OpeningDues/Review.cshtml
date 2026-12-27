@@ -1,0 +1,49 @@
+@model KrushiMitra.Web.Controllers.DueReview
+@{ ViewData["Title"] = L["Od.Title"];
+   var waiting = Model.Rows.Where(c => c.Clash || c.Problem != null).ToList();
+   var clear = Model.Rows.Except(waiting).ToList(); }
+<div class="pagehead"><h1><svg class="i" aria-hidden="true"><use href="/icons/lucide.svg#notebook-tabs"/></svg> @L["Od.Title"]</h1><div class="quick"><a class="btn alt" href="/OpeningDues">@L["Od.NewFile"]</a></div></div>
+@if (Model.Added > 0) { <div class="alert ok">@L["Od.Added", Model.Added]</div> }
+<div class="grid g2"><div class="card kpi"><div class="l">@L["Od.Clear"]</div><div class="v pos">@clear.Count</div></div><div class="card kpi"><div class="l">@L["Od.Waiting"]</div><div class="v neg">@waiting.Count</div></div></div>
+<form asp-action="Save" method="post" class="duesform">@Html.AntiForgeryToken()
+<input type="hidden" name="batch" value="@Model.Batch" /><input type="hidden" name="date" value="@Model.Date.ToString("yyyy-MM-dd")" />
+@{ var i = 0; }
+@if (waiting.Count > 0) {
+  <h2>@L["Od.Waiting"]</h2><p style="color:var(--mut)">@L["Od.WaitingHelp"]</p>
+  foreach (var c in waiting) {
+    var r = c.Row;
+    <div class="card" style="margin-bottom:8px">
+      <input type="hidden" name="rows.Index" value="@i" /><input type="hidden" name="rows[@i].No" value="@r.No" />
+      <p style="margin-top:0"><b>@r.Name</b> · ₹@r.Amount <span class="neg">— @L[c.Problem ?? "Od.Clash"]</span></p>
+      @foreach (var m in c.Matches) { <p style="margin:0;color:var(--mut)">@L["Od.InBook"]: <b>@m.Name</b> @m.Village · ₹@m.Balance.ToString("N0")</p> }
+      <div class="formgrid">
+        <div><label>@L["Common.Name"]</label><input name="rows[@i].Name" value="@r.Name" maxlength="80" /></div>
+        <div><label>@L["Od.Amount"]</label><input name="rows[@i].Amount" value="@r.Amount" inputmode="decimal" maxlength="15" /></div>
+        <div><label>@L["Od.Detail"]</label><input name="rows[@i].Detail" value="@r.Detail" maxlength="40" /></div>
+        <div><label>@L["Auth.Village"]</label><input name="rows[@i].Village" value="@r.Village" maxlength="80" /></div>
+        <div><label>@L["Auth.Phone"]</label><input name="rows[@i].Phone" value="@r.Phone" maxlength="15" /></div>
+        <div><label>@L["Od.What"]</label><select name="rows[@i].Choice">
+          <option value="">@L["Od.Later"]</option>
+          <option value="new" selected="@(r.Choice == "new")">@L["Od.Other"]</option>
+          @foreach (var m in c.Matches) { <option value="@m.Id" selected="@(r.Choice == m.Id.ToString())">@L["Od.Same"]: @m.Name @m.Village</option> }
+          <option value="skip" selected="@(r.Choice == "skip")">@L["Od.Skip"]</option>
+        </select></div>
+      </div>
+    </div>
+    i++;
+  }
+}
+@if (clear.Count > 0) {
+  <h2>@L["Od.Clear"]</h2>
+  <div class="card" style="overflow-x:auto"><table><thead><tr><th>@L["Common.Name"]</th><th>@L["Od.Amount"]</th><th>@L["Auth.Phone"]</th><th>@L["Auth.Village"]</th></tr></thead><tbody>
+  @foreach (var c in clear) {
+    var r = c.Row;
+    <tr><td>@r.Name @(string.IsNullOrEmpty(r.Detail) ? "" : $"({r.Detail})")
+      <input type="hidden" name="rows.Index" value="@i" /><input type="hidden" name="rows[@i].No" value="@r.No" /><input type="hidden" name="rows[@i].Name" value="@r.Name" /><input type="hidden" name="rows[@i].Amount" value="@r.Amount" /><input type="hidden" name="rows[@i].Phone" value="@r.Phone" /><input type="hidden" name="rows[@i].Village" value="@r.Village" /><input type="hidden" name="rows[@i].Detail" value="@r.Detail" /></td>
+      <td>₹@r.Amount</td><td>@r.Phone</td><td>@r.Village</td></tr>
+    i++;
+  }
+  </tbody></table></div>
+}
+<div class="quick" style="margin-top:12px"><button class="btn">@L["Common.Save"]</button>@if (waiting.Count > 0) { <button class="btn alt" formaction="/OpeningDues/Pending">@L["Od.Download"]</button> }</div>
+</form>

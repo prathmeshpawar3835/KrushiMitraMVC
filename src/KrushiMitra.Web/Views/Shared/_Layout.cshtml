@@ -1,0 +1,104 @@
+@using System.Globalization
+@inject KrushiMitra.Web.Services.ThemeStore Themes
+@using KrushiMitra.Web.Services
+@inject MenuStore Menus
+@inject Microsoft.AspNetCore.Identity.UserManager<KrushiMitra.Domain.Entities.AppUser> Users
+@{
+    var lang = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName;
+    var path = Context.Request.Path.Value ?? "/";
+    string Active(string p) => path.Equals(p, StringComparison.OrdinalIgnoreCase) || path.StartsWith(p + "/", StringComparison.OrdinalIgnoreCase) ? "active" : "";
+    var nav = NavMenu.All;
+    if (Me.IsSuperAdmin) { nav = new NavItem[] {
+        ("/Admin", "Nav.Admin", Modules.Admin, "shield-check", ""), ("/Admin/Users", "Adm.Users", Modules.Admin, "users", ""), ("/Admin/RoleList", "Adm.Roles", Modules.Admin, "key-round", ""), ("/Admin/Plans", "Adm.Plans", Modules.Admin, "credit-card", ""),
+        ("/Notifications", "Nav.Notifications", Modules2.Notifications, "bell", ""), ("/Admin/Message", "Msg.Title", Modules.Admin, "send", ""), ("/Admin/Ai", "Ai.Keys", Modules.Admin, "key-round", ""), ("/Assistant", "Nav.Assistant", Modules2.Assistant, "bot", ""),
+        ("/Admin/Schemes", "Adm.Schemes", Modules.Admin, "landmark", ""), ("/Admin/Verify", "Adm.Verify", Modules.Admin, "circle-check", ""), ("/Admin/Coupons", "Adm.Coupons", Modules.Admin, "tag", ""), ("/Admin/Moderation", "Adm.Moderation", Modules.Admin, "flag", ""), ("/Admin/Tickets", "Adm.Tickets", Modules.Admin, "headset", ""),
+        ("/Admin/Audit", "Adm.Audit", Modules.Admin, "scroll-text", ""), ("/Admin/Settings", "Adm.Settings", Modules.Admin, "settings", "") }; }
+    // a vet manages their own card; farmers browse the directory
+    var authPage = ViewData["AuthPage"] is true;
+    var theme = Me.IsAuthenticated && !authPage ? await Themes.GetAsync(Me.UserId) : null;
+    // Razor never leaves out a data-* attribute, even for null, so these are written only when they apply
+    var menu = theme?.Menu ?? "top";
+    var htmlAttrs = (theme != null ? "data-custom" : "") + (Me.IsAuthenticated && !authPage ? $" data-menu=\"{menu}\"" : "") + (theme is { Motion: false } ? " data-still" : "") + (Me.IsAuthenticated && !authPage ? $" data-user=\"{Me.UserId:N}\"" : "");
+    var hidden = Me.IsAuthenticated && !Me.IsSuperAdmin ? await Menus.HiddenAsync(Me.UserId) : new HashSet<string>();
+    if (!Me.IsSuperAdmin) { nav = NavMenu.For(Me.HasPermission).Where(n => !hidden.Contains(n.Url)).ToArray(); }
+}
+<!DOCTYPE html>
+<html lang="@lang" data-theme="@(theme?.Dark == true ? "dark" : "light")" @Html.Raw(htmlAttrs)>
+<head>
+    <meta charset="utf-8" />
+    <meta name="theme-color" content="@(theme?.Primary ?? "#6B3F1D")" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <link rel="preload" href="/fonts/jakarta.woff2" as="font" type="font/woff2" crossorigin />
+    <title>@ViewData["Title"] — @L["App.Name"]</title>
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="icon" href="~/icons/favicon.svg" asp-append-version="true" type="image/svg+xml" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    @if (theme != null) { <style>@Html.Raw("html[data-custom]{" + theme.Css + "}")</style> }
+</head>
+<body data-ok="@L["Ui.Close"]" data-add-first="@L["Ui.AddFirst"]">
+<a class="skip" href="#main">@L["Ui.Skip"]</a>
+<div id="progress" aria-hidden="true"></div>
+@if (Me.IsAuthenticated && !authPage)
+{
+    <aside class="side" id="side">
+        <a class="brand" href="/"><img src="~/icons/icon.svg" asp-append-version="true" alt="" width="48" height="48" /><span>@L["App.Name"]<small>@L["App.Tagline"]</small></span></a>
+        <nav>
+            @{
+                // across the top there is room for a few entries only; the others sit under "more"
+                var shown = menu == "top" ? nav.Select((n, i) => n.Group == "" && nav.Take(i).Count(x => x.Group == "") >= 4 ? n with { Group = "Ui.More" } : n).ToArray() : nav;
+            }
+            @foreach (var g in shown.GroupBy(n => n.Group))
+            {
+                if (g.Key == "") { foreach (var n in g) { <a href="@n.Url" aria-current="@((n.Url == "/" ? path == "/" : Active(n.Url) != "") ? "page" : null)" class="@(n.Url == "/" ? (path == "/" ? "active" : "") : Active(n.Url))"><svg class="i" aria-hidden="true"><use href="/icons/lucide.svg#@n.Icon"/></svg>@L[n.Key]</a> } }
+                else { var first = g.Key == "Nav.GroupFarm" || g.Key == "Ui.More" || g.Any(n => Active(n.Url) != ""); <details class="navgrp" data-open="@(first ? "1" : null)"><summary class="grp">@L[g.Key]</summary><div class="drop">@foreach (var n in g) { <a href="@n.Url" aria-current="@((n.Url == "/" ? path == "/" : Active(n.Url) != "") ? "page" : null)" class="@(n.Url == "/" ? (path == "/" ? "active" : "") : Active(n.Url))"><svg class="i" aria-hidden="true"><use href="/icons/lucide.svg#@n.Icon"/></svg>@L[n.Key]</a> }</div></details> }
+            }
+        </nav>
+    </aside>
+    <div class="main">
+        <header class="top">
+            <button class="btn ghost menu-btn" id="menuBtn" aria-label="@L["Ui.Menu"]" aria-controls="side" aria-expanded="false"><svg class="i" aria-hidden="true"><use href="/icons/lucide.svg#menu"/></svg></button>
+            <form action="/Search" method="get" class="topsearch" role="search"><input name="q" maxlength="60" placeholder="@L["Find.Hint"]" aria-label="@L["Find.Title"]" /></form>
+            <div class="grow"></div>
+            @if (Me.HasPermission(Modules2.Notifications, "View") && !hidden.Contains("/Notifications"))
+            {
+                <a class="btn ghost bell" href="/Notifications" data-bell title="@L["Nav.Notifications"]" aria-label="@L["Nav.Notifications"]"><svg class="i" aria-hidden="true"><use href="/icons/lucide.svg#bell"/></svg><b hidden></b></a>
+            }
+            @if (await Users.GetUserAsync(User) is { } signedIn)
+            {
+                var role = User.FindFirst(System.Security.Claims.ClaimTypes.Role)?.Value;
+                <a class="mebtn" href="/Profile" title="@L["Me.Title"]" aria-label="@L["Me.Title"]">
+                    <span class="avatar">@(signedIn.FullName.Length > 0 ? System.Globalization.StringInfo.GetNextTextElement(signedIn.FullName) : "?")</span>
+                    <span class="who"><b>@signedIn.FullName</b>@if (role != null) { <small>@L.E(role)</small> }</span>
+                </a>
+            }
+            <form asp-controller="Home" asp-action="SetLanguage" method="post" class="lang">
+                <input type="hidden" name="returnUrl" value="@(Context.Request.Path + Context.Request.QueryString)" />
+                @foreach (var c in new[] { ("mr", "मराठी"), ("hi", "हिंदी"), ("en", "English") })
+                { <button name="culture" value="@c.Item1" class="chip @(lang == c.Item1 ? "on" : "")">@c.Item2</button> }
+            </form>
+            <button class="btn ghost" id="themeBtn" title="@L["Common.Theme"]" aria-label="@L["Common.Theme"]"><svg class="i" aria-hidden="true"><use href="/icons/lucide.svg#sun-moon"/></svg></button>
+            <a class="btn ghost" href="/Theme" title="@L["Th.Title"]" aria-label="@L["Th.Title"]"><svg class="i" aria-hidden="true"><use href="/icons/lucide.svg#palette"/></svg></a>
+            <form asp-controller="Account" asp-action="Logout" method="post"><button class="btn ghost" title="@L["Nav.Logout"]" aria-label="@L["Nav.Logout"]"><svg class="i" aria-hidden="true"><use href="/icons/lucide.svg#log-out"/></svg></button></form>
+        </header>
+        <div id="syncBar" class="syncbar" hidden data-offline="@L["Offline"]" data-waiting="@L["entries waiting to sync"]" data-limited="@L["Offline — online-only features unavailable"]" data-saved="@L["Saved offline — will sync automatically"]"></div>
+        <main class="content" id="main" tabindex="-1">@RenderBody()<div class="skeleton" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></main>
+    </div>
+    <nav class="bottom">
+        @foreach (var n in nav.Take(4))
+        { <a href="@n.Url" aria-current="@((n.Url == "/" ? path == "/" : Active(n.Url) != "") ? "page" : null)" class="@(n.Url == "/" ? (path == "/" ? "active" : "") : Active(n.Url))"><svg class="i" aria-hidden="true"><use href="/icons/lucide.svg#@n.Icon"/></svg><small>@L[n.Key]</small></a> }
+        <button type="button" id="moreBtn" aria-controls="side"><svg class="i" aria-hidden="true"><use href="/icons/lucide.svg#ellipsis"/></svg><small>@L["Ui.More"]</small></button>
+    </nav>
+    <button type="button" class="scrim" id="scrim" aria-label="@L["Ui.Close"]" hidden></button>
+}
+else if (authPage) { <main class="auth-page">@RenderBody()</main> }
+else { <main class="content narrow">@RenderBody()</main> }
+@if (!authPage && Me.IsAuthenticated && Me.HasPermission(Modules2.Assistant, "Add") && !hidden.Contains("/Assistant") && !path.Equals("/Assistant", StringComparison.OrdinalIgnoreCase)) { @await Html.PartialAsync("_ChatWidget") }
+<div id="toast" class="toast" hidden></div>
+<script src="~/js/site.js" asp-append-version="true"></script>
+<script src="~/js/fx.js" asp-append-version="true"></script>
+<script src="~/js/art.js" asp-append-version="true"></script>
+<script src="~/js/photo.js" asp-append-version="true"></script>
+@if (!authPage && Me.IsAuthenticated && Me.HasPermission(Modules2.Notifications, "View")) { <script src="~/js/notify.js" asp-append-version="true" data-user="@Me.UserId" data-tap="@L["Push.Tap"]" data-edit="@(Me.HasPermission(Modules2.Notifications, "Edit") ? "1" : "0")"></script> }
+</body>
+</html>

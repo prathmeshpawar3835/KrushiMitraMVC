@@ -1,0 +1,15 @@
+@model List<Farm>
+@{ ViewData["Title"] = L["Nav.Farms"]; }
+<div class="pagehead"><h1>@L["Nav.Farms"]</h1>@if (Me.HasPermission(Modules.Farms, "Add")) { <a class="btn" href="/Farms/Create"><svg class="i" aria-hidden="true"><use href="/icons/lucide.svg#plus"/></svg> @L["Common.Add"]</a> }</div>
+@await Html.PartialAsync("_Msg")
+@if (!Model.Any()) { <div class="card empty"><div class="big"><svg class="i" aria-hidden="true"><use href="/icons/lucide.svg#wheat"/></svg></div>@L["Common.NoData"]</div> }
+<div class="grid g2">@foreach (var f in Model.Paged(Context)) {
+ <div class="card"><div class="pagehead"><h2>@f.Name</h2><span class="badge">@f.AreaAcres.ToString("0.##") @L["Common.Acres"]</span></div>
+  <div style="color:var(--mut)">@f.SurveyNumber · @f.Village @f.Taluka @f.District · @f.SoilType · @f.IrrigationSource</div>
+  <h2 style="margin-top:10px">@L["Farm.Plots"]</h2>
+  @foreach (var p in f.Plots) { <div class="hbar"><span style="width:auto">▫ @p.Name</span><span>@p.AreaAcres.ToString("0.##") @L["Common.Acres"]</span></div> }
+  <div class="quick" style="margin-top:8px">
+   @if (Me.HasPermission(Modules.Plots, "Add")) { <a class="btn sm alt" href="/Farms/AddPlot/@f.Id"><svg class="i" aria-hidden="true"><use href="/icons/lucide.svg#plus"/></svg> @L["Farm.AddPlot"]</a> }
+   @if (Me.HasPermission(Modules.Farms, "Edit")) { <a class="btn sm alt" href="/Farms/Edit/@f.Id">@L["Common.Edit"]</a> }
+   @if (Me.HasPermission(Modules.Farms, "Delete")) { <form asp-action="Delete" asp-route-id="@f.Id" method="post"><button class="btn sm danger">@L["Common.Delete"]</button></form> }
+  </div></div> }</div><partial name="_Pager" model='"page"' />

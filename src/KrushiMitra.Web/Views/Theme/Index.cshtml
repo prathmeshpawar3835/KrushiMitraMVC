@@ -1,0 +1,22 @@
+@model KrushiMitra.Web.Services.ThemeSettings
+@{ ViewData["Title"] = L["Th.Title"]; (string Name, string Label, string Value)[] colours = { ("Primary", "Th.Primary", Model.Primary), ("Side1", "Th.Side1", Model.Side1), ("Side2", "Th.Side2", Model.Side2), ("Background", "Th.Background", Model.Background), ("Card", "Th.Card", Model.Card), ("Text", "Th.Text", Model.Text), ("Secondary", "Th.Secondary", Model.Secondary), ("Accent", "Th.Accent", Model.Accent) }; }
+<div class="pagehead"><h1><svg class="i" aria-hidden="true"><use href="/icons/lucide.svg#palette"/></svg> @L["Th.Title"]</h1></div>@await Html.PartialAsync("_Msg")@if (TempData["Err"] is string e) { <div class="alert err pop">@L[e]</div> }
+<p style="color:var(--mut)">@L["Th.Note"]</p>
+<div class="card"><h2>@L["Th.Ready"]</h2><div class="quick">
+@foreach (var (key, p) in KrushiMitra.Web.Services.ThemeSettings.Presets) {
+  <button type="button" class="preset" data-primary="@p.Primary" data-side1="@p.Side1" data-side2="@p.Side2" data-background="@p.Background" data-card="@p.Card" data-text="@p.Text" data-secondary="@p.Secondary" data-accent="@p.Accent"><i style="background:linear-gradient(135deg,@p.Side1 0 34%,@p.Primary 34% 67%,@p.Background 67%)"></i>@L["Th.P." + key]</button> }
+</div></div>
+<form asp-action="Save" method="post" class="card" id="themeForm" style="margin-top:12px">@Html.AntiForgeryToken()
+<h2>@L["Th.Colours"]</h2>
+<div class="formgrid">@foreach (var c in colours) { <div><label for="@c.Name">@L[c.Label]</label><input type="color" id="@c.Name" name="@c.Name" value="@c.Value" class="colour" /></div> }</div>
+<div class="alert err" id="lowContrast" hidden>@L["Th.LowContrast"]</div>
+<h2 style="margin-top:14px">@L["Th.Shape"]</h2>
+<div class="formgrid">
+<div><label for="Font">@L["Th.Font"]</label><select id="Font" name="Font">@foreach (var f in KrushiMitra.Web.Services.ThemeSettings.Fonts) { <option value="@f" selected="@(Model.Font == f)">@L["Th.F." + f]</option> }</select></div>
+<div><label for="Scale">@L["Th.Size"] <output id="scaleOut">@Model.Scale%</output></label><input type="range" id="Scale" name="Scale" min="85" max="130" step="5" value="@Model.Scale" /></div>
+<div><label for="Radius">@L["Th.Radius"] <output id="radiusOut">@Model.Radius</output></label><input type="range" id="Radius" name="Radius" min="0" max="24" value="@Model.Radius" /></div>
+<div><label for="Density">@L["Th.Density"]</label><select id="Density" name="Density">@foreach (var d in KrushiMitra.Web.Services.ThemeSettings.Densities) { <option value="@d" selected="@(Model.Density == d)">@L["Th.D." + d]</option> }</select></div>
+<div><label for="Menu">@L["Th.Menu"]</label><select id="Menu" name="Menu"><option value="top" selected="@(Model.Menu == "top")">@L["Th.Top"]</option><option value="left" selected="@(Model.Menu == "left")">@L["Th.Left"]</option><option value="right" selected="@(Model.Menu == "right")">@L["Th.Right"]</option></select></div></div>
+<label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="motionOff" name="motionOff" value="true" checked="@(!Model.Motion)" style="width:auto" />@L["Th.MotionOff"]</label>
+<div class="quick" style="margin-top:12px"><button class="btn">@L["Common.Save"]</button><button class="btn alt" formaction="/Theme/Reset">@L["Th.Reset"]</button></div></form>
+<script src="~/js/theme.js" asp-append-version="true"></script>

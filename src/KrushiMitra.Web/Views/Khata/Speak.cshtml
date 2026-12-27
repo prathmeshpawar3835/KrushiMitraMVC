@@ -1,0 +1,10 @@
+@model KrushiMitra.Application.Calculators.KhataDraft
+@{ ViewData["Title"] = L["Khata.Confirm"]; var parties = (List<KhataParty>)ViewBag.Parties; }
+<h1><svg class="i" aria-hidden="true"><use href="/icons/lucide.svg#mic"/></svg> @L["Khata.Confirm"]</h1><p class="alert">“@ViewBag.Text”</p>
+@if (!parties.Any()) { <div class="card empty">@L["Khata.NeedParty"]<br /><a class="btn" href="/Khata">@L["Khata.NewParty"]</a></div> } else {
+<form asp-action="AddEntry" method="post" class="card">@Html.AntiForgeryToken()<input type="hidden" name="clientRequestId" value="@Guid.NewGuid()" />
+<label>@L["Common.Name"]</label><select name="partyId" required><option value="">—</option>@foreach (var p in parties) { <option value="@p.Id" selected="@(p.Id == Model.PartyId)">@p.Name</option> }</select>
+<label>₹ @L["Khata.Amount"]</label><input name="amount" type="number" step="0.01" min="0.01" required value="@Model.Amount" />
+<label>@L["Khata.Direction"]</label><select name="gave"><option value="true" selected="@Model.Gave">@L["Khata.Gave"]</option><option value="false" selected="@(!Model.Gave)">@L["Khata.Got"]</option></select>
+<label>@L["Common.Notes"]</label><input name="note" maxlength="200" value="@ViewBag.Text" />
+<div class="quick" style="margin-top:10px"><button class="btn">@L["Common.Save"]</button><a class="btn ghost" href="/Khata">@L["Common.Cancel"]</a></div></form> }

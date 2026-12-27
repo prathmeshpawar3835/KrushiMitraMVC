@@ -1,0 +1,7 @@
+@model List<FertilizerRecord>
+@{ ViewData["Title"] = L["Nav.Fertilizer"]; }
+<div class="pagehead"><h1>@L["Nav.Fertilizer"]</h1>@if (Me.HasPermission(Modules.Fertilizer, "Add")) { <a class="btn" href="/Fertilizer/Create"><svg class="i" aria-hidden="true"><use href="/icons/lucide.svg#plus"/></svg> @L["Common.Add"]</a> }</div>
+@await Html.PartialAsync("_Msg")
+@if (!Model.Any()) { <div class="card empty"><div class="big"><svg class="i" aria-hidden="true"><use href="/icons/lucide.svg#flask-conical"/></svg></div>@L["Common.NoData"]</div> } else {
+<div class="card tablewrap"><table><thead><tr><th>@L["Common.Date"]</th><th>@L["Fert.Kind"]</th><th class="num">@L["Farm.Area"]</th><th class="num">@L["Common.Total"]</th><th class="num">@L["Spray.PerAcre"]</th><th></th></tr></thead><tbody>
+@foreach (var f in Model.Paged(Context)) { <tr><td>@f.Date.ToString("dd-MM-yyyy")</td><td>@L.E(f.Kind)</td><td class="num">@f.AreaAcres.ToString("0.##")</td><td class="num">₹@f.TotalCost.ToString("N0")</td><td class="num">₹@KrushiMitra.Application.Calculators.SprayCalculator.PerAcre(f.TotalCost, f.AreaAcres).ToString("N0")</td><td><partial name="_Row" model='new KrushiMitra.Web.Services.RowAct("fert", f.Id, false, Me.HasPermission(Modules.Fertilizer, "Delete"))' /></td></tr> }</tbody></table></div><partial name="_Pager" model='"page"' /> }

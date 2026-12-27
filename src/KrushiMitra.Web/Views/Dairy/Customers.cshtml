@@ -1,0 +1,14 @@
+@model List<KrushiMitra.Web.Controllers.DairyCustomerRow>
+@{ ViewData["Title"] = L["Dy.Customers"]; }
+<div class="pagehead"><h1>@L["Dy.Customers"]</h1></div>
+<partial name="_Nav" />
+<form method="post" asp-action="DeliverToday" class="quick" style="margin-bottom:12px">@Html.AntiForgeryToken()<button class="btn"><svg class="i" aria-hidden="true"><use href="/icons/lucide.svg#circle-check"/></svg> @L["Dy.DeliverToday"]</button><small>@L["Dy.DeliverHint"]</small></form>
+<details class="card" open="@(!Model.Any())"><summary><b>+ @L["Dy.NewCustomer"]</b></summary>
+<form method="post" asp-action="SaveCustomer">@Html.AntiForgeryToken()<input type="hidden" name="IsActive" value="true" /><div class="formgrid">
+  <div><label>@L["Common.Name"]</label><input name="Name" required maxlength="80" /></div><div><label>@L["Auth.Phone"]</label><input name="Phone" type="tel" maxlength="15" /></div>
+  <div><label>@L["Dy.Address"]</label><input name="Address" maxlength="160" /></div><div><label>@L["Dy.DailyLitres"]</label><input name="DailyLitres" type="number" step="0.25" min="0" required /></div>
+  <div><label>@L["Dy.Rate"]</label><input name="RatePerLitre" type="number" step="0.5" min="0" required /></div></div><div class="quick" style="margin-top:8px"><button class="btn">@L["Common.Save"]</button></div></form></details>
+@if (!Model.Any()) { <div class="card empty">@L["Common.NoData"]</div> }
+@foreach (var r in Model.Paged(Context)) { <a href="/Dairy/Customer/@r.Customer.Id" class="card" style="display:flex;justify-content:space-between;gap:10px;margin-top:8px;color:inherit">
+  <span><b>@r.Customer.Name</b><br /><small style="color:var(--mut)">@r.Customer.DailyLitres.ToString("0.##") L · ₹@r.Customer.RatePerLitre.ToString("0.##") @r.Customer.Address @if (r.Today != null) { <span class="badge">✔ @r.Today.Litres.ToString("0.##") L</span> }</small></span>
+  <span style="text-align:right"><b class="@(r.Balance > 0 ? "neg" : "pos")">₹@r.Balance.ToString("N0")</b><br /><small style="color:var(--mut)">@L["Dy.Balance"]</small></span></a> }<partial name="_Pager" model='"page"' />

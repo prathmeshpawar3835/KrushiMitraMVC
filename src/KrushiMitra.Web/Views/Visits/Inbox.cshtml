@@ -1,0 +1,11 @@
+@model List<VetVisit>
+@{ ViewData["Title"] = L["Vw.Requests"]; }
+<div class="pagehead"><h1><svg class="i" aria-hidden="true"><use href="/icons/lucide.svg#inbox"/></svg> @L["Vw.Requests"]</h1><a class="btn alt" href="/Notifications"><svg class="i" aria-hidden="true"><use href="/icons/lucide.svg#bell"/></svg> @L["Push.TurnOn"]</a></div>
+@if (!Model.Any()) { <div class="card empty">@L["Common.NoData"]</div> }
+@foreach (var v in Model.Paged(Context)) { <div class="card" style="margin-bottom:8px"><div class="pagehead"><b>@v.FarmerName · @v.Village</b><span class="badge">@L["Vw.Status." + v.Status]</span></div>
+  <div>@L.E(v.Animal) · @v.Problem</div><div style="color:var(--mut)"><svg class="i" aria-hidden="true"><use href="/icons/lucide.svg#calendar"/></svg> @v.PreferredDate.ToString("dd-MM-yyyy") · <svg class="i" aria-hidden="true"><use href="/icons/lucide.svg#phone"/></svg> <a href="tel:@v.FarmerPhone">@v.FarmerPhone</a></div>
+  @if (((Dictionary<Guid, int>)ViewBag.Photos).TryGetValue(v.Id, out var count)) { <partial name="_Photos" model="(v.Id, count)" /> }
+  @if (v.Status is VisitStatus.Requested or VisitStatus.Accepted) {
+    <form asp-action="Respond" asp-route-id="@v.Id" method="post" class="quick" style="margin-top:8px">@Html.AntiForgeryToken()<input name="reply" maxlength="200" placeholder="@L["Vw.ReplyHint"]" style="max-width:260px" />
+      @if (v.Status == VisitStatus.Requested) { <button class="btn" name="accept" value="true"><svg class="i" aria-hidden="true"><use href="/icons/lucide.svg#circle-check"/></svg> @L["Vw.Accept"]</button> }<button class="btn danger" name="accept" value="false"><svg class="i" role="img" aria-label="✕"><use href="/icons/lucide.svg#x"/></svg> @L["Vw.Reject"]</button>
+      <a class="btn alt" href="/VetWork/Create?visitId=@v.Id"><svg class="i" aria-hidden="true"><use href="/icons/lucide.svg#receipt-indian-rupee"/></svg> @L["Vw.NewBill"]</a></form> } </div> }<partial name="_Pager" model='"page"' />

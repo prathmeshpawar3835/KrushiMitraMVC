@@ -1,0 +1,7 @@
+@model KrushiMitra.Web.Controllers.ShopVm
+@{ ViewData["Title"] = L["Shop profile"]; }
+<div class="card"><h1>@L["Shop profile"]</h1><p class="alert">@L["The licence number is checked by an administrator. Changing it removes verification until re-approved."]</p><form method="post">@Html.AntiForgeryToken() @await Html.PartialAsync("_Errors")<div class="formgrid">
+<div><label asp-for="Name">@L["Common.Name"]</label><input asp-for="Name" /></div><div><label asp-for="Phone">@L["Auth.Phone"]</label><input asp-for="Phone" /></div><div><label asp-for="LicenseNo">@L["Licence number"]</label><input asp-for="LicenseNo" /></div>
+<div><label asp-for="Village">@L["Auth.Village"]</label><input asp-for="Village" /></div><div><label asp-for="Taluka">@L["Auth.Taluka"]</label><input asp-for="Taluka" /></div><div><label asp-for="District">@L["Auth.District"]</label><input asp-for="District" /></div>
+<div><label style="display:flex;gap:8px"><input type="checkbox" asp-for="Delivery" value="true" style="width:auto" /> @L["Home delivery"]</label><label style="display:flex;gap:8px"><input type="checkbox" asp-for="Pickup" value="true" style="width:auto" /> @L["Pickup"]</label></div></div>
+<div class="quick" style="margin-top:12px"><button class="btn">@L["Common.Save"]</button><a class="btn ghost" href="/Shops/My">@L["Common.Cancel"]</a></div></form></div>

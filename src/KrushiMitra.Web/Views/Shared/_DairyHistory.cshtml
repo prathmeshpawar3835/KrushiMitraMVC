@@ -1,0 +1,33 @@
+@model KrushiMitra.Web.Controllers.DairyHistory
+@{ var inv = System.Globalization.CultureInfo.InvariantCulture; var f = Model.From?.ToString("yyyy-MM-dd", inv); var t = Model.To?.ToString("yyyy-MM-dd", inv); var many = Model.Lines.Select(l => l.Dairy).Distinct().Count() > 1; }
+<form method="get" class="quick" style="margin-bottom:12px">
+  <input type="date" name="from" value="@f" aria-label="@L["Dy.From"]" /><input type="date" name="to" value="@t" />
+  <select name="type"><option value="">@L["Dy.AllTypes"]</option>@foreach (var x in Enum.GetValues<DairyLineType>()) { <option value="@x" selected="@(x == Model.Type)">@L["Dy.Line" + x]</option> }</select>
+  <button class="btn alt">@L["Dy.Show"]</button><button type="button" class="btn alt" data-print>@L["Dy.Print"]</button>
+</form>
+<div class="grid g4">
+  <div class="card kpi"><div class="l">@L["Dy.LineMilk"] · @Model.Litres.ToString("0.##") L</div><div class="v pos">₹@Model.Totals[DairyLineType.Milk].ToString("N0")</div></div>
+  <div class="card kpi"><div class="l">@L["Dy.LineAdvance"]</div><div class="v neg">₹@Model.Totals[DairyLineType.Advance].ToString("N0")</div></div>
+  <div class="card kpi"><div class="l">@L["Dy.LineFeed"]</div><div class="v neg">₹@Model.Totals[DairyLineType.Feed].ToString("N0")</div></div>
+  <div class="card kpi"><div class="l">@L["Dy.LineDeduction"]</div><div class="v neg">₹@Model.Totals[DairyLineType.Deduction].ToString("N0")</div></div>
+  <div class="card kpi"><div class="l">@L["Dy.LineBonus"]</div><div class="v pos">₹@Model.Totals[DairyLineType.Bonus].ToString("N0")</div></div>
+  <div class="card kpi"><div class="l">@L["Dy.LinePayment"]</div><div class="v">₹@Model.Totals[DairyLineType.Payment].ToString("N0")</div></div>
+  <div class="card kpi"><div class="l">@L["Dy.Balance"]</div><div class="v @(Model.Balance >= 0 ? "pos" : "neg")">₹@Model.Balance.ToString("N0")</div><small>@L[Model.Balance >= 0 ? "Dy.DairyOwes" : "Dy.MemberOwes"]</small></div>
+</div>
+@if (!Model.Lines.Any()) { <div class="card empty" style="margin-top:12px">@L["Common.NoData"]</div> }
+@foreach (var l in Model.Lines.Paged(Context))
+{
+  <div class="card" style="margin-top:8px;@(l.RemovedUtc != null ? "opacity:.6" : "")">
+    <div class="quick" style="justify-content:space-between">
+      <b>@l.Date.ToString("dd-MM-yyyy") · @L["Dy.Line" + l.Type]@(many ? " · " + l.Dairy : "")</b>
+      <b class="@(l.Effect >= 0 ? "pos" : "neg")" style="@(l.RemovedUtc != null ? "text-decoration:line-through" : "")">@(l.Effect >= 0 ? "+" : "−")₹@Math.Abs(l.Effect).ToString("0.##")</b>
+    </div>
+    <div>
+      @if (l.Milk != null) { <span>@(l.Milk.Shift == MilkShift.Morning ? "☀" : "🌙") @L["Dy." + l.Milk.MilkType] · @l.Milk.Litres.ToString("0.##") L · Fat @l.Milk.Fat.ToString("0.0#") · SNF @l.Milk.Snf.ToString("0.0#") · ₹@l.Milk.Rate.ToString("0.00")/L</span> }
+      @if (l.Item != null) { <span>@l.Item · @l.Quantity.ToString("0.##") @l.Unit@(l.Quantity > 0 ? $" × ₹{Math.Abs(l.Effect) / l.Quantity:0.##}" : "")</span> }
+      @if (l.Mode != null) { <span>@L["Dy." + (l.Mode == "Upi" ? "Upi" : l.Mode)]</span> }
+      @if (l.Note != null) { <span> · @l.Note</span> }
+    </div>
+    <small style="color:var(--mut)">@L["Dy.Entered"] @l.EnteredUtc.AddMinutes(330).ToString("dd-MM-yyyy HH:mm")@if (l.RemovedUtc is { } gone) { <span class="badge">@L["Dy.Removed"] @gone.AddMinutes(330).ToString("dd-MM-yyyy HH:mm")</span> } else if (!many && Model.Type == null) { <span> · @L["Dy.Balance"] ₹@l.Balance.ToString("N0")</span> }</small>
+  </div>
+}<partial name="_Pager" model='"page"' />

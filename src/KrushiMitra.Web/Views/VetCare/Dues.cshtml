@@ -1,0 +1,9 @@
+@model List<KrushiMitra.Web.Controllers.DueRow>
+@{ ViewData["Title"] = L["Vc.Dues"]; var vetName = User.Identity?.Name; }
+<div class="pagehead"><h1><svg class="i" aria-hidden="true"><use href="/icons/lucide.svg#wallet"/></svg> @L["Vc.Dues"]</h1><div class="quick"><a class="btn alt" href="/OpeningDues">@L["Od.Title"]</a><b class="neg">₹@Model.Sum(r => r.Balance).ToString("N0")</b></div></div>
+@if (!Model.Any()) { <div class="card empty">@L["Common.NoData"]</div> }
+@foreach (var r in Model.Paged(Context)) { var msg = string.Format(L["Vc.DueMessage"].Value, r.Party.Name, r.Balance.ToString("N0"));
+  <div class="card" style="margin-bottom:8px"><div class="pagehead"><b>@r.Party.Name <small>@r.Party.Village</small></b><b class="neg">₹@r.Balance.ToString("N0")</b></div>
+  <div style="color:var(--mut)">@string.Format(L["Vc.Days"].Value, r.Days)</div>
+  <div class="quick" style="margin-top:8px"><a class="btn sm" href="/Khata/Party/@r.Party.Id">@L["Vc.Received"]</a>
+  @if (!string.IsNullOrEmpty(r.Party.Phone)) { <a class="btn sm alt" target="_blank" rel="noopener noreferrer" href="https://wa.me/@KrushiMitra.Web.Controllers.KhataController.WaNumber(r.Party.Phone)?text=@Uri.EscapeDataString(msg)"><svg class="i" aria-hidden="true"><use href="/icons/lucide.svg#messages-square"/></svg> @L["WhatsApp"]</a> <a class="btn sm alt" href="tel:@r.Party.Phone"><svg class="i" aria-hidden="true"><use href="/icons/lucide.svg#phone"/></svg></a> }</div></div> }<partial name="_Pager" model='"page"' />

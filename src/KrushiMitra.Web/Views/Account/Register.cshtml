@@ -1,0 +1,20 @@
+@model KrushiMitra.Web.Controllers.RegisterVm
+@inject Microsoft.Extensions.Configuration.IConfiguration Config
+@using Microsoft.Extensions.Configuration
+@{ ViewData["Title"] = L["Nav.Register"]; ViewData["AuthPage"] = true; }
+<div class="auth">
+@await Html.PartialAsync("_AuthSide")
+<section class="auth-form wide">
+@await Html.PartialAsync("_AuthLang", "/Account/Register")
+<h1>@L["Nav.Register"]</h1>
+<form method="post">@Html.AntiForgeryToken() @await Html.PartialAsync("_Errors")
+ <label asp-for="AccountType">@L["Auth.AccountType"]</label><select asp-for="AccountType">@foreach (var t in KrushiMitra.Web.Controllers.AccountTypes.All.Where(x => !Config.GetValue("App:FarmerOnly", false) || x.Key is TenantKind.Farmer or TenantKind.Vet or TenantKind.Dairy)) { <option value="@t.Key">@L[t.Value.LabelKey]</option> }</select>
+ <label asp-for="BusinessName">@L["Auth.BusinessName"]</label><input asp-for="BusinessName" maxlength="120" />
+ <label asp-for="FullName">@L["Auth.FullName"]</label><input asp-for="FullName" /><span asp-validation-for="FullName" class="text-danger"></span>
+ <label asp-for="Phone">@L["Auth.Phone"]</label><input asp-for="Phone" type="tel" /><span asp-validation-for="Phone" class="text-danger"></span>
+ <label asp-for="Email">@L["Auth.EmailOptional"]</label><input asp-for="Email" /><span asp-validation-for="Email" class="text-danger"></span>
+ <label asp-for="Password">@L["Auth.Password"]</label><input asp-for="Password" autocomplete="new-password" /><span asp-validation-for="Password" class="text-danger"></span>
+ <div class="formgrid"><div><label asp-for="Village">@L["Auth.Village"]</label><input asp-for="Village" /></div><div><label asp-for="Taluka">@L["Auth.Taluka"]</label><input asp-for="Taluka" /></div><div><label asp-for="District">@L["Auth.District"]</label><input asp-for="District" /></div></div>
+ <label class="check"><input type="checkbox" asp-for="Consent" value="true" />@L["Auth.Consent"]</label><span asp-validation-for="Consent" class="text-danger"></span>
+ <button class="btn auth-go">@L["Nav.Register"] →</button></form>
+ <p style="text-align:center"><a href="/Account/Login">@L["Nav.Login"]</a></p></section></div>

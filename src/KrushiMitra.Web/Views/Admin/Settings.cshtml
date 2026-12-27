@@ -1,0 +1,3 @@
+@{ ViewData["Title"] = L["Integrations"]; var items = (List<(string, bool, string)>)ViewBag.Items; }
+<h1><svg class="i" aria-hidden="true"><use href="/icons/lucide.svg#settings"/></svg> @L["AI & integrations"]</h1><p style="color:var(--mut)">@L["Ai.Status"] <a href="/Admin/Ai">@L["Ai.Keys"]</a></p>
+<div class="card tablewrap"><table><tbody>@foreach (var (n, ok, d) in items) { <tr><td>@L[n]</td><td><span class="badge @(ok ? "" : "low")">@(ok ? L["configured"].Value : L["not configured"].Value)</span></td><td>@L[d]</td></tr> }</tbody></table></div>

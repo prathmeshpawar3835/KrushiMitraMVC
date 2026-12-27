@@ -1,0 +1,21 @@
+@model VetCase
+@{ ViewData["Title"] = L["Vw.Bill"]; var lines = (List<VetCaseMedicine>)ViewBag.Lines; var vet = ViewBag.Vet as VetProfile; var due = Model.Total - Model.Paid;
+   var digits = new string((Model.FarmerPhone ?? "").Where(char.IsDigit).ToArray()); var wa = digits.Length == 10 ? "91" + digits : digits;
+   var text = $"{vet?.Name} - {Model.Date:dd-MM-yyyy}\n{Model.FarmerName}: {Model.Disease}\n{string.Join("\n", lines.Select(l => $"{l.Name} x {l.Quantity:0.##} = ₹{l.Amount:N0}"))}\n{L["Vet.Fee"]}: ₹{Model.VisitFee:N0}\n{L["Vw.Total"]}: ₹{Model.Total:N0}, {L["Vw.PaidNow"]}: ₹{Model.Paid:N0}, {L["Vw.Balance"]}: ₹{due:N0}"; }
+<div class="card" data-clear-draft="vetbill:@User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value">
+  <div class="pagehead"><div><h1>@(vet?.ClinicName ?? vet?.Name ?? L["Vw.Bill"].Value)</h1><div>@vet?.Name · @vet?.Phone</div></div><div class="end">@Model.Date.ToString("dd-MM-yyyy")</div></div>
+  <p><b>@Model.FarmerName</b> · @Model.Village @Model.FarmerPhone<br />@L.E(Model.Animal) @Model.AnimalTag · @L["Vw.Disease"]: <b>@Model.Disease</b></p>
+  @if (!string.IsNullOrEmpty(Model.Treatment)) { <p>@L["Vw.Treatment"]: @Model.Treatment</p> }
+  <div class="tablewrap"><table><thead><tr><th>@L["Vw.Medicine"]</th><th class="num">@L["Vw.Qty"]</th><th class="num">@L["Vw.Rate"]</th><th class="num">@L["Vw.Amount"]</th></tr></thead><tbody>
+  @foreach (var l in lines) { <tr><td>@l.Name</td><td class="num">@l.Quantity.ToString("0.##")</td><td class="num">₹@l.Rate.ToString("N0")</td><td class="num">₹@l.Amount.ToString("N0")</td></tr> }
+  <tr><td colspan="3">@L["Vet.Fee"]</td><td class="num">₹@Model.VisitFee.ToString("N0")</td></tr><tr><td colspan="3"><b>@L["Vw.Total"]</b></td><td class="num"><b>₹@Model.Total.ToString("N0")</b></td></tr>
+  <tr><td colspan="3">@L["Vw.PaidNow"]</td><td class="num">₹@Model.Paid.ToString("N0")</td></tr><tr><td colspan="3"><b>@L["Vw.Balance"]</b></td><td class="num"><b class="@(due > 0 ? "neg" : "pos")">₹@due.ToString("N0")</b></td></tr></tbody></table></div>
+  <partial name="_UpiQr" model="(KrushiMitra.Web.Services.UpiPay?)ViewBag.Upi" />
+  <partial name="_Photos" model="(Model.Id, (int)ViewBag.PhotoCount)" />
+  <div class="quick" style="margin-top:12px"><button type="button" class="btn" data-print><svg class="i" aria-hidden="true"><use href="/icons/lucide.svg#scroll-text"/></svg> @L["Vw.Print"]</button>
+  @if (wa.Length >= 12) { <a class="btn alt" target="_blank" rel="noopener noreferrer" href="https://wa.me/@wa?text=@Uri.EscapeDataString(text)"><svg class="i" aria-hidden="true"><use href="/icons/lucide.svg#messages-square"/></svg> @L["WhatsApp"]</a> }
+  <a class="btn alt" href="/VetWork/Quick">@L["Qb.Next"]</a>
+  <a class="btn ghost" href="/VetWork/Cases">@L["Vw.Bills"]</a>
+  <form asp-action="DeleteCase" asp-route-id="@Model.Id" method="post">@Html.AntiForgeryToken()<button class="btn sm danger">@L["Vw.DeleteBill"]</button></form></div>
+</div>
+<script src="~/js/vetextra.js" asp-append-version="true"></script>

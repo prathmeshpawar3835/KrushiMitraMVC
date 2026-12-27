@@ -1,0 +1,8 @@
+@model List<VetPayment>
+@{ ViewData["Title"] = L["Vp.Receipts"]; }
+<div class="pagehead"><h1><svg class="i" aria-hidden="true"><use href="/icons/lucide.svg#wallet"/></svg> @L["Vp.Receipts"]</h1></div>
+@if (!Model.Any()) { <div class="card empty">@L["Common.NoData"]</div> }
+@foreach (var p in Model.Paged(Context)) { <div class="card" style="margin-bottom:8px"><div class="pagehead"><b>@p.FarmerName <small>@p.FarmerPhone</small></b><b>₹@p.Amount.ToString("N0")</b></div>
+  <div style="color:var(--mut)">@p.Date.ToString("dd-MM-yyyy") · @L["Vp." + p.Mode] @p.Note</div>
+  <div class="quick" style="margin-top:8px"><span class="badge @(p.Status == VetPaymentStatus.Received ? "" : "low")">@L["Vp.S." + p.Status]</span><a class="btn sm alt" href="/DoctorAccounts/Receipt/@p.Id">@L["Vp.Receipt"]</a>
+  @if (p.Status == VetPaymentStatus.Waiting) { <form asp-action="Confirm" asp-route-id="@p.Id" method="post" class="quick">@Html.AntiForgeryToken()<button class="btn sm" name="received" value="true"><svg class="i" aria-hidden="true"><use href="/icons/lucide.svg#circle-check"/></svg> @L["Vp.Got"]</button><button class="btn sm danger" name="received" value="false">@L["Vp.NotGot"]</button></form> }</div></div> }<partial name="_Pager" model='"page"' />

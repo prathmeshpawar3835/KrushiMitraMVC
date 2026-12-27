@@ -1,0 +1,15 @@
+@model VetMedicine
+@{ ViewData["Title"] = Model.Name; var log = (List<VetStockLog>)ViewBag.Log; var inv = System.Globalization.CultureInfo.InvariantCulture; }
+<div class="pagehead"><h1><svg class="i" aria-hidden="true"><use href="/icons/lucide.svg#pill"/></svg> @Model.Name <small>@L["Vw.Form." + Model.Form]</small></h1><a class="btn ghost" href="/VetWork/Medicines">@L["Vw.Stocks"]</a></div>
+@await Html.PartialAsync("_Msg")@if (TempData["Err"] is string e) { <div class="alert err pop">@L[e]</div> }
+<form method="post" enctype="multipart/form-data" class="card">@Html.AntiForgeryToken()
+@if (ViewBag.HasPhoto == true) { <a href="/Visits/Photo/@Model.Id" target="_blank"><img src="/Visits/Photo/@Model.Id?v=@DateTime.UtcNow.Ticks" alt="" style="max-width:180px;border-radius:12px" /></a> }
+<div class="formgrid"><div><label>@L["Stk.Now"]</label><input type="number" name="stock" min="0" step="0.01" value="@(Model.Stock >= 0 ? Model.Stock.ToString("0.##", inv) : "")" /></div>
+<div><label>@L["Vw.SellRate"] ₹</label><input type="number" name="sellRate" min="0" step="0.01" value="@Model.SellRate.ToString("0.##", inv)" /></div>
+<div><label>@L["Vc.MinStock"]</label><input type="number" name="minStock" min="0" step="0.01" value="@(((decimal)ViewBag.Min).ToString("0.##", inv))" /></div>
+<div><label>@L["Stk.Why"]</label><input name="note" maxlength="200" /></div>
+<div><label><svg class="i" aria-hidden="true"><use href="/icons/lucide.svg#camera"/></svg> @L["Stk.Camera"]</label><input type="file" name="photo" accept="image/*" capture="environment" data-shrink /></div>
+<div><label>@L["Stk.Gallery"]</label><input type="file" name="photo" accept="image/jpeg,image/png,image/webp" data-shrink /></div></div>
+<button class="btn" style="margin-top:10px">@L["Common.Save"]</button></form>
+<div class="card tablewrap" style="margin-top:12px"><h2>@L["Stk.Log"]</h2>@if (!log.Any()) { <div class="empty">@L["Common.NoData"]</div> } else { <table><thead><tr><th>@L["Common.Date"]</th><th>@L["Stk.Why"]</th><th class="num">+ / −</th><th class="num">@L["Vw.Stock"]</th></tr></thead><tbody>
+@foreach (var x in log.Paged(Context)) { <tr><td>@x.Date.ToString("dd-MM-yyyy HH:mm")</td><td>@L["Stk.R." + x.Reason] <small>@x.Note</small></td><td class="num @(x.Change < 0 ? "neg" : "pos")">@(x.Change > 0 ? "+" : "")@x.Change.ToString("0.##")</td><td class="num">@x.StockAfter.ToString("0.##")</td></tr> }</tbody></table> }</div><partial name="_Pager" model='"page"' />

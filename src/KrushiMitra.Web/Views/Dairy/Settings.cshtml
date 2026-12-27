@@ -1,0 +1,15 @@
+@model DairyProfile
+@{ ViewData["Title"] = L["Dy.Settings"]; }
+<div class="pagehead"><h1>@L["Dy.Settings"]</h1></div>
+<partial name="_Nav" />
+<form method="post" class="card">@Html.AntiForgeryToken()<div class="formgrid">
+  <div><label>@L["Dy.DairyName"]</label><input name="name" value="@Model.Name" required maxlength="120" /></div><div><label>@L["Auth.Phone"]</label><input name="phone" type="tel" value="@Model.Phone" maxlength="15" /></div>
+  <div><label>@L["Auth.Village"]</label><input name="village" value="@Model.Village" maxlength="80" /></div><div><label>UPI ID</label><input name="upiId" value="@Model.UpiId" maxlength="60" /></div>
+  <div><label>@L["Dy.Cycle"]</label><select name="cycleDays">@foreach (var d in new[] { 7, 10, 15, 30 }) { <option value="@d" selected="@(d == Model.CycleDays)">@d</option> }</select></div></div>
+  <div class="quick" style="margin-top:8px"><button class="btn">@L["Common.Save"]</button></div></form>
+@{ var staff = (List<AppUser>)ViewBag.Staff; }
+<div class="card" style="margin-top:12px"><h2>@L["Dy.Staff"]</h2><p>@L["Dy.StaffHint"]</p>
+@foreach (var u in staff) { <form method="post" asp-action="RemoveStaff" asp-route-id="@u.Id" class="quick" style="justify-content:space-between" data-confirm="@L["Dy.ConfirmDelete"]">@Html.AntiForgeryToken()<span>@u.FullName · @u.PhoneNumber</span><button class="btn alt">✕</button></form> }
+<form method="post" asp-action="AddStaff" autocomplete="off">@Html.AntiForgeryToken()<div class="formgrid">
+  <div><label>@L["Common.Name"]</label><input name="name" required maxlength="80" /></div><div><label>@L["Auth.Phone"]</label><input name="phone" type="tel" required maxlength="15" /></div><div><label>@L["Auth.Password"]</label><input name="password" type="password" required autocomplete="new-password" /></div></div>
+  <div class="quick" style="margin-top:8px"><button class="btn">@L["Dy.AddStaff"]</button></div></form></div>

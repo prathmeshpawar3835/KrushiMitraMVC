@@ -1,0 +1,28 @@
+@model DairyCustomer
+@{ ViewData["Title"] = Model.Name; var list = (List<DairyDelivery>)ViewBag.Deliveries; var pays = (List<DairyPayment>)ViewBag.Payments; var balance = (decimal)ViewBag.Balance; var month = (DateTime)ViewBag.Month;
+   var inv = System.Globalization.CultureInfo.InvariantCulture; var today = DateTime.Today.ToString("yyyy-MM-dd", inv);
+   var bill = $"{ViewBag.Dairy}\n{Model.Name}\n{month:MM-yyyy}: {list.Sum(x => x.Litres):0.##} L = ₹{list.Sum(x => x.Amount):0.##}\n{L["Dy.Balance"]}: ₹{balance:0.##}"; }
+<div class="pagehead"><h1>@Model.Name</h1></div>
+<partial name="_Nav" />
+<div class="quick" style="margin-bottom:12px"><form method="get" class="quick"><input type="month" name="month" value="@month.ToString("yyyy-MM", inv)" /><button class="btn alt">@L["Dy.Show"]</button></form><button type="button" class="btn alt" data-print>@L["Dy.Print"]</button>
+  @if (Model.Phone != null) { <a class="btn alt" href="https://wa.me/91@(Model.Phone)?text=@Uri.EscapeDataString(bill)" target="_blank" rel="noopener">WhatsApp</a> }</div>
+<div class="grid g4">
+  <div class="card kpi"><div class="l">@L["Dy.Litres"]</div><div class="v">@list.Sum(x => x.Litres).ToString("0.##")</div></div>
+  <div class="card kpi"><div class="l">@L["Dy.MonthBill"]</div><div class="v">₹@list.Sum(x => x.Amount).ToString("N0")</div></div>
+  <div class="card kpi"><div class="l">@L["Dy.Holidays"]</div><div class="v">@list.Count(x => x.Litres == 0)</div></div>
+  <div class="card kpi"><div class="l">@L["Dy.Balance"]</div><div class="v @(balance > 0 ? "neg" : "pos")">₹@balance.ToString("N0")</div></div>
+</div>
+<div class="grid g2" style="margin-top:12px">
+  <form method="post" asp-action="Delivery" class="card">@Html.AntiForgeryToken()<input type="hidden" name="customerId" value="@Model.Id" /><h2>@L["Dy.Delivery"]</h2><div class="formgrid"><div><label>@L["Khata.Date"]</label><input name="date" type="date" value="@today" max="@today" /></div><div><label>@L["Dy.Litres"]</label><input name="litres" type="number" step="0.25" min="0" value="@Model.DailyLitres.ToString(inv)" required /></div></div><small>@L["Dy.HolidayHint"]</small><div class="quick" style="margin-top:8px"><button class="btn">@L["Common.Save"]</button></div></form>
+  <form method="post" asp-action="CustomerPay" class="card">@Html.AntiForgeryToken()<input type="hidden" name="customerId" value="@Model.Id" /><h2>@L["Dy.Received"]</h2><div class="formgrid"><div><label>₹</label><input name="amount" type="number" step="0.01" min="0.01" required value="@(balance > 0 ? balance.ToString("0.00", inv) : "")" /></div><div><label>@L["Khata.Date"]</label><input name="date" type="date" value="@today" max="@today" /></div><div><label>@L["Dy.Mode"]</label><select name="mode"><option value="Cash">@L["Dy.Cash"]</option><option value="Upi">UPI</option><option value="Bank">@L["Dy.Bank"]</option></select></div></div><div class="quick" style="margin-top:8px"><button class="btn">@L["Common.Save"]</button></div></form>
+</div>
+<div class="card tablewrap" style="margin-top:12px"><table><thead><tr><th>@L["Khata.Date"]</th><th class="num">@L["Dy.Litres"]</th><th class="num">@L["Dy.Rate"]</th><th class="num">₹</th></tr></thead><tbody>
+@foreach (var x in list) { <tr><td>@x.Date.ToString("dd-MM-yyyy")</td><td class="num">@x.Litres.ToString("0.##")</td><td class="num">@x.Rate.ToString("0.00")</td><td class="num">@x.Amount.ToString("0.00")</td></tr> }
+</tbody></table></div>
+@if (pays.Any()) { <div class="card" style="margin-top:12px"><h2>@L["Dy.Received"]</h2>@foreach (var p in pays) { <form method="post" asp-action="DeletePayment" asp-route-id="@p.Id" class="quick" data-confirm="@L["Dy.ConfirmDelete"]">@Html.AntiForgeryToken()<span>@p.Date.ToString("dd-MM-yyyy") · ₹@p.Amount.ToString("0.##") · @p.Mode</span><button class="btn alt">✕</button></form> }</div> }
+<details class="card" style="margin-top:12px"><summary><b>@L["Dy.EditMember"]</b></summary>
+<form method="post" asp-action="SaveCustomer">@Html.AntiForgeryToken()<input type="hidden" name="Id" value="@Model.Id" /><div class="formgrid">
+  <div><label>@L["Common.Name"]</label><input name="Name" required maxlength="80" value="@Model.Name" /></div><div><label>@L["Auth.Phone"]</label><input name="Phone" type="tel" maxlength="15" value="@Model.Phone" /></div>
+  <div><label>@L["Dy.Address"]</label><input name="Address" maxlength="160" value="@Model.Address" /></div><div><label>@L["Dy.DailyLitres"]</label><input name="DailyLitres" type="number" step="0.25" min="0" value="@Model.DailyLitres.ToString(inv)" /></div>
+  <div><label>@L["Dy.Rate"]</label><input name="RatePerLitre" type="number" step="0.5" min="0" value="@Model.RatePerLitre.ToString(inv)" /></div>
+  <div><label>@L["Dy.Active"]</label><select name="IsActive"><option value="true" selected="@Model.IsActive">✔</option><option value="false" selected="@(!Model.IsActive)">✕</option></select></div></div><div class="quick" style="margin-top:8px"><button class="btn">@L["Common.Save"]</button></div></form></details>

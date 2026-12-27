@@ -1,0 +1,10 @@
+@{ var here = ViewContext.RouteData.Values["action"]?.ToString(); var owner = Me.HasPermission(Modules2.Dairy, "Manage"); }
+@if (owner)
+{
+<div class="quick dairy-nav">
+@foreach (var n in new[] { ("Index", "Nav.Dashboard", "house"), ("Collect", "Dy.Collect", "milk"), ("Requests", "Dy.Requests", "inbox"), ("Members", "Dy.Members", "users"), ("Payouts", "Dy.Payouts", "wallet"), ("Customers", "Dy.Customers", "store"), ("Sales", "Dy.Sales", "receipt-indian-rupee"), ("Expenses", "Dy.Expenses", "indian-rupee"), ("Stock", "Dy.Stock", "package"), ("Rates", "Dy.Rates", "indian-rupee"), ("Reports", "Dy.Reports", "chart-pie"), ("Messages", "Dy.Messages", "messages-square"), ("Settings", "Dy.Settings", "id-card") })
+{ <a class="btn @(here == n.Item1 ? "" : "alt")" href="/Dairy@(n.Item1 == "Index" ? "" : "/" + n.Item1)"><svg class="i" aria-hidden="true"><use href="/icons/lucide.svg#@n.Item3"/></svg> @L[n.Item2]</a> }
+</div>
+}
+@await Html.PartialAsync("_Msg")@if (TempData["Err"] is string e) { <div class="alert err pop">@L[e]</div> }
+<script src="~/js/dairy.js" asp-append-version="true" defer></script>

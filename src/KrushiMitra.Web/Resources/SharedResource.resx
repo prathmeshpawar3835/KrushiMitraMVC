@@ -1,0 +1,1852 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader><resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="App.Name" xml:space="preserve"><value>KrushiMitra</value></data>
+  <data name="App.Tagline" xml:space="preserve"><value>Smart Farming, Better Earnings</value></data>
+  <data name="Nav.Dashboard" xml:space="preserve"><value>Dashboard</value></data>
+  <data name="Nav.Farms" xml:space="preserve"><value>Farms &amp; Plots</value></data>
+  <data name="Nav.Crops" xml:space="preserve"><value>Crops</value></data>
+  <data name="Nav.Diary" xml:space="preserve"><value>Farm Diary</value></data>
+  <data name="Nav.Spray" xml:space="preserve"><value>Spraying</value></data>
+  <data name="Nav.Fertilizer" xml:space="preserve"><value>Fertilizer</value></data>
+  <data name="Nav.Irrigation" xml:space="preserve"><value>Irrigation</value></data>
+  <data name="Nav.Finance" xml:space="preserve"><value>Expenses &amp; Income</value></data>
+  <data name="Nav.Labour" xml:space="preserve"><value>Labour</value></data>
+  <data name="Nav.Inventory" xml:space="preserve"><value>Inventory</value></data>
+  <data name="Nav.Harvest" xml:space="preserve"><value>Harvest</value></data>
+  <data name="Nav.Sales" xml:space="preserve"><value>Sales</value></data>
+  <data name="Nav.Loans" xml:space="preserve"><value>Loans &amp; Insurance</value></data>
+  <data name="Nav.Reports" xml:space="preserve"><value>Reports</value></data>
+  <data name="Nav.Admin" xml:space="preserve"><value>Admin</value></data>
+  <data name="Nav.Logout" xml:space="preserve"><value>Logout</value></data>
+  <data name="Nav.Login" xml:space="preserve"><value>Login</value></data>
+  <data name="Nav.Register" xml:space="preserve"><value>Register</value></data>
+  <data name="Common.Add" xml:space="preserve"><value>Add</value></data>
+  <data name="Common.Edit" xml:space="preserve"><value>Edit</value></data>
+  <data name="Common.Delete" xml:space="preserve"><value>Delete</value></data>
+  <data name="Common.Save" xml:space="preserve"><value>Save</value></data>
+  <data name="Common.Cancel" xml:space="preserve"><value>Cancel</value></data>
+  <data name="Common.Date" xml:space="preserve"><value>Date</value></data>
+  <data name="Common.Name" xml:space="preserve"><value>Name</value></data>
+  <data name="Common.Amount" xml:space="preserve"><value>Amount</value></data>
+  <data name="Common.Notes" xml:space="preserve"><value>Notes</value></data>
+  <data name="Common.Total" xml:space="preserve"><value>Total</value></data>
+  <data name="Common.Actions" xml:space="preserve"><value>Actions</value></data>
+  <data name="Common.Search" xml:space="preserve"><value>Search</value></data>
+  <data name="Common.NoData" xml:space="preserve"><value>Nothing here yet. Add your first record.</value></data>
+  <data name="Common.Saved" xml:space="preserve"><value>Saved successfully</value></data>
+  <data name="Common.Acres" xml:space="preserve"><value>acres</value></data>
+  <data name="Common.Language" xml:space="preserve"><value>Language</value></data>
+  <data name="Common.Theme" xml:space="preserve"><value>Dark mode</value></data>
+  <data name="Common.Status" xml:space="preserve"><value>Status</value></data>
+  <data name="Auth.Email" xml:space="preserve"><value>Email</value></data>
+  <data name="Auth.Phone" xml:space="preserve"><value>Mobile number</value></data>
+  <data name="Auth.Password" xml:space="preserve"><value>Password</value></data>
+  <data name="Auth.FullName" xml:space="preserve"><value>Full name</value></data>
+  <data name="Auth.Village" xml:space="preserve"><value>Village</value></data>
+  <data name="Auth.Taluka" xml:space="preserve"><value>Taluka</value></data>
+  <data name="Auth.District" xml:space="preserve"><value>District</value></data>
+  <data name="Auth.Consent" xml:space="preserve"><value>I agree to the Terms and Privacy Policy</value></data>
+  <data name="Auth.RememberMe" xml:space="preserve"><value>Remember me</value></data>
+  <data name="Auth.InvalidLogin" xml:space="preserve"><value>Invalid email or password</value></data>
+  <data name="Auth.LockedOut" xml:space="preserve"><value>Account locked. Try again later.</value></data>
+  <data name="Auth.Welcome" xml:space="preserve"><value>Welcome</value></data>
+  <data name="Dash.TotalFarms" xml:space="preserve"><value>Farms</value></data>
+  <data name="Dash.TotalLand" xml:space="preserve"><value>Total land</value></data>
+  <data name="Dash.ActiveCrops" xml:space="preserve"><value>Active crops</value></data>
+  <data name="Dash.Expenses" xml:space="preserve"><value>Total expenses</value></data>
+  <data name="Dash.Income" xml:space="preserve"><value>Total income</value></data>
+  <data name="Dash.Profit" xml:space="preserve"><value>Net profit / loss</value></data>
+  <data name="Dash.PerAcre" xml:space="preserve"><value>Expense per acre</value></data>
+  <data name="Dash.Pending" xml:space="preserve"><value>Pending payments</value></data>
+  <data name="Dash.LowStock" xml:space="preserve"><value>Low stock items</value></data>
+  <data name="Dash.ExpenseByCategory" xml:space="preserve"><value>Expenses by category</value></data>
+  <data name="Dash.MonthlyTrend" xml:space="preserve"><value>Monthly expense vs income</value></data>
+  <data name="Dash.QuickActions" xml:space="preserve"><value>Quick actions</value></data>
+  <data name="Dash.Disclaimer" xml:space="preserve"><value>Weather and market prices need a configured live provider. No fake data is shown.</value></data>
+  <data name="Farm.SurveyNo" xml:space="preserve"><value>Survey / Gat number</value></data>
+  <data name="Farm.Area" xml:space="preserve"><value>Area (acres)</value></data>
+  <data name="Farm.Soil" xml:space="preserve"><value>Soil type</value></data>
+  <data name="Farm.Irrigation" xml:space="preserve"><value>Irrigation source</value></data>
+  <data name="Farm.Budget" xml:space="preserve"><value>Annual budget</value></data>
+  <data name="Farm.Plots" xml:space="preserve"><value>Plots</value></data>
+  <data name="Farm.AddPlot" xml:space="preserve"><value>Add plot</value></data>
+  <data name="Crop.Variety" xml:space="preserve"><value>Variety</value></data>
+  <data name="Crop.Stage" xml:space="preserve"><value>Growth stage</value></data>
+  <data name="Crop.Sowing" xml:space="preserve"><value>Sowing / planting date</value></data>
+  <data name="Crop.Harvest" xml:space="preserve"><value>Expected harvest</value></data>
+  <data name="Crop.Plot" xml:space="preserve"><value>Plot</value></data>
+  <data name="Crop.Crop" xml:space="preserve"><value>Crop</value></data>
+  <data name="Spray.Pest" xml:space="preserve"><value>Disease / pest</value></data>
+  <data name="Spray.Reason" xml:space="preserve"><value>Reason</value></data>
+  <data name="Spray.Water" xml:space="preserve"><value>Water (litres)</value></data>
+  <data name="Spray.Labour" xml:space="preserve"><value>Labour cost</value></data>
+  <data name="Spray.Equipment" xml:space="preserve"><value>Equipment cost</value></data>
+  <data name="Spray.Transport" xml:space="preserve"><value>Transport cost</value></data>
+  <data name="Spray.Product" xml:space="preserve"><value>Product</value></data>
+  <data name="Spray.Quantity" xml:space="preserve"><value>Quantity used</value></data>
+  <data name="Spray.Total" xml:space="preserve"><value>Total spray cost</value></data>
+  <data name="Spray.PerAcre" xml:space="preserve"><value>Cost per acre</value></data>
+  <data name="Spray.Next" xml:space="preserve"><value>Next spray date</value></data>
+  <data name="Spray.Safety" xml:space="preserve"><value>Always follow the product label for dosage, pre-harvest interval and safety. KrushiMitra does not prescribe pesticides.</value></data>
+  <data name="Spray.StockShort" xml:space="preserve"><value>Not enough stock for the selected product.</value></data>
+  <data name="Inv.Item" xml:space="preserve"><value>Item</value></data>
+  <data name="Inv.Category" xml:space="preserve"><value>Category</value></data>
+  <data name="Inv.Unit" xml:space="preserve"><value>Unit</value></data>
+  <data name="Inv.Stock" xml:space="preserve"><value>In stock</value></data>
+  <data name="Inv.MinStock" xml:space="preserve"><value>Minimum stock</value></data>
+  <data name="Inv.UnitCost" xml:space="preserve"><value>Unit cost</value></data>
+  <data name="Inv.Purchase" xml:space="preserve"><value>Purchase / stock in</value></data>
+  <data name="Inv.Quantity" xml:space="preserve"><value>Quantity</value></data>
+  <data name="Inv.Expiry" xml:space="preserve"><value>Expiry date</value></data>
+  <data name="Inv.Batch" xml:space="preserve"><value>Batch number</value></data>
+  <data name="Fin.Category" xml:space="preserve"><value>Category</value></data>
+  <data name="Fin.Paid" xml:space="preserve"><value>Paid</value></data>
+  <data name="Fin.Outstanding" xml:space="preserve"><value>Outstanding</value></data>
+  <data name="Fin.Mode" xml:space="preserve"><value>Payment mode</value></data>
+  <data name="Fin.Expense" xml:space="preserve"><value>Expense</value></data>
+  <data name="Fin.Income" xml:space="preserve"><value>Income</value></data>
+  <data name="Fin.Description" xml:space="preserve"><value>Description</value></data>
+  <data name="Rep.ProfitLoss" xml:space="preserve"><value>Profit &amp; loss</value></data>
+  <data name="Rep.CostPerKg" xml:space="preserve"><value>Cost per kg</value></data>
+  <data name="Rep.CostPerQuintal" xml:space="preserve"><value>Cost per quintal</value></data>
+  <data name="Rep.BreakEven" xml:space="preserve"><value>Break-even price per kg</value></data>
+  <data name="Rep.Roi" xml:space="preserve"><value>Return on investment</value></data>
+  <data name="Rep.ProfitPerAcre" xml:space="preserve"><value>Profit per acre</value></data>
+  <data name="Rep.Margin" xml:space="preserve"><value>Profit margin</value></data>
+  <data name="Rep.ExportCsv" xml:space="preserve"><value>Export CSV</value></data>
+  <data name="Harvest.Quantity" xml:space="preserve"><value>Harvested (kg)</value></data>
+  <data name="Harvest.Damaged" xml:space="preserve"><value>Damaged (kg)</value></data>
+  <data name="Harvest.Wastage" xml:space="preserve"><value>Wastage (kg)</value></data>
+  <data name="Harvest.Net" xml:space="preserve"><value>Net saleable (kg)</value></data>
+  <data name="Harvest.Grade" xml:space="preserve"><value>Grade</value></data>
+  <data name="Sale.Buyer" xml:space="preserve"><value>Buyer</value></data>
+  <data name="Sale.Channel" xml:space="preserve"><value>Sale channel</value></data>
+  <data name="Sale.Rate" xml:space="preserve"><value>Rate per kg</value></data>
+  <data name="Sale.Commission" xml:space="preserve"><value>Commission</value></data>
+  <data name="Sale.Net" xml:space="preserve"><value>Net amount</value></data>
+  <data name="Sale.Invoice" xml:space="preserve"><value>Invoice</value></data>
+  <data name="Err.Forbidden" xml:space="preserve"><value>You do not have permission to do this.</value></data>
+  <data name="Err.NotFound" xml:space="preserve"><value>Not found</value></data>
+  <data name="Err.Generic" xml:space="preserve"><value>Something went wrong. Please try again.</value></data>
+  <data name="Val.Required" xml:space="preserve"><value>This field is required</value></data>
+  <data name="Val.Positive" xml:space="preserve"><value>Enter a value greater than zero</value></data>
+  <data name="Common.Pay" xml:space="preserve"><value>Pay</value></data>
+  <data name="Common.Type" xml:space="preserve"><value>Type</value></data>
+  <data name="Common.Cost" xml:space="preserve"><value>Cost</value></data>
+  <data name="Common.Copy" xml:space="preserve"><value>Duplicate</value></data>
+  <data name="Labour.Worker" xml:space="preserve"><value>Worker</value></data>
+  <data name="Labour.AddWorker" xml:space="preserve"><value>Add worker</value></data>
+  <data name="Labour.Attendance" xml:space="preserve"><value>Attendance</value></data>
+  <data name="Labour.Rate" xml:space="preserve"><value>Wage rate</value></data>
+  <data name="Labour.WageType" xml:space="preserve"><value>Wage type</value></data>
+  <data name="Labour.Earned" xml:space="preserve"><value>Earned</value></data>
+  <data name="Labour.Pending" xml:space="preserve"><value>Pending wages</value></data>
+  <data name="Labour.Units" xml:space="preserve"><value>Days / hours / pieces</value></data>
+  <data name="Labour.Overtime" xml:space="preserve"><value>Overtime hours</value></data>
+  <data name="Irr.Method" xml:space="preserve"><value>Method</value></data>
+  <data name="Irr.Source" xml:space="preserve"><value>Water source</value></data>
+  <data name="Irr.Duration" xml:space="preserve"><value>Duration (hours)</value></data>
+  <data name="Irr.Electricity" xml:space="preserve"><value>Electricity (units)</value></data>
+  <data name="Irr.Diesel" xml:space="preserve"><value>Diesel (litres)</value></data>
+  <data name="Fert.Kind" xml:space="preserve"><value>Fertilizer type</value></data>
+  <data name="Loan.Lender" xml:space="preserve"><value>Lender</value></data>
+  <data name="Loan.Principal" xml:space="preserve"><value>Principal</value></data>
+  <data name="Loan.Rate" xml:space="preserve"><value>Interest % per year</value></data>
+  <data name="Loan.Tenure" xml:space="preserve"><value>Tenure (months)</value></data>
+  <data name="Loan.Emi" xml:space="preserve"><value>EMI</value></data>
+  <data name="Loan.Outstanding" xml:space="preserve"><value>Outstanding principal</value></data>
+  <data name="Loan.Schedule" xml:space="preserve"><value>Repayment schedule</value></data>
+  <data name="Loan.PayNext" xml:space="preserve"><value>Pay next installment</value></data>
+  <data name="Loan.Interest" xml:space="preserve"><value>Interest</value></data>
+  <data name="Ins.Policy" xml:space="preserve"><value>Insurance policies</value></data>
+  <data name="Ins.Number" xml:space="preserve"><value>Policy number</value></data>
+  <data name="Ins.Insurer" xml:space="preserve"><value>Insurer</value></data>
+  <data name="Ins.Premium" xml:space="preserve"><value>Premium</value></data>
+  <data name="Ins.Sum" xml:space="preserve"><value>Sum insured</value></data>
+  <data name="Ins.Ends" xml:space="preserve"><value>Valid till</value></data>
+  <data name="Nav.Soil" xml:space="preserve"><value>Soil tests</value></data>
+  <data name="Nav.Water" xml:space="preserve"><value>Water tests</value></data>
+  <data name="Nav.Animals" xml:space="preserve"><value>Animals</value></data>
+  <data name="Nav.Milk" xml:space="preserve"><value>Milk records</value></data>
+  <data name="Nav.Vet" xml:space="preserve"><value>Vaccination &amp; vet</value></data>
+  <data name="Nav.Schemes" xml:space="preserve"><value>Govt schemes</value></data>
+  <data name="Nav.Support" xml:space="preserve"><value>Support &amp; feedback</value></data>
+  <data name="Nav.Marketplace" xml:space="preserve"><value>Produce market</value></data>
+  <data name="Nav.Shops" xml:space="preserve"><value>Agri shops &amp; prices</value></data>
+  <data name="Nav.Equipment" xml:space="preserve"><value>Equipment booking</value></data>
+  <data name="Nav.Experts" xml:space="preserve"><value>Experts</value></data>
+  <data name="Nav.Community" xml:space="preserve"><value>Community</value></data>
+  <data name="Nav.Assistant" xml:space="preserve"><value>AI assistant</value></data>
+  <data name="Nav.Weather" xml:space="preserve"><value>Weather</value></data>
+  <data name="Nav.Market" xml:space="preserve"><value>Market prices</value></data>
+  <data name="Nav.Notifications" xml:space="preserve"><value>Notifications</value></data>
+  <data name="Nav.Documents" xml:space="preserve"><value>Documents</value></data>
+  <data name="Nav.Subscription" xml:space="preserve"><value>Subscription</value></data>
+  <data name="Nav.Help" xml:space="preserve"><value>Help</value></data>
+  <data name="Nav.Privacy" xml:space="preserve"><value>My data</value></data>
+  <data name="Nav.GroupFarm" xml:space="preserve"><value>Farm</value></data>
+  <data name="Nav.GroupMoney" xml:space="preserve"><value>Money</value></data>
+  <data name="Nav.GroupMarket" xml:space="preserve"><value>Market</value></data>
+  <data name="Nav.GroupLearn" xml:space="preserve"><value>Info &amp; help</value></data>
+  <data name="Val.TooLong" xml:space="preserve"><value>Too long</value></data>
+  <data name="Val.Range" xml:space="preserve"><value>Value out of range</value></data>
+  <data name="Val.Invalid" xml:space="preserve"><value>Invalid value</value></data>
+  <data name="Scheme.Disclaimer" xml:space="preserve"><value>Scheme details are entered by administrators from official sources. Always confirm eligibility and deadlines on the official website.</value></data>
+  <data name="Plan.Upgrade" xml:space="preserve"><value>This feature is not included in your plan.</value></data>
+  <data name="F.Date" xml:space="preserve"><value>Date</value></data>
+  <data name="F.Notes" xml:space="preserve"><value>Notes</value></data>
+  <data name="F.Name" xml:space="preserve"><value>Name</value></data>
+  <data name="F.Ph" xml:space="preserve"><value>pH</value></data>
+  <data name="F.Ec" xml:space="preserve"><value>EC</value></data>
+  <data name="F.Litres" xml:space="preserve"><value>Litres</value></data>
+  <data name="F.Cost" xml:space="preserve"><value>Cost ₹</value></data>
+  <data name="F.Subject" xml:space="preserve"><value>Subject</value></data>
+  <data name="F.Message" xml:space="preserve"><value>Message</value></data>
+  <data name="F.Kind" xml:space="preserve"><value>Type</value></data>
+  <data name="F.TagNo" xml:space="preserve"><value>Tag / ID</value></data>
+  <data name="F.Species" xml:space="preserve"><value>Species</value></data>
+  <data name="F.Laboratory" xml:space="preserve"><value>Laboratory</value></data>
+  <data name="F.AnimalId" xml:space="preserve"><value>Animal</value></data>
+  <data name="F.Deadline" xml:space="preserve"><value>Deadline</value></data>
+  <data name="F.OfficialUrl" xml:space="preserve"><value>Official website</value></data>
+  <data name="F.LastUpdated" xml:space="preserve"><value>Last updated</value></data>
+  <data name="Common.Back" xml:space="preserve"><value>Back</value></data>
+  <data name="Common.Yes" xml:space="preserve"><value>Yes</value></data>
+  <data name="Common.No" xml:space="preserve"><value>No</value></data>
+  <data name="Common.Submit" xml:space="preserve"><value>Submit</value></data>
+  <data name="Common.Close" xml:space="preserve"><value>Close</value></data>
+  <data name="Common.Print" xml:space="preserve"><value>Print</value></data>
+  <data name="Common.Unavailable" xml:space="preserve"><value>Not available — live provider not configured</value></data>
+  <data name="Auth.AccountType" xml:space="preserve"><value>I am a</value></data>
+  <data name="Auth.BusinessName" xml:space="preserve"><value>Business name (not needed for farmers)</value></data>
+  <data name="Acc.Farmer" xml:space="preserve"><value>Farmer</value></data>
+  <data name="Acc.Shop" xml:space="preserve"><value>Agri shop owner</value></data>
+  <data name="Acc.Trader" xml:space="preserve"><value>Trader / buyer</value></data>
+  <data name="Acc.Expert" xml:space="preserve"><value>Agriculture expert</value></data>
+  <data name="Acc.Equipment" xml:space="preserve"><value>Equipment / tractor service</value></data>
+  <data name="Nav.Khata" xml:space="preserve"><value>Credit book</value></data>
+  <data name="Od.Title" xml:space="preserve"><value>Old udhari</value></data>
+  <data name="Od.FromExcel" xml:space="preserve"><value>Upload from Excel</value></data>
+  <data name="Od.ByHand" xml:space="preserve"><value>Add one by hand</value></data>
+  <data name="Od.Help" xml:space="preserve"><value>Download the sample, fill name and amount (mobile, village and lane are optional), and upload it. You will first see a check list.</value></data>
+  <data name="Od.Sample" xml:space="preserve"><value>Download sample</value></data>
+  <data name="Od.File" xml:space="preserve"><value>Excel or CSV file</value></data>
+  <data name="Od.AsOn" xml:space="preserve"><value>Udhari as on</value></data>
+  <data name="Od.Check" xml:space="preserve"><value>Check the list</value></data>
+  <data name="Od.Amount" xml:space="preserve"><value>Amount to receive</value></data>
+  <data name="Od.Detail" xml:space="preserve"><value>Lane / area / other mark</value></data>
+  <data name="Od.Note" xml:space="preserve"><value>Old udhari</value></data>
+  <data name="Od.Clear" xml:space="preserve"><value>Ready to add</value></data>
+  <data name="Od.Waiting" xml:space="preserve"><value>Set aside</value></data>
+  <data name="Od.WaitingHelp" xml:space="preserve"><value>These are not added until you decide. For another person with the same name, fill the lane or other mark.</value></data>
+  <data name="Od.Clash" xml:space="preserve"><value>This name is there more than once</value></data>
+  <data name="Od.InBook" xml:space="preserve"><value>Already in udhari vahi</value></data>
+  <data name="Od.What" xml:space="preserve"><value>What to do</value></data>
+  <data name="Od.Later" xml:space="preserve"><value>Decide later</value></data>
+  <data name="Od.Other" xml:space="preserve"><value>Another person (fill the mark)</value></data>
+  <data name="Od.Same" xml:space="preserve"><value>Same person, add to</value></data>
+  <data name="Od.Skip" xml:space="preserve"><value>Do not add</value></data>
+  <data name="Od.Download" xml:space="preserve"><value>Download set-aside names</value></data>
+  <data name="Od.NewFile" xml:space="preserve"><value>Another file</value></data>
+  <data name="Od.Added" xml:space="preserve"><value>{0} added</value></data>
+  <data name="Od.BadFile" xml:space="preserve"><value>Choose an .xlsx or UTF-8 .csv file up to 1 MB.</value></data>
+  <data name="Od.Empty" xml:space="preserve"><value>There are no rows to add.</value></data>
+  <data name="Od.TooMany" xml:space="preserve"><value>At most 1000 rows at a time.</value></data>
+  <data name="Od.BadName" xml:space="preserve"><value>Check the name</value></data>
+  <data name="Od.BadPhone" xml:space="preserve"><value>Check the mobile number</value></data>
+  <data name="Vd.Registered.NoAdd" xml:space="preserve"><value>This doctor is registered in the app. Bills and payments are written only by the doctor.</value></data>
+  <data name="Vd.DoctorRecords" xml:space="preserve"><value>Only the doctor writes bills and money received here. You can see them and get a notification each time.</value></data>
+  <data name="Vn.Added" xml:space="preserve"><value>The doctor added an amount to your account</value></data>
+  <data name="Vn.Received" xml:space="preserve"><value>The doctor recorded your payment</value></data>
+  <data name="Vn.Removed" xml:space="preserve"><value>The doctor removed an entry from your account</value></data>
+  <data name="Vn.Opening" xml:space="preserve"><value>The doctor added your old udhari</value></data>
+  <data name="Vn.BillRemoved" xml:space="preserve"><value>The doctor cancelled a bill</value></data>
+  <data name="Khata.ToReceive" xml:space="preserve"><value>To receive</value></data>
+  <data name="Khata.ToPay" xml:space="preserve"><value>To pay</value></data>
+  <data name="Khata.Settled" xml:space="preserve"><value>Settled</value></data>
+  <data name="Khata.Speak" xml:space="preserve"><value>Say or type an entry</value></data>
+  <data name="Khata.SpeakHint" xml:space="preserve"><value>e.g. Ramesh 500 udhar</value></data>
+  <data name="Khata.Mic" xml:space="preserve"><value>Speak</value></data>
+  <data name="Khata.Understand" xml:space="preserve"><value>Understand</value></data>
+  <data name="Khata.NewParty" xml:space="preserve"><value>New person</value></data>
+  <data name="Khata.Kind" xml:space="preserve"><value>Type</value></data>
+  <data name="Khata.KindCustomer" xml:space="preserve"><value>Customer</value></data>
+  <data name="Khata.KindSupplier" xml:space="preserve"><value>Supplier</value></data>
+  <data name="Khata.KindWorker" xml:space="preserve"><value>Worker</value></data>
+  <data name="Khata.KindOther" xml:space="preserve"><value>Other</value></data>
+  <data name="Khata.Search" xml:space="preserve"><value>Search name or phone</value></data>
+  <data name="Khata.Amount" xml:space="preserve"><value>Amount</value></data>
+  <data name="Khata.Date" xml:space="preserve"><value>Date</value></data>
+  <data name="Khata.Due" xml:space="preserve"><value>Promised date</value></data>
+  <data name="Khata.Gave" xml:space="preserve"><value>I gave</value></data>
+  <data name="Khata.Got" xml:space="preserve"><value>I got</value></data>
+  <data name="Khata.Balance" xml:space="preserve"><value>Balance</value></data>
+  <data name="Khata.Direction" xml:space="preserve"><value>Given or received</value></data>
+  <data name="Khata.Print" xml:space="preserve"><value>Print / PDF</value></data>
+  <data name="Khata.Delete" xml:space="preserve"><value>Delete entry</value></data>
+  <data name="Khata.DeleteParty" xml:space="preserve"><value>Delete person</value></data>
+  <data name="Khata.Confirm" xml:space="preserve"><value>Check and save</value></data>
+  <data name="Khata.NeedParty" xml:space="preserve"><value>Add a person first.</value></data>
+  <data name="Khata.ReminderText" xml:space="preserve"><value>Hello {0}, a balance of Rs {1} is pending. Please pay when possible.</value></data>
+  <data name="Khata.ReminderNote" xml:space="preserve"><value>Opens your own app with the message ready; you press send.</value></data>
+  <data name="Khata.BadParty" xml:space="preserve"><value>Enter a name and a valid phone number.</value></data>
+  <data name="Khata.BadAmount" xml:space="preserve"><value>Enter a valid amount.</value></data>
+  <data name="Khata.NotSettled" xml:space="preserve"><value>Settle the balance before deleting.</value></data>
+  <data name="Adm.Farmers" xml:space="preserve"><value>Farmers</value></data>
+  <data name="Adm.NewFarmers" xml:space="preserve"><value>New in 30 days</value></data>
+  <data name="Adm.Users" xml:space="preserve"><value>Users</value></data>
+  <data name="Adm.OpenTickets" xml:space="preserve"><value>Open tickets</value></data>
+  <data name="Adm.Roles" xml:space="preserve"><value>Roles and permissions</value></data>
+  <data name="Adm.Plans" xml:space="preserve"><value>Subscription plans</value></data>
+  <data name="Adm.Coupons" xml:space="preserve"><value>Coupons</value></data>
+  <data name="Adm.Moderation" xml:space="preserve"><value>Moderation</value></data>
+  <data name="Adm.Tickets" xml:space="preserve"><value>Support tickets</value></data>
+  <data name="Adm.Audit" xml:space="preserve"><value>Audit log</value></data>
+  <data name="Adm.Settings" xml:space="preserve"><value>Integrations</value></data>
+  <data name="Current plan:" xml:space="preserve"><value>Current plan:</value></data>
+  <data name="valid till" xml:space="preserve"><value>valid till</value></data>
+  <data name="days" xml:space="preserve"><value>days</value></data>
+  <data name="farm(s)" xml:space="preserve"><value>farm(s)</value></data>
+  <data name="plot(s)" xml:space="preserve"><value>plot(s)</value></data>
+  <data name="user(s)" xml:space="preserve"><value>user(s)</value></data>
+  <data name="AI requests / month" xml:space="preserve"><value>AI requests / month</value></data>
+  <data name="MB documents" xml:space="preserve"><value>MB documents</value></data>
+  <data name="Advanced reports" xml:space="preserve"><value>Advanced reports</value></data>
+  <data name="Voice entry" xml:space="preserve"><value>Voice entry</value></data>
+  <data name="Weather advice" xml:space="preserve"><value>Weather advice</value></data>
+  <data name="Market prices" xml:space="preserve"><value>Market prices</value></data>
+  <data name="Livestock" xml:space="preserve"><value>Livestock</value></data>
+  <data name="Buy / renew" xml:space="preserve"><value>Buy / renew</value></data>
+  <data name="Coupon code" xml:space="preserve"><value>Coupon code</value></data>
+  <data name="Payments" xml:space="preserve"><value>Payments</value></data>
+  <data name="Online payments are not configured on this server. Paid plans cannot be purchased until the administrator adds Razorpay keys." xml:space="preserve"><value>Online payments are not configured on this server. Paid plans cannot be purchased until the administrator adds Razorpay keys.</value></data>
+  <data name="Free" xml:space="preserve"><value>Free</value></data>
+  <data name="Premium" xml:space="preserve"><value>Premium</value></data>
+  <data name="Professional" xml:space="preserve"><value>Professional</value></data>
+  <data name="Dry conditions expected." xml:space="preserve"><value>Dry conditions expected.</value></data>
+  <data name="Little rain expected — follow your normal schedule." xml:space="preserve"><value>Little rain expected — follow your normal schedule.</value></data>
+  <data name="No major rain or wind forecast in the next 48 hours (forecast only)." xml:space="preserve"><value>No major rain or wind forecast in the next 48 hours (forecast only).</value></data>
+  <data name="Rain likely in the next 48 hours — spray may wash off." xml:space="preserve"><value>Rain likely in the next 48 hours — spray may wash off.</value></data>
+  <data name="Strong wind forecast — spray drift risk." xml:space="preserve"><value>Strong wind forecast — spray drift risk.</value></data>
+  <data name="Rain possible — plan harvest/drying and packaging accordingly." xml:space="preserve"><value>Rain possible — plan harvest/drying and packaging accordingly.</value></data>
+  <data name="Very high temperature forecast — protect crops/workers; irrigate in the evening." xml:space="preserve"><value>Very high temperature forecast — protect crops/workers; irrigate in the evening.</value></data>
+  <data name="Very heavy rain forecast within 7 days — check drainage and stored produce." xml:space="preserve"><value>Very heavy rain forecast within 7 days — check drainage and stored produce.</value></data>
+  <data name="Rain forecast, consider postponing irrigation." xml:space="preserve"><value>Rain forecast, consider postponing irrigation.</value></data>
+  <data name="Spray" xml:space="preserve"><value>Spray</value></data>
+  <data name="Irrigation" xml:space="preserve"><value>Irrigation</value></data>
+  <data name="Harvest" xml:space="preserve"><value>Harvest</value></data>
+  <data name="Heat" xml:space="preserve"><value>Heat</value></data>
+  <data name="Heavy rain" xml:space="preserve"><value>Heavy rain</value></data>
+  <data name="Forecast for" xml:space="preserve"><value>Forecast for</value></data>
+  <data name="source Open-Meteo" xml:space="preserve"><value>source Open-Meteo</value></data>
+  <data name="a forecast, not a guarantee." xml:space="preserve"><value>a forecast, not a guarantee.</value></data>
+  <data name="Date" xml:space="preserve"><value>Date</value></data>
+  <data name="Max °C" xml:space="preserve"><value>Max °C</value></data>
+  <data name="Min °C" xml:space="preserve"><value>Min °C</value></data>
+  <data name="Rain mm" xml:space="preserve"><value>Rain mm</value></data>
+  <data name="Rain %" xml:space="preserve"><value>Rain %</value></data>
+  <data name="Wind km/h" xml:space="preserve"><value>Wind km/h</value></data>
+  <data name="Weather is temporarily unavailable. We never show made-up weather — please try again later." xml:space="preserve"><value>Weather is temporarily unavailable. We never show made-up weather — please try again later.</value></data>
+  <data name="SMS composer" xml:space="preserve"><value>SMS composer</value></data>
+  <data name="Mark all read" xml:space="preserve"><value>Mark all read</value></data>
+  <data name="Recent" xml:space="preserve"><value>Recent</value></data>
+  <data name="Message" xml:space="preserve"><value>Message</value></data>
+  <data name="To (phone)" xml:space="preserve"><value>To (phone)</value></data>
+  <data name="Prepare SMS" xml:space="preserve"><value>Prepare SMS</value></data>
+  <data name="Open SMS app" xml:space="preserve"><value>Open SMS app</value></data>
+  <data name="I sent it" xml:space="preserve"><value>I sent it</value></data>
+  <data name="I consent to use the SMS composer for farm-related messages (you can withdraw anytime)" xml:space="preserve"><value>I consent to use the SMS composer for farm-related messages (you can withdraw anytime)</value></data>
+  <data name="Export" xml:space="preserve"><value>Export</value></data>
+  <data name="Privacy and data" xml:space="preserve"><value>Privacy and data</value></data>
+  <data name="Export my data" xml:space="preserve"><value>Export my data</value></data>
+  <data name="Download farms, finance, diary and inventory of your account as JSON." xml:space="preserve"><value>Download farms, finance, diary and inventory of your account as JSON.</value></data>
+  <data name="Delete my account" xml:space="preserve"><value>Delete my account</value></data>
+  <data name="Your profile is anonymised and sign-in is disabled. This cannot be undone." xml:space="preserve"><value>Your profile is anonymised and sign-in is disabled. This cannot be undone.</value></data>
+  <data name="Current password" xml:space="preserve"><value>Current password</value></data>
+  <data name="Delete account" xml:space="preserve"><value>Delete account</value></data>
+  <data name="Speak" xml:space="preserve"><value>Speak</value></data>
+  <data name="Voice / quick entry" xml:space="preserve"><value>Voice / quick entry</value></data>
+  <data name="Speak or type (Marathi / Hindi / English)" xml:space="preserve"><value>Speak or type (Marathi / Hindi / English)</value></data>
+  <data name="Understand" xml:space="preserve"><value>Understand</value></data>
+  <data name="Speech recognition uses your browser's built-in feature (Chrome/Edge); text is parsed on our server by fixed rules. Nothing is saved until you confirm below." xml:space="preserve"><value>Speech recognition uses your browser's built-in feature (Chrome/Edge); text is parsed on our server by fixed rules. Nothing is saved until you confirm below.</value></data>
+  <data name="Confirm and save" xml:space="preserve"><value>Confirm and save</value></data>
+  <data name="Activity" xml:space="preserve"><value>Activity</value></data>
+  <data name="Crop" xml:space="preserve"><value>Crop</value></data>
+  <data name="Cost ₹" xml:space="preserve"><value>Cost ₹</value></data>
+  <data name="Notes" xml:space="preserve"><value>Notes</value></data>
+  <data name="Crop doctor" xml:space="preserve"><value>Crop doctor</value></data>
+  <data name="Answers about your own spending and stock come from your records. Other answers are AI suggestions, not expert advice — never use them for pesticide doses or mixtures." xml:space="preserve"><value>Answers about your own spending and stock come from your records. Other answers are AI suggestions, not expert advice — never use them for pesticide doses or mixtures.</value></data>
+  <data name="Ask a question" xml:space="preserve"><value>Ask a question</value></data>
+  <data name="Ask" xml:space="preserve"><value>Ask</value></data>
+  <data name="AI use this month:" xml:space="preserve"><value>AI use this month:</value></data>
+  <data name="History" xml:space="preserve"><value>History</value></data>
+  <data name="Delete all" xml:space="preserve"><value>Delete all</value></data>
+  <data name="Photo (JPEG / PNG / WebP, up to 5 MB)" xml:space="preserve"><value>Photo (JPEG / PNG / WebP, up to 5 MB)</value></data>
+  <data name="What do you see? (optional)" xml:space="preserve"><value>What do you see? (optional)</value></data>
+  <data name="Analyse" xml:space="preserve"><value>Analyse</value></data>
+  <data name="Photo-based suggestions are" xml:space="preserve"><value>Photo-based suggestions are</value></data>
+  <data name="unverified" xml:space="preserve"><value>unverified</value></data>
+  <data name="and can be wrong. They are not a diagnosis. No pesticide names, doses or mixtures are given — consult a local agriculture expert before any chemical use." xml:space="preserve"><value>and can be wrong. They are not a diagnosis. No pesticide names, doses or mixtures are given — consult a local agriculture expert before any chemical use.</value></data>
+  <data name="Upload" xml:space="preserve"><value>Upload</value></data>
+  <data name="Note" xml:space="preserve"><value>Note</value></data>
+  <data name="PDF / JPG / PNG / WebP up to 5 MB. Files are checked by content, stored privately for your account only, and not malware-scanned (no scanner is integrated) — do not open files you did not upload." xml:space="preserve"><value>PDF / JPG / PNG / WebP up to 5 MB. Files are checked by content, stored privately for your account only, and not malware-scanned (no scanner is integrated) — do not open files you did not upload.</value></data>
+  <data name="Commodity" xml:space="preserve"><value>Commodity</value></data>
+  <data name="My target prices" xml:space="preserve"><value>My target prices</value></data>
+  <data name="when price ≥" xml:space="preserve"><value>when price ≥</value></data>
+  <data name="when price ≤" xml:space="preserve"><value>when price ≤</value></data>
+  <data name="₹ / quintal" xml:space="preserve"><value>₹ / quintal</value></data>
+  <data name="Live mandi prices are not available: the administrator has not added a data.gov.in API key. No prices are shown rather than showing wrong ones." xml:space="preserve"><value>Live mandi prices are not available: the administrator has not added a data.gov.in API key. No prices are shown rather than showing wrong ones.</value></data>
+  <data name="Group (crop / village / topic)" xml:space="preserve"><value>Group (crop / village / topic)</value></data>
+  <data name="Only your name is shown. Do not post phone numbers or private documents." xml:space="preserve"><value>Only your name is shown. Do not post phone numbers or private documents.</value></data>
+  <data name="Answers" xml:space="preserve"><value>Answers</value></data>
+  <data name="Report" xml:space="preserve"><value>Report</value></data>
+  <data name="Block" xml:space="preserve"><value>Block</value></data>
+  <data name="Reason" xml:space="preserve"><value>Reason</value></data>
+  <data name="Contact support" xml:space="preserve"><value>Contact support</value></data>
+  <data name="Season" xml:space="preserve"><value>Season</value></data>
+  <data name="Plants" xml:space="preserve"><value>Plants</value></data>
+  <data name="Expected yield (kg)" xml:space="preserve"><value>Expected yield (kg)</value></data>
+  <data name="Ownership" xml:space="preserve"><value>Ownership</value></data>
+  <data name="Dosage (as per label)" xml:space="preserve"><value>Dosage (as per label)</value></data>
+  <data name="Weather" xml:space="preserve"><value>Weather</value></data>
+  <data name="Value" xml:space="preserve"><value>Value</value></data>
+  <data name="All" xml:space="preserve"><value>All</value></data>
+  <data name="CSV डाउनलोड" xml:space="preserve"><value>CSV डाउनलोड</value></data>
+  <data name="How do I record a spray?" xml:space="preserve"><value>How do I record a spray?</value></data>
+  <data name="Spray → New. Choose the crop, pick products from stock, enter tank counts. Stock is reduced and one expense is posted automatically." xml:space="preserve"><value>Spray → New. Choose the crop, pick products from stock, enter tank counts. Stock is reduced and one expense is posted automatically.</value></data>
+  <data name="Why is the product cost not repeated in my P&amp;L?" xml:space="preserve"><value>Why is the product cost not repeated in my P&amp;L?</value></data>
+  <data name="Product cost is counted once when you buy it. A spray only adds its labour/machine costs, so nothing is double counted." xml:space="preserve"><value>Product cost is counted once when you buy it. A spray only adds its labour/machine costs, so nothing is double counted.</value></data>
+  <data name="Can I use the app without internet?" xml:space="preserve"><value>Can I use the app without internet?</value></data>
+  <data name="You can open the app shell and queue expense entries; they sync when you are online. Other changes need a connection." xml:space="preserve"><value>You can open the app shell and queue expense entries; they sync when you are online. Other changes need a connection.</value></data>
+  <data name="Is the AI advice reliable?" xml:space="preserve"><value>Is the AI advice reliable?</value></data>
+  <data name="AI answers are suggestions only. Pesticide doses and mixtures are never given — follow the product label and ask an agriculture expert." xml:space="preserve"><value>AI answers are suggestions only. Pesticide doses and mixtures are never given — follow the product label and ask an agriculture expert.</value></data>
+  <data name="How are SMS messages sent?" xml:space="preserve"><value>How are SMS messages sent?</value></data>
+  <data name="The SMS composer opens your own phone's messaging app. You press send; we cannot know delivery." xml:space="preserve"><value>The SMS composer opens your own phone's messaging app. You press send; we cannot know delivery.</value></data>
+  <data name="Where does weather and price data come from?" xml:space="preserve"><value>Where does weather and price data come from?</value></data>
+  <data name="Weather from Open-Meteo, prices from the Government Open Data platform when the administrator has configured it. If unavailable, we show nothing rather than guess." xml:space="preserve"><value>Weather from Open-Meteo, prices from the Government Open Data platform when the administrator has configured it. If unavailable, we show nothing rather than guess.</value></data>
+  <data name="How do I delete my account or export my data?" xml:space="preserve"><value>How do I delete my account or export my data?</value></data>
+  <data name="Open Privacy from the user menu: export gives a JSON file; deletion needs your password." xml:space="preserve"><value>Open Privacy from the user menu: export gives a JSON file; deletion needs your password.</value></data>
+  <data name="Who can see my data?" xml:space="preserve"><value>Who can see my data?</value></data>
+  <data name="Only users in your own account and the roles you give them. Experts see farm figures only if you tick consent when asking." xml:space="preserve"><value>Only users in your own account and the roles you give them. Experts see farm figures only if you tick consent when asking.</value></data>
+  <data name="Enum.LandPreparation" xml:space="preserve"><value>Land Preparation</value></data>
+  <data name="Enum.Ploughing" xml:space="preserve"><value>Ploughing</value></data>
+  <data name="Enum.Sowing" xml:space="preserve"><value>Sowing</value></data>
+  <data name="Enum.Plantation" xml:space="preserve"><value>Plantation</value></data>
+  <data name="Enum.Spraying" xml:space="preserve"><value>Spraying</value></data>
+  <data name="Enum.Fertilization" xml:space="preserve"><value>Fertilization</value></data>
+  <data name="Enum.Irrigation" xml:space="preserve"><value>Irrigation</value></data>
+  <data name="Enum.Pruning" xml:space="preserve"><value>Pruning</value></data>
+  <data name="Enum.Weeding" xml:space="preserve"><value>Weeding</value></data>
+  <data name="Enum.Harvesting" xml:space="preserve"><value>Harvesting</value></data>
+  <data name="Enum.Labour" xml:space="preserve"><value>Labour</value></data>
+  <data name="Enum.EquipmentUsage" xml:space="preserve"><value>Equipment Usage</value></data>
+  <data name="Enum.Transportation" xml:space="preserve"><value>Transportation</value></data>
+  <data name="Enum.Other" xml:space="preserve"><value>Other</value></data>
+  <data name="Enum.AgriProducts" xml:space="preserve"><value>Agri Products</value></data>
+  <data name="Enum.AgriProduct" xml:space="preserve"><value>Agri Product</value></data>
+  <data name="Enum.Fertilizers" xml:space="preserve"><value>Fertilizers</value></data>
+  <data name="Enum.Fertilizer" xml:space="preserve"><value>Fertilizer</value></data>
+  <data name="Enum.Seeds" xml:space="preserve"><value>Seeds</value></data>
+  <data name="Enum.Diesel" xml:space="preserve"><value>Diesel</value></data>
+  <data name="Enum.Electricity" xml:space="preserve"><value>Electricity</value></data>
+  <data name="Enum.EquipmentMaintenance" xml:space="preserve"><value>Equipment Maintenance</value></data>
+  <data name="Enum.LandRent" xml:space="preserve"><value>Land Rent</value></data>
+  <data name="Enum.LoanInterest" xml:space="preserve"><value>Loan Interest</value></data>
+  <data name="Enum.Machinery" xml:space="preserve"><value>Machinery</value></data>
+  <data name="Enum.Packaging" xml:space="preserve"><value>Packaging</value></data>
+  <data name="Enum.Storage" xml:space="preserve"><value>Storage</value></data>
+  <data name="Enum.Commission" xml:space="preserve"><value>Commission</value></data>
+  <data name="Enum.Transport" xml:space="preserve"><value>Transport</value></data>
+  <data name="Enum.Insurance" xml:space="preserve"><value>Insurance</value></data>
+  <data name="Enum.Cash" xml:space="preserve"><value>Cash</value></data>
+  <data name="Enum.Upi" xml:space="preserve"><value>UPI</value></data>
+  <data name="Enum.Bank" xml:space="preserve"><value>Bank</value></data>
+  <data name="Enum.Cheque" xml:space="preserve"><value>Cheque</value></data>
+  <data name="Enum.Credit" xml:space="preserve"><value>Credit</value></data>
+  <data name="Enum.Expense" xml:space="preserve"><value>Expense</value></data>
+  <data name="Enum.Income" xml:space="preserve"><value>Income</value></data>
+  <data name="Enum.Borewell" xml:space="preserve"><value>Borewell</value></data>
+  <data name="Enum.Canal" xml:space="preserve"><value>Canal</value></data>
+  <data name="Enum.Well" xml:space="preserve"><value>Well</value></data>
+  <data name="Enum.River" xml:space="preserve"><value>River</value></data>
+  <data name="Enum.FarmPond" xml:space="preserve"><value>Farm Pond</value></data>
+  <data name="Enum.Tanker" xml:space="preserve"><value>Tanker</value></data>
+  <data name="Enum.Drip" xml:space="preserve"><value>Drip</value></data>
+  <data name="Enum.Sprinkler" xml:space="preserve"><value>Sprinkler</value></data>
+  <data name="Enum.Flood" xml:space="preserve"><value>Flood</value></data>
+  <data name="Enum.Fertigation" xml:space="preserve"><value>Fertigation</value></data>
+  <data name="Enum.Foliar" xml:space="preserve"><value>Foliar</value></data>
+  <data name="Enum.Chemical" xml:space="preserve"><value>Chemical</value></data>
+  <data name="Enum.Organic" xml:space="preserve"><value>Organic</value></data>
+  <data name="Enum.Compost" xml:space="preserve"><value>Compost</value></data>
+  <data name="Enum.Manure" xml:space="preserve"><value>Manure</value></data>
+  <data name="Enum.Micronutrient" xml:space="preserve"><value>Micronutrient</value></data>
+  <data name="Enum.WaterSoluble" xml:space="preserve"><value>Water Soluble</value></data>
+  <data name="Enum.Owned" xml:space="preserve"><value>Owned</value></data>
+  <data name="Enum.Leased" xml:space="preserve"><value>Leased</value></data>
+  <data name="Enum.Rented" xml:space="preserve"><value>Rented</value></data>
+  <data name="Enum.Agricultural" xml:space="preserve"><value>Agricultural</value></data>
+  <data name="Enum.Private" xml:space="preserve"><value>Private</value></data>
+  <data name="Enum.SupplierCredit" xml:space="preserve"><value>Supplier Credit</value></data>
+  <data name="Enum.Direct" xml:space="preserve"><value>Direct</value></data>
+  <data name="Enum.Trader" xml:space="preserve"><value>Trader</value></data>
+  <data name="Enum.Wholesale" xml:space="preserve"><value>Wholesale</value></data>
+  <data name="Enum.Retail" xml:space="preserve"><value>Retail</value></data>
+  <data name="Enum.MarketCommittee" xml:space="preserve"><value>Market Committee</value></data>
+  <data name="Enum.Cow" xml:space="preserve"><value>Cow</value></data>
+  <data name="Enum.Buffalo" xml:space="preserve"><value>Buffalo</value></data>
+  <data name="Enum.Goat" xml:space="preserve"><value>Goat</value></data>
+  <data name="Enum.Sheep" xml:space="preserve"><value>Sheep</value></data>
+  <data name="Enum.Vaccination" xml:space="preserve"><value>Vaccination</value></data>
+  <data name="Enum.Treatment" xml:space="preserve"><value>Treatment</value></data>
+  <data name="Enum.Visit" xml:space="preserve"><value>Visit</value></data>
+  <data name="Enum.Breeding" xml:space="preserve"><value>Breeding</value></data>
+  <data name="Enum.Feeding" xml:space="preserve"><value>Feeding</value></data>
+  <data name="Enum.Bug" xml:space="preserve"><value>Bug</value></data>
+  <data name="Enum.FeatureRequest" xml:space="preserve"><value>Feature Request</value></data>
+  <data name="Enum.Feedback" xml:space="preserve"><value>Feedback</value></data>
+  <data name="Enum.Support" xml:space="preserve"><value>Support</value></data>
+  <data name="Enum.Land" xml:space="preserve"><value>Land</value></data>
+  <data name="Enum.SevenTwelve" xml:space="preserve"><value>7/12 extract</value></data>
+  <data name="Enum.Bill" xml:space="preserve"><value>Bill</value></data>
+  <data name="Enum.PurchaseInvoice" xml:space="preserve"><value>Purchase Invoice</value></data>
+  <data name="Enum.SalesInvoice" xml:space="preserve"><value>Sales Invoice</value></data>
+  <data name="Enum.Loan" xml:space="preserve"><value>Loan</value></data>
+  <data name="Enum.SoilReport" xml:space="preserve"><value>Soil Report</value></data>
+  <data name="Enum.WaterReport" xml:space="preserve"><value>Water Report</value></data>
+  <data name="Enum.FarmPhoto" xml:space="preserve"><value>Farm Photo</value></data>
+  <data name="F.Department" xml:space="preserve"><value>Department</value></data>
+  <data name="F.Description" xml:space="preserve"><value>Details</value></data>
+  <data name="F.Eligibility" xml:space="preserve"><value>Eligibility</value></data>
+  <data name="F.DocumentsRequired" xml:space="preserve"><value>Documents required</value></data>
+  <data name="F.District" xml:space="preserve"><value>District</value></data>
+  <data name="F.IsActive" xml:space="preserve"><value>Active</value></data>
+  <data name="F.Breed" xml:space="preserve"><value>Breed</value></data>
+  <data name="F.BirthDate" xml:space="preserve"><value>Birth date</value></data>
+  <data name="F.FatPercent" xml:space="preserve"><value>Fat %</value></data>
+  <data name="F.SoldLitres" xml:space="preserve"><value>Sold litres</value></data>
+  <data name="F.RatePerLitre" xml:space="preserve"><value>Rate per litre</value></data>
+  <data name="F.NextDue" xml:space="preserve"><value>Next due</value></data>
+  <data name="F.PlotId" xml:space="preserve"><value>Plot</value></data>
+  <data name="F.OrganicCarbon" xml:space="preserve"><value>Organic carbon %</value></data>
+  <data name="F.Nitrogen" xml:space="preserve"><value>Nitrogen (N)</value></data>
+  <data name="F.Phosphorus" xml:space="preserve"><value>Phosphorus (P)</value></data>
+  <data name="F.Potassium" xml:space="preserve"><value>Potassium (K)</value></data>
+  <data name="F.Micronutrients" xml:space="preserve"><value>Micronutrients</value></data>
+  <data name="F.Observations" xml:space="preserve"><value>Expert observations</value></data>
+  <data name="F.NextTestDate" xml:space="preserve"><value>Next test due</value></data>
+  <data name="Add a farm first." xml:space="preserve"><value>Add a farm first.</value></data>
+  <data name="Add latitude/longitude to a farm to see its forecast." xml:space="preserve"><value>Add latitude/longitude to a farm to see its forecast.</value></data>
+  <data name="Sms.Info" xml:space="preserve"><value>This opens your phone’s own SMS app with the message filled in; you press send. KrushiMitra cannot know whether a message was delivered, so statuses below only say what you reported.</value></data>
+  <data name="Sms.Today" xml:space="preserve"><value>Today:</value></data>
+  <data name="Ask an expert" xml:space="preserve"><value>Ask an expert</value></data>
+  <data name="Push.Heading" xml:space="preserve"><value>Phone notifications</value></data>
+  <data name="Push.Intro" xml:space="preserve"><value>Get reminders even when the phone is locked: spraying, today’s spending, instalments, weather and government schemes. Amounts can be visible on the lock screen.</value></data>
+  <data name="Push.TurnOn" xml:space="preserve"><value>Turn on notifications</value></data>
+  <data name="Push.TurnOff" xml:space="preserve"><value>Turn off on this device</value></data>
+  <data name="Push.Test" xml:space="preserve"><value>Send a test</value></data>
+  <data name="Push.IsOn" xml:space="preserve"><value>Notifications are on for this device.</value></data>
+  <data name="Push.Unsupported" xml:space="preserve"><value>This browser cannot receive notifications. Use Chrome over an https address; on iPhone first add the app to the Home Screen.</value></data>
+  <data name="Push.Blocked" xml:space="preserve"><value>Notifications are blocked. Allow them in the browser’s site settings.</value></data>
+  <data name="Push.EnableFailed" xml:space="preserve"><value>Could not turn on notifications on this device.</value></data>
+  <data name="Push.Which" xml:space="preserve"><value>Which notifications do you want?</value></data>
+  <data name="Push.Group.spray" xml:space="preserve"><value>Spraying</value></data>
+  <data name="Push.Group.expense" xml:space="preserve"><value>Daily spending</value></data>
+  <data name="Push.Group.due" xml:space="preserve"><value>Instalments, dues and stock</value></data>
+  <data name="Push.Group.weather" xml:space="preserve"><value>Weather</value></data>
+  <data name="Push.Group.scheme" xml:space="preserve"><value>Government schemes</value></data>
+  <data name="Push.Group.price" xml:space="preserve"><value>Market price</value></data>
+  <data name="Push.TestBody" xml:space="preserve"><value>This is a test notification.</value></data>
+  <data name="Push.TestSent" xml:space="preserve"><value>Sent. It should appear in a few seconds.</value></data>
+  <data name="Push.TestFailed" xml:space="preserve"><value>Could not send. Check the internet connection and turn notifications on again.</value></data>
+  <data name="Push.Many" xml:space="preserve"><value>You have {0} new reminders.</value></data>
+  <data name="Push.SprayTomorrow" xml:space="preserve"><value>Spraying due tomorrow</value></data>
+  <data name="Push.SprayToday" xml:space="preserve"><value>Spraying due today</value></data>
+  <data name="Push.SprayBody" xml:space="preserve"><value>{0}: spray date {1}</value></data>
+  <data name="Push.DayTitle" xml:space="preserve"><value>Today’s spending</value></data>
+  <data name="Push.DayBody" xml:space="preserve"><value>You spent ₹{0} today.</value></data>
+  <data name="Push.LowStock" xml:space="preserve"><value>Low stock</value></data>
+  <data name="Push.LowStockBody" xml:space="preserve"><value>{0}: {1} left (minimum {2})</value></data>
+  <data name="Push.EmiSoon" xml:space="preserve"><value>Loan instalment due soon</value></data>
+  <data name="Push.EmiOverdue" xml:space="preserve"><value>Loan instalment overdue</value></data>
+  <data name="Push.EmiBody" xml:space="preserve"><value>{0}: ₹{1}, due {2}</value></data>
+  <data name="Push.Insurance" xml:space="preserve"><value>Insurance expiring</value></data>
+  <data name="Push.InsuranceBody" xml:space="preserve"><value>Policy {0} ends {1}</value></data>
+  <data name="Push.Vet" xml:space="preserve"><value>Animal vaccination / treatment due</value></data>
+  <data name="Push.Lab" xml:space="preserve"><value>Soil / water test due</value></data>
+  <data name="Push.DueOn" xml:space="preserve"><value>Date: {0}</value></data>
+  <data name="Push.Unpaid" xml:space="preserve"><value>Payment pending for over 30 days</value></data>
+  <data name="Push.UnpaidBody" xml:space="preserve"><value>₹{0} pending since {1}</value></data>
+  <data name="Push.SchemeNew" xml:space="preserve"><value>New government scheme</value></data>
+  <data name="Push.SchemeDeadline" xml:space="preserve"><value>Scheme deadline is near</value></data>
+  <data name="Push.Price" xml:space="preserve"><value>Target price reached</value></data>
+  <data name="quintal" xml:space="preserve"><value>quintal</value></data>
+  <data name="Chat.Title" xml:space="preserve"><value>KrushiMitra AI</value></data>
+  <data name="Chat.Sub" xml:space="preserve"><value>Your farming helper</value></data>
+  <data name="Chat.Hello" xml:space="preserve"><value>Hello! Ask me about farming or your own records. Always follow the product label and an expert for any chemical.</value></data>
+  <data name="Chat.Q1" xml:space="preserve"><value>What is my total expense this month?</value></data>
+  <data name="Chat.Q2" xml:space="preserve"><value>Which crop is most profitable?</value></data>
+  <data name="Chat.Q3" xml:space="preserve"><value>How should I care for pomegranate now?</value></data>
+  <data name="Chat.Thinking" xml:space="preserve"><value>Thinking…</value></data>
+  <data name="Chat.Failed" xml:space="preserve"><value>The AI could not answer just now. Please try again shortly.</value></data>
+  <data name="Chat.NotConfigured" xml:space="preserve"><value>AI is not set up yet. I can answer only questions about your own records.</value></data>
+  <data name="Chat.Limit" xml:space="preserve"><value>This month’s AI limit for your plan is used up.</value></data>
+  <data name="Chat.Empty" xml:space="preserve"><value>Please type a question.</value></data>
+  <data name="Acc.Vet" xml:space="preserve"><value>Veterinary doctor</value></data>
+  <data name="Nav.Vets" xml:space="preserve"><value>Veterinary doctors</value></data>
+  <data name="Adm.Verify" xml:space="preserve"><value>Verification</value></data>
+  <data name="Vet.Profile" xml:space="preserve"><value>My doctor profile</value></data>
+  <data name="Vet.Verified" xml:space="preserve"><value>Verified</value></data>
+  <data name="Vet.Waiting" xml:space="preserve"><value>Waiting</value></data>
+  <data name="Vet.Approve" xml:space="preserve"><value>Approve</value></data>
+  <data name="Vet.Revoke" xml:space="preserve"><value>Withdraw approval</value></data>
+  <data name="Vet.Fee" xml:space="preserve"><value>Visit fee</value></data>
+  <data name="Vet.HomeVisit" xml:space="preserve"><value>Home visit available</value></data>
+  <data name="Vet.RegNo" xml:space="preserve"><value>Registration number</value></data>
+  <data name="Vet.Call" xml:space="preserve"><value>Call</value></data>
+  <data name="Vet.MyPlace" xml:space="preserve"><value>My village</value></data>
+  <data name="Vet.InTaluka" xml:space="preserve"><value>Whole taluka</value></data>
+  <data name="Vet.InVillage" xml:space="preserve"><value>Only my village</value></data>
+  <data name="Vet.None" xml:space="preserve"><value>No approved doctor is registered in your area yet.</value></data>
+  <data name="Vet.NeedPlace" xml:space="preserve"><value>Enter your taluka and district to see doctors near you.</value></data>
+  <data name="Vet.Note" xml:space="preserve"><value>Doctors enter their own details; an admin approves them before they are shown. Confirm the fee and visit time on the phone.</value></data>
+  <data name="Vet.Nearby" xml:space="preserve"><value>Veterinary doctors near you</value></data>
+  <data name="Vet.All" xml:space="preserve"><value>See all doctors</value></data>
+  <data name="Vet.HomeSub" xml:space="preserve"><value>Your profile and udhari vahi</value></data>
+  <data name="Vet.FillProfile" xml:space="preserve"><value>Fill your profile so farmers can find you.</value></data>
+  <data name="Vet.NotListed" xml:space="preserve"><value>Your number is hidden. Tick the consent box in your profile to be shown to farmers.</value></data>
+  <data name="Vet.Pending" xml:space="preserve"><value>Waiting for admin approval. Farmers will see you after that.</value></data>
+  <data name="Vet.Live" xml:space="preserve"><value>Farmers can now see you in</value></data>
+  <data name="Vet.Customers" xml:space="preserve"><value>Customers</value></data>
+  <data name="Vet.Qualification" xml:space="preserve"><value>Qualification</value></data>
+  <data name="Vet.Clinic" xml:space="preserve"><value>Clinic name</value></data>
+  <data name="Vet.Address" xml:space="preserve"><value>Address</value></data>
+  <data name="Vet.Timings" xml:space="preserve"><value>Timings</value></data>
+  <data name="Vet.Services" xml:space="preserve"><value>Services</value></data>
+  <data name="Vet.ProfileNote" xml:space="preserve"><value>Changing your name, phone, qualification or registration number sends the profile for approval again.</value></data>
+  <data name="Vet.Consent" xml:space="preserve"><value>I agree to show my name and phone number to farmers in my taluka.</value></data>
+  <data name="Vw.NewBill" xml:space="preserve"><value>New treatment bill</value></data>
+  <data name="Vw.Bills" xml:space="preserve"><value>Treatments and bills</value></data>
+  <data name="Vw.Bill" xml:space="preserve"><value>Bill</value></data>
+  <data name="Vw.Farmer" xml:space="preserve"><value>Farmer</value></data>
+  <data name="Vw.Illness" xml:space="preserve"><value>Animal and illness</value></data>
+  <data name="Vw.Disease" xml:space="preserve"><value>Disease</value></data>
+  <data name="Vw.Treatment" xml:space="preserve"><value>Treatment given</value></data>
+  <data name="Vw.MedicinesUsed" xml:space="preserve"><value>Medicines used</value></data>
+  <data name="Vw.Medicine" xml:space="preserve"><value>Medicine</value></data>
+  <data name="Vw.Choose" xml:space="preserve"><value>Choose</value></data>
+  <data name="Vw.Qty" xml:space="preserve"><value>Quantity</value></data>
+  <data name="Vw.Rate" xml:space="preserve"><value>Rate</value></data>
+  <data name="Vw.Amount" xml:space="preserve"><value>Amount</value></data>
+  <data name="Vw.AddMedicine" xml:space="preserve"><value>Add another medicine</value></data>
+  <data name="Vw.NewMedicine" xml:space="preserve"><value>New medicine name</value></data>
+  <data name="Vw.Money" xml:space="preserve"><value>Charges</value></data>
+  <data name="Vw.PaidNow" xml:space="preserve"><value>Paid now</value></data>
+  <data name="Vw.Total" xml:space="preserve"><value>Total</value></data>
+  <data name="Vw.Balance" xml:space="preserve"><value>Balance</value></data>
+  <data name="Vw.PaidFull" xml:space="preserve"><value>Paid</value></data>
+  <data name="Vw.ToKhata" xml:space="preserve"><value>Add the balance to udhari vahi</value></data>
+  <data name="Vw.Search" xml:space="preserve"><value>Farmer, disease, village</value></data>
+  <data name="Vw.Print" xml:space="preserve"><value>Print bill</value></data>
+  <data name="Vw.DeleteBill" xml:space="preserve"><value>Delete bill</value></data>
+  <data name="Vw.PaidTooMuch" xml:space="preserve"><value>Paid amount is more than the total.</value></data>
+  <data name="Vw.Purchases" xml:space="preserve"><value>Medicine purchases</value></data>
+  <data name="Vw.Supplier" xml:space="preserve"><value>Bought from</value></data>
+  <data name="Vw.OrNew" xml:space="preserve"><value>or a new medicine</value></data>
+  <data name="Vw.FormLabel" xml:space="preserve"><value>Type</value></data>
+  <data name="Vw.BuyRate" xml:space="preserve"><value>Purchase rate</value></data>
+  <data name="Vw.SellRate" xml:space="preserve"><value>Selling rate</value></data>
+  <data name="Vw.PurchaseNote" xml:space="preserve"><value>Any unpaid amount is added to udhari vahi as money you owe the supplier.</value></data>
+  <data name="Vw.CheckPurchase" xml:space="preserve"><value>Choose a medicine, enter the supplier and quantity; paid cannot exceed the total.</value></data>
+  <data name="Vw.Stocks" xml:space="preserve"><value>Medicine stock</value></data>
+  <data name="Vw.Stock" xml:space="preserve"><value>Stock</value></data>
+  <data name="Vw.Form.Tablet" xml:space="preserve"><value>Tablet</value></data>
+  <data name="Vw.Form.Bolus" xml:space="preserve"><value>Bolus</value></data>
+  <data name="Vw.Form.Injection" xml:space="preserve"><value>Injection</value></data>
+  <data name="Vw.Form.Liquid" xml:space="preserve"><value>Liquid</value></data>
+  <data name="Vw.Form.Powder" xml:space="preserve"><value>Powder</value></data>
+  <data name="Vw.Form.Ointment" xml:space="preserve"><value>Ointment</value></data>
+  <data name="Vw.Form.Vaccine" xml:space="preserve"><value>Vaccine</value></data>
+  <data name="Vw.Form.Other" xml:space="preserve"><value>Other</value></data>
+  <data name="Vw.Request" xml:space="preserve"><value>Request a visit</value></data>
+  <data name="Vw.Requests" xml:space="preserve"><value>Visit requests</value></data>
+  <data name="Vw.MyRequests" xml:space="preserve"><value>My requests</value></data>
+  <data name="Vw.When" xml:space="preserve"><value>Which day</value></data>
+  <data name="Vw.Problem" xml:space="preserve"><value>What is the problem</value></data>
+  <data name="Vw.Urgent" xml:space="preserve"><value>In an emergency, phone the doctor directly. A request may be seen late.</value></data>
+  <data name="Vw.Send" xml:space="preserve"><value>Send request</value></data>
+  <data name="Vw.Sent" xml:space="preserve"><value>The request is in the doctor's app. You can also send it as an SMS from your phone.</value></data>
+  <data name="Vw.SendSms" xml:space="preserve"><value>Send SMS</value></data>
+  <data name="Vw.CancelRequest" xml:space="preserve"><value>Cancel request</value></data>
+  <data name="Vw.Accept" xml:space="preserve"><value>Accept</value></data>
+  <data name="Vw.Reject" xml:space="preserve"><value>Refuse</value></data>
+  <data name="Vw.ReplyHint" xml:space="preserve"><value>Time of arrival or note</value></data>
+  <data name="Vw.NewRequest" xml:space="preserve"><value>New visit request</value></data>
+  <data name="Vw.Accepted" xml:space="preserve"><value>The doctor accepted your request</value></data>
+  <data name="Vw.Rejected" xml:space="preserve"><value>The doctor cannot come</value></data>
+  <data name="Vw.Cancelled" xml:space="preserve"><value>A visit request was cancelled</value></data>
+  <data name="Vw.TooMany" xml:space="preserve"><value>You already have open requests with this doctor.</value></data>
+  <data name="Vw.Status.Requested" xml:space="preserve"><value>Waiting</value></data>
+  <data name="Vw.Status.Accepted" xml:space="preserve"><value>Accepted</value></data>
+  <data name="Vw.Status.Rejected" xml:space="preserve"><value>Refused</value></data>
+  <data name="Vw.Status.Done" xml:space="preserve"><value>Done</value></data>
+  <data name="Vw.Status.Cancelled" xml:space="preserve"><value>Cancelled</value></data>
+  <data name="Vw.Today" xml:space="preserve"><value>Today</value></data>
+  <data name="Vw.Month" xml:space="preserve"><value>This month</value></data>
+  <data name="Vw.Treated" xml:space="preserve"><value>Animals treated</value></data>
+  <data name="Vw.Collected" xml:space="preserve"><value>Money received</value></data>
+  <data name="Vw.D1" xml:space="preserve"><value>Foot and mouth disease</value></data>
+  <data name="Vw.D2" xml:space="preserve"><value>Haemorrhagic septicaemia</value></data>
+  <data name="Vw.D3" xml:space="preserve"><value>Black quarter</value></data>
+  <data name="Vw.D4" xml:space="preserve"><value>Mastitis</value></data>
+  <data name="Vw.D5" xml:space="preserve"><value>Bloat</value></data>
+  <data name="Vw.D6" xml:space="preserve"><value>Fever</value></data>
+  <data name="Vw.D7" xml:space="preserve"><value>Worm infestation</value></data>
+  <data name="Vw.D8" xml:space="preserve"><value>Ticks</value></data>
+  <data name="Vw.D9" xml:space="preserve"><value>Milk fever</value></data>
+  <data name="Vw.D10" xml:space="preserve"><value>Diarrhoea</value></data>
+  <data name="Vw.D11" xml:space="preserve"><value>Wound</value></data>
+  <data name="Vw.D12" xml:space="preserve"><value>Lumpy skin disease</value></data>
+  <data name="Vw.D13" xml:space="preserve"><value>Pregnancy check</value></data>
+  <data name="Vw.D14" xml:space="preserve"><value>Vaccination</value></data>
+  <data name="Vw.FindMedicine" xml:space="preserve"><value>Type to search a medicine</value></data>
+  <data name="Vw.NotFound" xml:space="preserve"><value>Not found. Add it as a new medicine.</value></data>
+  <data name="Push.VisitTomorrow" xml:space="preserve"><value>Doctor visit tomorrow</value></data>
+  <data name="Push.VisitTomorrowVet" xml:space="preserve"><value>You have a visit tomorrow</value></data>
+  <data name="Push.VisitPending" xml:space="preserve"><value>Not yet accepted</value></data>
+  <data name="Push.VetDayTitle" xml:space="preserve"><value>Today's total billing</value></data>
+  <data name="Push.VetDayBody" xml:space="preserve"><value>Treatments {0} · Billed ₹{1} · Received ₹{2} · Balance ₹{3}</value></data>
+  <data name="Vc.FollowUps" xml:space="preserve"><value>Next check-ups</value></data>
+  <data name="Vc.FollowNote" xml:space="preserve"><value>Set the next date while making a bill. You are reminded; so is the farmer, if they have asked you for a visit from the app.</value></data>
+  <data name="Vc.Overdue" xml:space="preserve"><value>Overdue</value></data>
+  <data name="Vc.Next" xml:space="preserve"><value>Next check-up / vaccination</value></data>
+  <data name="Vc.Purpose" xml:space="preserve"><value>For what</value></data>
+  <data name="Vc.PurposeHint" xml:space="preserve"><value>e.g. second dose, check the wound</value></data>
+  <data name="Vc.FollowToday" xml:space="preserve"><value>Check-up is today</value></data>
+  <data name="Vc.FollowTomorrow" xml:space="preserve"><value>Check-up is tomorrow</value></data>
+  <data name="Vc.Ai" xml:space="preserve"><value>Insemination records</value></data>
+  <data name="Vc.AiDate" xml:space="preserve"><value>Insemination date</value></data>
+  <data name="Vc.AiNote" xml:space="preserve"><value>The pregnancy check (after 90 days) and calving dates are estimates worked out from the insemination date.</value></data>
+  <data name="Vc.Semen" xml:space="preserve"><value>Bull / semen number</value></data>
+  <data name="Vc.CheckDate" xml:space="preserve"><value>Pregnancy check</value></data>
+  <data name="Vc.Calving" xml:space="preserve"><value>Expected calving</value></data>
+  <data name="Vc.CheckDue" xml:space="preserve"><value>Pregnancy check is due</value></data>
+  <data name="Vc.CalvingDue" xml:space="preserve"><value>Calving is near</value></data>
+  <data name="Vc.CheckAi" xml:space="preserve"><value>Enter the farmer name and a date within the last year.</value></data>
+  <data name="Vc.R.Waiting" xml:space="preserve"><value>Waiting for check</value></data>
+  <data name="Vc.R.Pregnant" xml:space="preserve"><value>Pregnant</value></data>
+  <data name="Vc.R.NotPregnant" xml:space="preserve"><value>Not pregnant</value></data>
+  <data name="Vc.R.Calved" xml:space="preserve"><value>Calved</value></data>
+  <data name="Vc.History" xml:space="preserve"><value>Animal history</value></data>
+  <data name="Vc.HistoryHint" xml:space="preserve"><value>Farmer name, phone or ear tag</value></data>
+  <data name="Vc.Dues" xml:space="preserve"><value>Money to collect</value></data>
+  <data name="Vc.Days" xml:space="preserve"><value>Unpaid for {0} days</value></data>
+  <data name="Vc.Received" xml:space="preserve"><value>Enter money received</value></data>
+  <data name="Vc.DueMessage" xml:space="preserve"><value>Hello {0}, ₹{1} is pending for veterinary treatment. Please pay when convenient.</value></data>
+  <data name="Vc.Report" xml:space="preserve"><value>Monthly report</value></data>
+  <data name="Vc.Show" xml:space="preserve"><value>Show</value></data>
+  <data name="Vc.Net" xml:space="preserve"><value>Billing minus purchases</value></data>
+  <data name="Vc.NetNote" xml:space="preserve"><value>This is not exact profit: medicine bought this month may be used later, and travel and other costs are not included.</value></data>
+  <data name="Vc.TopDiseases" xml:space="preserve"><value>Most common diseases</value></data>
+  <data name="Vc.TopMedicines" xml:space="preserve"><value>Most used medicines</value></data>
+  <data name="Vc.Expiry" xml:space="preserve"><value>Expiry date</value></data>
+  <data name="Vc.ExpirySoon" xml:space="preserve"><value>Medicine is near expiry</value></data>
+  <data name="Vc.Cleared" xml:space="preserve"><value>Removed from stock</value></data>
+  <data name="Vc.MinStock" xml:space="preserve"><value>Warn when stock reaches</value></data>
+  <data name="Vc.Speak" xml:space="preserve"><value>Speak</value></data>
+  <data name="Vc.Photo" xml:space="preserve"><value>Photo of the animal (optional)</value></data>
+  <data name="Vc.BadPhoto" xml:space="preserve"><value>Choose a JPG, PNG or WebP photo up to 4 MB.</value></data>
+  <data name="Vc.DraftFound" xml:space="preserve"><value>An unsaved bill is on this phone.</value></data>
+  <data name="Vc.DraftLoad" xml:space="preserve"><value>Bring it back</value></data>
+  <data name="Vc.Offline" xml:space="preserve"><value>No internet. What you typed is kept on this phone; press Save again when the internet is back.</value></data>
+  <data name="Vd.Title" xml:space="preserve"><value>Doctor accounts</value></data>
+  <data name="Vd.Paid" xml:space="preserve"><value>Paid</value></data>
+  <data name="Vd.PaidThen" xml:space="preserve"><value>Paid with the bill</value></data>
+  <data name="Vd.Registered" xml:space="preserve"><value>Doctors in the app</value></data>
+  <data name="Vd.Other" xml:space="preserve"><value>Other doctors (you write it)</value></data>
+  <data name="Vd.NoneYet" xml:space="preserve"><value>No bill from a doctor yet.</value></data>
+  <data name="Vd.NoPhone" xml:space="preserve"><value>Bills are matched by your mobile number. Your account has no number, or another account uses the same one.</value></data>
+  <data name="Vd.AddNote" xml:space="preserve"><value>Is your doctor not in the app? Add them and keep the account yourself.</value></data>
+  <data name="Vd.AddDoctor" xml:space="preserve"><value>Add doctor</value></data>
+  <data name="Vd.Services" xml:space="preserve"><value>Service history</value></data>
+  <data name="Vd.Later" xml:space="preserve"><value>Later entries</value></data>
+  <data name="Vd.ReadOnly" xml:space="preserve"><value>This is from the doctor's records. If something is wrong, tell the doctor.</value></data>
+  <data name="Vd.BillAmount" xml:space="preserve"><value>Bill amount</value></data>
+  <data name="Vd.For" xml:space="preserve"><value>For what</value></data>
+  <data name="Vd.Edit" xml:space="preserve"><value>Correct or delete an entry in udhari vahi</value></data>
+  <data name="Vd.NewBill" xml:space="preserve"><value>New bill from your doctor</value></data>
+  <data name="Khata.KindDoctor" xml:space="preserve"><value>Doctor</value></data>
+  <data name="Sub.Locked" xml:space="preserve"><value>A subscription is needed to use the app. Choose a plan below. Your records are safe.</value></data>
+  <data name="Sub.Trial" xml:space="preserve"><value>Free trial: everything is open until {0}.</value></data>
+  <data name="Sub.Grant" xml:space="preserve"><value>Activate (paid offline)</value></data>
+  <data name="Veterinary doctor" xml:space="preserve"><value>Veterinary doctor</value></data>
+  <data name="Th.Title" xml:space="preserve"><value>My theme</value></data>
+  <data name="Th.Note" xml:space="preserve"><value>This changes the app only for you, on every phone or computer you sign in to.</value></data>
+  <data name="Th.Ready" xml:space="preserve"><value>Ready themes</value></data>
+  <data name="Th.Colours" xml:space="preserve"><value>Your own colours</value></data>
+  <data name="Th.Primary" xml:space="preserve"><value>Buttons and links</value></data>
+  <data name="Th.Side1" xml:space="preserve"><value>Menu, top colour</value></data>
+  <data name="Th.Side2" xml:space="preserve"><value>Menu, bottom colour</value></data>
+  <data name="Th.Background" xml:space="preserve"><value>Page background</value></data>
+  <data name="Th.Card" xml:space="preserve"><value>Box background</value></data>
+  <data name="Th.Text" xml:space="preserve"><value>Writing</value></data>
+  <data name="Th.LowContrast" xml:space="preserve"><value>The writing may be hard to read with these colours.</value></data>
+  <data name="Th.Shape" xml:space="preserve"><value>Writing and layout</value></data>
+  <data name="Th.Font" xml:space="preserve"><value>Font</value></data>
+  <data name="Th.Size" xml:space="preserve"><value>Size</value></data>
+  <data name="Th.Radius" xml:space="preserve"><value>Rounded corners</value></data>
+  <data name="Th.Density" xml:space="preserve"><value>Spacing</value></data>
+  <data name="Th.Menu" xml:space="preserve"><value>Menu side</value></data>
+  <data name="Th.Left" xml:space="preserve"><value>Left</value></data>
+  <data name="Th.Right" xml:space="preserve"><value>Right</value></data>
+  <data name="Th.MotionOff" xml:space="preserve"><value>Turn off animations</value></data>
+  <data name="Th.Reset" xml:space="preserve"><value>Back to the original theme</value></data>
+  <data name="Th.P.Green" xml:space="preserve"><value>Green</value></data>
+  <data name="Th.P.Blue" xml:space="preserve"><value>Blue</value></data>
+  <data name="Th.P.Saffron" xml:space="preserve"><value>Saffron</value></data>
+  <data name="Th.P.Purple" xml:space="preserve"><value>Purple</value></data>
+  <data name="Th.P.Pink" xml:space="preserve"><value>Pink</value></data>
+  <data name="Th.P.Soil" xml:space="preserve"><value>Soil</value></data>
+  <data name="Th.P.Night" xml:space="preserve"><value>Night</value></data>
+  <data name="Th.P.Black" xml:space="preserve"><value>Black</value></data>
+  <data name="Th.F.default" xml:space="preserve"><value>Standard</value></data>
+  <data name="Th.F.system" xml:space="preserve"><value>Device font</value></data>
+  <data name="Th.F.serif" xml:space="preserve"><value>Book style</value></data>
+  <data name="Th.F.rounded" xml:space="preserve"><value>Rounded</value></data>
+  <data name="Th.D.compact" xml:space="preserve"><value>Tight</value></data>
+  <data name="Th.D.normal" xml:space="preserve"><value>Normal</value></data>
+  <data name="Th.D.spacious" xml:space="preserve"><value>Roomy</value></data>
+  <data name="Auth.Welcome" xml:space="preserve"><value>Welcome back</value></data>
+  <data name="Auth.WelcomeSub" xml:space="preserve"><value>Sign in to your account</value></data>
+  <data name="Auth.NewHere" xml:space="preserve"><value>New here?</value></data>
+  <data name="Auth.ShowPassword" xml:space="preserve"><value>Show password</value></data>
+  <data name="Auth.HeroTitle" xml:space="preserve"><value>Your whole farm's accounts in one place</value></data>
+  <data name="Auth.Hero1" xml:space="preserve"><value>Crops, spraying and expenses</value></data>
+  <data name="Auth.Hero2" xml:space="preserve"><value>Udhari vahi and money matters</value></data>
+  <data name="Auth.Hero3" xml:space="preserve"><value>Veterinary doctors and their bills</value></data>
+  <data name="Auth.Hero4" xml:space="preserve"><value>Reminders on your phone</value></data>
+  <data name="Ch.Other" xml:space="preserve"><value>Other</value></data>
+  <data name="Ch.Table" xml:space="preserve"><value>Show figures</value></data>
+  <data name="Ch.PaidDue" xml:space="preserve"><value>Paid and still to pay</value></data>
+  <data name="Ch.Paid" xml:space="preserve"><value>Paid</value></data>
+  <data name="Ch.Due" xml:space="preserve"><value>Pending</value></data>
+  <data name="Ch.Collection" xml:space="preserve"><value>Bill money: received and due</value></data>
+  <data name="Ch.Diseases" xml:space="preserve"><value>Illnesses treated (6 months)</value></data>
+  <data name="Ch.Trend" xml:space="preserve"><value>Last 6 months</value></data>
+  <data name="Ch.CropExpense" xml:space="preserve"><value>Expense by crop</value></data>
+  <data name="Ch.CropIncome" xml:space="preserve"><value>Income by crop</value></data>
+  <data name="Ch.ByDoctor" xml:space="preserve"><value>Bills by doctor</value></data>
+  <data name="Ch.UsersByType" xml:space="preserve"><value>Accounts by type</value></data>
+  <data name="Ch.Joined" xml:space="preserve"><value>New accounts, last 6 months</value></data>
+  <data name="Th.Secondary" xml:space="preserve"><value>Highlight colour</value></data>
+  <data name="Th.Accent" xml:space="preserve"><value>Accent colour</value></data>
+  <data name="Th.P.Emerald" xml:space="preserve"><value>Emerald</value></data>
+  <data name="Th.P.Midnight" xml:space="preserve"><value>Midnight</value></data>
+  <data name="Th.P.Earth" xml:space="preserve"><value>Organic Earth</value></data>
+  <data name="Th.P.Mint" xml:space="preserve"><value>Mint Minimal</value></data>
+  <data name="Th.P.Royal" xml:space="preserve"><value>Royal Green</value></data>
+  <data name="Ui.Skip" xml:space="preserve"><value>Skip to content</value></data>
+  <data name="Ui.Menu" xml:space="preserve"><value>Menu</value></data>
+  <data name="Ui.More" xml:space="preserve"><value>More</value></data>
+  <data name="Ui.Close" xml:space="preserve"><value>Close</value></data>
+  <data name="name@example.com" xml:space="preserve"><value>name@example.com</value></data>
+  <data name="Audit log" xml:space="preserve"><value>Audit log</value></data>
+  <data name="Entity" xml:space="preserve"><value>Entity</value></data>
+  <data name="Action" xml:space="preserve"><value>Action</value></data>
+  <data name="User" xml:space="preserve"><value>User</value></data>
+  <data name="Coupons" xml:space="preserve"><value>Coupons</value></data>
+  <data name="CODE" xml:space="preserve"><value>CODE</value></data>
+  <data name="% off" xml:space="preserve"><value>% off</value></data>
+  <data name="Max uses" xml:space="preserve"><value>Max uses</value></data>
+  <data name="Valid days" xml:space="preserve"><value>Valid days</value></data>
+  <data name="Create" xml:space="preserve"><value>Create</value></data>
+  <data name="Used" xml:space="preserve"><value>Used</value></data>
+  <data name="Active" xml:space="preserve"><value>Active</value></data>
+  <data name="Disabled" xml:space="preserve"><value>Disabled</value></data>
+  <data name="Moderation" xml:space="preserve"><value>Moderation</value></data>
+  <data name="Reported / hidden posts" xml:space="preserve"><value>Reported / hidden posts</value></data>
+  <data name="Nothing to review" xml:space="preserve"><value>Nothing to review</value></data>
+  <data name="Restore" xml:space="preserve"><value>Restore</value></data>
+  <data name="Hide" xml:space="preserve"><value>Hide</value></data>
+  <data name="Delete" xml:space="preserve"><value>Delete</value></data>
+  <data name="Order disputes" xml:space="preserve"><value>Order disputes</value></data>
+  <data name="No disputes" xml:space="preserve"><value>No disputes</value></data>
+  <data name="Active produce listings" xml:space="preserve"><value>Active produce listings</value></data>
+  <data name="Close" xml:space="preserve"><value>Close</value></data>
+  <data name="← Roles" xml:space="preserve"><value>← Roles</value></data>
+  <data name="Changes apply after the affected users sign in again (their sessions are invalidated on save)." xml:space="preserve"><value>Changes apply after the affected users sign in again (their sessions are invalidated on save).</value></data>
+  <data name="Module" xml:space="preserve"><value>Module</value></data>
+  <data name="Subscription plans" xml:space="preserve"><value>Subscription plans</value></data>
+  <data name="AI:" xml:space="preserve"><value>AI:</value></data>
+  <data name="Plan editing, limits enforcement and Razorpay checkout are not built yet." xml:space="preserve"><value>Plan editing, limits enforcement and Razorpay checkout are not built yet.</value></data>
+  <data name="Roles" xml:space="preserve"><value>Roles</value></data>
+  <data name="Role" xml:space="preserve"><value>Role</value></data>
+  <data name="EN / MR / HI" xml:space="preserve"><value>EN / MR / HI</value></data>
+  <data name="system" xml:space="preserve"><value>system</value></data>
+  <data name="Permissions" xml:space="preserve"><value>Permissions</value></data>
+  <data name="New custom role name" xml:space="preserve"><value>New custom role name</value></data>
+  <data name="AI &amp; integrations" xml:space="preserve"><value>AI &amp; integrations</value></data>
+  <data name="Read-only status. Keys are supplied through environment variables / secret storage and are never shown or stored in the database." xml:space="preserve"><value>Read-only status. Keys are supplied through environment variables / secret storage and are never shown or stored in the database.</value></data>
+  <data name="Support tickets" xml:space="preserve"><value>Support tickets</value></data>
+  <data name="No tickets" xml:space="preserve"><value>No tickets</value></data>
+  <data name="Reply" xml:space="preserve"><value>Reply</value></data>
+  <data name="Users" xml:space="preserve"><value>Users</value></data>
+  <data name="Locked" xml:space="preserve"><value>Locked</value></data>
+  <data name="Unlock" xml:space="preserve"><value>Unlock</value></data>
+  <data name="Lock" xml:space="preserve"><value>Lock</value></data>
+  <data name="Shops" xml:space="preserve"><value>Shops</value></data>
+  <data name="Shop" xml:space="preserve"><value>Shop</value></data>
+  <data name="Licence" xml:space="preserve"><value>Licence</value></data>
+  <data name="District" xml:space="preserve"><value>District</value></data>
+  <data name="Revoke" xml:space="preserve"><value>Revoke</value></data>
+  <data name="Approve" xml:space="preserve"><value>Approve</value></data>
+  <data name="Experts" xml:space="preserve"><value>Experts</value></data>
+  <data name="Expert" xml:space="preserve"><value>Expert</value></data>
+  <data name="Qualification" xml:space="preserve"><value>Qualification</value></data>
+  <data name="Image analysis needs an AI provider with vision support, which is not configured on this server. You can still ask an expert." xml:space="preserve"><value>Image analysis needs an AI provider with vision support, which is not configured on this server. You can still ask an expert.</value></data>
+  <data name="Monthly AI limit reached." xml:space="preserve"><value>Monthly AI limit reached.</value></data>
+  <data name="Upgrade" xml:space="preserve"><value>Upgrade</value></data>
+  <data name="Monthly AI limit reached for your plan. Questions about your own records still work." xml:space="preserve"><value>Monthly AI limit reached for your plan. Questions about your own records still work.</value></data>
+  <data name="AI is not configured on this server, so only questions about your records can be answered (e.g. &quot;last month expense on pomegranate&quot;, &quot;most profitable crop&quot;)." xml:space="preserve"><value>AI is not configured on this server, so only questions about your records can be answered (e.g. &quot;last month expense on pomegranate&quot;, &quot;most profitable crop&quot;).</value></data>
+  <data name="Please type a question." xml:space="preserve"><value>Please type a question.</value></data>
+  <data name="Source:" xml:space="preserve"><value>Source:</value></data>
+  <data name="Could not understand. Try e.g. &quot;2 एकर डाळिंबाला 2500 रुपयांची फवारणी&quot;." xml:space="preserve"><value>Could not understand. Try e.g. &quot;2 एकर डाळिंबाला 2500 रुपयांची फवारणी&quot;.</value></data>
+  <data name="Detected area:" xml:space="preserve"><value>Detected area:</value></data>
+  <data name="PDF" xml:space="preserve"><value>PDF</value></data>
+  <data name="Equipment" xml:space="preserve"><value>Equipment</value></data>
+  <data name="Type" xml:space="preserve"><value>Type</value></data>
+  <data name="Service area" xml:space="preserve"><value>Service area</value></data>
+  <data name="₹ / hour" xml:space="preserve"><value>₹ / hour</value></data>
+  <data name="₹ / day" xml:space="preserve"><value>₹ / day</value></data>
+  <data name="Regulated service" xml:space="preserve"><value>Regulated service</value></data>
+  <data name="Start" xml:space="preserve"><value>Start</value></data>
+  <data name="End" xml:space="preserve"><value>End</value></data>
+  <data name="Work location / address" xml:space="preserve"><value>Work location / address</value></data>
+  <data name="My bookings" xml:space="preserve"><value>My bookings</value></data>
+  <data name="When" xml:space="preserve"><value>When</value></data>
+  <data name="Cancel" xml:space="preserve"><value>Cancel</value></data>
+  <data name="My equipment" xml:space="preserve"><value>My equipment</value></data>
+  <data name="All types" xml:space="preserve"><value>All types</value></data>
+  <data name="Regulated service (e.g. agricultural drone): provider and operator must hold the permissions required by law. Confirm before booking." xml:space="preserve"><value>Regulated service (e.g. agricultural drone): provider and operator must hold the permissions required by law. Confirm before booking.</value></data>
+  <data name="Booked:" xml:space="preserve"><value>Booked:</value></data>
+  <data name="Book" xml:space="preserve"><value>Book</value></data>
+  <data name="₹/hr" xml:space="preserve"><value>₹/hr</value></data>
+  <data name="₹/day" xml:space="preserve"><value>₹/day</value></data>
+  <data name="/hr" xml:space="preserve"><value>/hr</value></data>
+  <data name="/day" xml:space="preserve"><value>/day</value></data>
+  <data name="Booking requests" xml:space="preserve"><value>Booking requests</value></data>
+  <data name="Customer" xml:space="preserve"><value>Customer</value></data>
+  <data name="Done" xml:space="preserve"><value>Done</value></data>
+  <data name="Fee ₹" xml:space="preserve"><value>Fee ₹</value></data>
+  <data name="Online payment is not integrated; settle with the expert directly." xml:space="preserve"><value>Online payment is not integrated; settle with the expert directly.</value></data>
+  <data name="Share a summary of my farm finances and crops with this expert (I consent)" xml:space="preserve"><value>Share a summary of my farm finances and crops with this expert (I consent)</value></data>
+  <data name="Consultations" xml:space="preserve"><value>Consultations</value></data>
+  <data name="My profile" xml:space="preserve"><value>My profile</value></data>
+  <data name="Advice from experts is their own professional opinion. AI suggestions in this app are not expert advice." xml:space="preserve"><value>Advice from experts is their own professional opinion. AI suggestions in this app are not expert advice.</value></data>
+  <data name="Name, crop, district" xml:space="preserve"><value>Name, crop, district</value></data>
+  <data name="verified" xml:space="preserve"><value>verified</value></data>
+  <data name="Expert profile" xml:space="preserve"><value>Expert profile</value></data>
+  <data name="Not verified yet. An administrator checks your qualification before you appear in the directory." xml:space="preserve"><value>Not verified yet. An administrator checks your qualification before you appear in the directory.</value></data>
+  <data name="Specialization" xml:space="preserve"><value>Specialization</value></data>
+  <data name="About" xml:space="preserve"><value>About</value></data>
+  <data name="Farm summary shared with consent" xml:space="preserve"><value>Farm summary shared with consent</value></data>
+  <data name="Expenses ₹" xml:space="preserve"><value>Expenses ₹</value></data>
+  <data name="Review" xml:space="preserve"><value>Review</value></data>
+  <data name="Other" xml:space="preserve"><value>Other</value></data>
+  <data name="kg/" xml:space="preserve"><value>kg/</value></data>
+  <data name="kg" xml:space="preserve"><value>kg</value></data>
+  <data name="/kg" xml:space="preserve"><value>/kg</value></data>
+  <data name="₹/kg" xml:space="preserve"><value>₹/kg</value></data>
+  <data name="Manufacturer" xml:space="preserve"><value>Manufacturer</value></data>
+  <data name="Active ingredient" xml:space="preserve"><value>Active ingredient</value></data>
+  <data name="Paid in full" xml:space="preserve"><value>Paid in full</value></data>
+  <data name="WhatsApp" xml:space="preserve"><value>WhatsApp</value></data>
+  <data name="SMS" xml:space="preserve"><value>SMS</value></data>
+  <data name="Permanent" xml:space="preserve"><value>Permanent</value></data>
+  <data name="Balance" xml:space="preserve"><value>Balance</value></data>
+  <data name="Commodity e.g. Onion" xml:space="preserve"><value>Commodity e.g. Onion</value></data>
+  <data name="State" xml:space="preserve"><value>State</value></data>
+  <data name="Price service is temporarily unavailable." xml:space="preserve"><value>Price service is temporarily unavailable.</value></data>
+  <data name="Market" xml:space="preserve"><value>Market</value></data>
+  <data name="Min" xml:space="preserve"><value>Min</value></data>
+  <data name="Max" xml:space="preserve"><value>Max</value></data>
+  <data name="Modal" xml:space="preserve"><value>Modal</value></data>
+  <data name="Delivery options" xml:space="preserve"><value>Delivery options</value></data>
+  <data name="Your phone number is shared with a buyer only after you accept their offer." xml:space="preserve"><value>Your phone number is shared with a buyer only after you accept their offer.</value></data>
+  <data name="Orders" xml:space="preserve"><value>Orders</value></data>
+  <data name="Offers" xml:space="preserve"><value>Offers</value></data>
+  <data name="My listings" xml:space="preserve"><value>My listings</value></data>
+  <data name="Make offer" xml:space="preserve"><value>Make offer</value></data>
+  <data name="Received" xml:space="preserve"><value>Received</value></data>
+  <data name="Buyer" xml:space="preserve"><value>Buyer</value></data>
+  <data name="Sent" xml:space="preserve"><value>Sent</value></data>
+  <data name="Withdraw" xml:space="preserve"><value>Withdraw</value></data>
+  <data name="· paid ₹" xml:space="preserve"><value>· paid ₹</value></data>
+  <data name="Dispute:" xml:space="preserve"><value>Dispute:</value></data>
+  <data name="Dispatched" xml:space="preserve"><value>Dispatched</value></data>
+  <data name="Dispute reason" xml:space="preserve"><value>Dispute reason</value></data>
+  <data name="₹ paid" xml:space="preserve"><value>₹ paid</value></data>
+  <data name="paid" xml:space="preserve"><value>paid</value></data>
+  <data name="Packaging" xml:space="preserve"><value>Packaging</value></data>
+  <data name="mic" xml:space="preserve"><value>mic</value></data>
+  <data name="My shop" xml:space="preserve"><value>My shop</value></data>
+  <data name="ℹ Online seller prices:" xml:space="preserve"><value>ℹ Online seller prices:</value></data>
+  <data name="Only prices entered by verified shops are shown." xml:space="preserve"><value>Only prices entered by verified shops are shown.</value></data>
+  <data name="Product, manufacturer, active ingredient, category" xml:space="preserve"><value>Product, manufacturer, active ingredient, category</value></data>
+  <data name="Product" xml:space="preserve"><value>Product</value></data>
+  <data name="Pack" xml:space="preserve"><value>Pack</value></data>
+  <data name="MRP" xml:space="preserve"><value>MRP</value></data>
+  <data name="Price" xml:space="preserve"><value>Price</value></data>
+  <data name="Per g/ml" xml:space="preserve"><value>Per g/ml</value></data>
+  <data name="Delivery" xml:space="preserve"><value>Delivery</value></data>
+  <data name="Total" xml:space="preserve"><value>Total</value></data>
+  <data name="You save" xml:space="preserve"><value>You save</value></data>
+  <data name="regulated" xml:space="preserve"><value>regulated</value></data>
+  <data name="price history" xml:space="preserve"><value>price history</value></data>
+  <data name="Order" xml:space="preserve"><value>Order</value></data>
+  <data name="out of stock" xml:space="preserve"><value>out of stock</value></data>
+  <data name="Shop profile" xml:space="preserve"><value>Shop profile</value></data>
+  <data name="Create your shop profile first." xml:space="preserve"><value>Create your shop profile first.</value></data>
+  <data name="Your shop is awaiting verification by an administrator. It is not listed in price comparison until verified." xml:space="preserve"><value>Your shop is awaiting verification by an administrator. It is not listed in price comparison until verified.</value></data>
+  <data name="Stock" xml:space="preserve"><value>Stock</value></data>
+  <data name="in stock" xml:space="preserve"><value>in stock</value></data>
+  <data name="Qty" xml:space="preserve"><value>Qty</value></data>
+  <data name="Shop orders" xml:space="preserve"><value>Shop orders</value></data>
+  <data name="Formulation" xml:space="preserve"><value>Formulation</value></data>
+  <data name="Pack size" xml:space="preserve"><value>Pack size</value></data>
+  <data name="Unit" xml:space="preserve"><value>Unit</value></data>
+  <data name="ml" xml:space="preserve"><value>ml</value></data>
+  <data name="MRP ₹" xml:space="preserve"><value>MRP ₹</value></data>
+  <data name="Price ₹" xml:space="preserve"><value>Price ₹</value></data>
+  <data name="Delivery ₹" xml:space="preserve"><value>Delivery ₹</value></data>
+  <data name="The licence number is checked by an administrator. Changing it removes verification until re-approved." xml:space="preserve"><value>The licence number is checked by an administrator. Changing it removes verification until re-approved.</value></data>
+  <data name="Licence number" xml:space="preserve"><value>Licence number</value></data>
+  <data name="Home delivery" xml:space="preserve"><value>Home delivery</value></data>
+  <data name="Pickup" xml:space="preserve"><value>Pickup</value></data>
+  <data name="Razorpay" xml:space="preserve"><value>Razorpay</value></data>
+  <data name="test mode" xml:space="preserve"><value>test mode</value></data>
+  <data name=": no real money is charged." xml:space="preserve"><value>: no real money is charged.</value></data>
+  <data name="Dev: activate without payment" xml:space="preserve"><value>Dev: activate without payment</value></data>
+  <data name="Test mode — use Razorpay's published test cards. No real money is charged." xml:space="preserve"><value>Test mode — use Razorpay's published test cards. No real money is charged.</value></data>
+  <data name="Pay securely" xml:space="preserve"><value>Pay securely</value></data>
+  <data name="B.V.Sc. &amp; A.H." xml:space="preserve"><value>B.V.Sc. &amp; A.H.</value></data>
+  <data name="Support reply" xml:space="preserve"><value>Support reply</value></data>
+  <data name="Your ticket was updated." xml:space="preserve"><value>Your ticket was updated.</value></data>
+  <data name="Choose a photo up to 5 MB." xml:space="preserve"><value>Choose a photo up to 5 MB.</value></data>
+  <data name="Only JPEG, PNG or WebP photos are accepted." xml:space="preserve"><value>Only JPEG, PNG or WebP photos are accepted.</value></data>
+  <data name="Paid &gt; Amount" xml:space="preserve"><value>Paid &gt; Amount</value></data>
+  <data name="Damaged + wastage exceeds harvest" xml:space="preserve"><value>Damaged + wastage exceeds harvest</value></data>
+  <data name="Enter a valid phone number and a message up to 480 characters." xml:space="preserve"><value>Enter a valid phone number and a message up to 480 characters.</value></data>
+  <data name="Daily SMS limit reached." xml:space="preserve"><value>Daily SMS limit reached.</value></data>
+  <data name="Please confirm SMS consent first." xml:space="preserve"><value>Please confirm SMS consent first.</value></data>
+  <data name="Enter a commodity and a valid price." xml:space="preserve"><value>Enter a commodity and a valid price.</value></data>
+  <data name="Quantity exceeds what is available" xml:space="preserve"><value>Quantity exceeds what is available</value></data>
+  <data name="End date must be after start date" xml:space="preserve"><value>End date must be after start date</value></data>
+  <data name="Choose a file." xml:space="preserve"><value>Choose a file.</value></data>
+  <data name="File is larger than 5 MB." xml:space="preserve"><value>File is larger than 5 MB.</value></data>
+  <data name="Only PDF, JPG, PNG or WebP files are allowed." xml:space="preserve"><value>Only PDF, JPG, PNG or WebP files are allowed.</value></data>
+  <data name="File content does not match its type." xml:space="preserve"><value>File content does not match its type.</value></data>
+  <data name="Storage quota exceeded. Delete files or upgrade." xml:space="preserve"><value>Storage quota exceeded. Delete files or upgrade.</value></data>
+  <data name="Password is incorrect." xml:space="preserve"><value>Password is incorrect.</value></data>
+  <data name="The platform administrator account cannot be deleted here." xml:space="preserve"><value>The platform administrator account cannot be deleted here.</value></data>
+  <data name="Code already exists." xml:space="preserve"><value>Code already exists.</value></data>
+  <data name="Enter an hourly or daily rate" xml:space="preserve"><value>Enter an hourly or daily rate</value></data>
+  <data name="You cannot book your own equipment" xml:space="preserve"><value>You cannot book your own equipment</value></data>
+  <data name="End must be after start" xml:space="preserve"><value>End must be after start</value></data>
+  <data name="Start must be in the future" xml:space="preserve"><value>Start must be in the future</value></data>
+  <data name="Already booked for that time" xml:space="preserve"><value>Already booked for that time</value></data>
+  <data name="Create your shop profile first" xml:space="preserve"><value>Create your shop profile first</value></data>
+  <data name="Price cannot exceed MRP" xml:space="preserve"><value>Price cannot exceed MRP</value></data>
+  <data name="Online payment is not configured on this server." xml:space="preserve"><value>Online payment is not configured on this server.</value></data>
+  <data name="Could not start the payment. Please try again." xml:space="preserve"><value>Could not start the payment. Please try again.</value></data>
+  <data name="Payment verified. Plan activated." xml:space="preserve"><value>Payment verified. Plan activated.</value></data>
+  <data name="Offline" xml:space="preserve"><value>Offline</value></data>
+  <data name="entries waiting to sync" xml:space="preserve"><value>entries waiting to sync</value></data>
+  <data name="Saved offline — will sync automatically" xml:space="preserve"><value>Saved offline — will sync automatically</value></data>
+  <data name="Offline — online-only features unavailable" xml:space="preserve"><value>Offline — online-only features unavailable</value></data>
+  <data name="Added" xml:space="preserve"><value>Added</value></data>
+  <data name="Modified" xml:space="preserve"><value>Modified</value></data>
+  <data name="Deleted" xml:space="preserve"><value>Deleted</value></data>
+  <data name="Enum.Added" xml:space="preserve"><value>Added</value></data>
+  <data name="Enum.Modified" xml:space="preserve"><value>Modified</value></data>
+  <data name="Enum.Deleted" xml:space="preserve"><value>Deleted</value></data>
+  <data name="Enum.Plants" xml:space="preserve"><value>Plants</value></data>
+  <data name="Enum.Customer" xml:space="preserve"><value>Customer</value></data>
+  <data name="Enum.Supplier" xml:space="preserve"><value>Supplier</value></data>
+  <data name="Enum.Worker" xml:space="preserve"><value>Worker</value></data>
+  <data name="Enum.Doctor" xml:space="preserve"><value>Doctor</value></data>
+  <data name="Enum.Daily" xml:space="preserve"><value>Daily</value></data>
+  <data name="Enum.Hourly" xml:space="preserve"><value>Hourly</value></data>
+  <data name="Enum.PieceRate" xml:space="preserve"><value>Piece rate</value></data>
+  <data name="Enum.Monthly" xml:space="preserve"><value>Monthly</value></data>
+  <data name="Enum.Seed" xml:space="preserve"><value>Seed</value></data>
+  <data name="Enum.SparePart" xml:space="preserve"><value>Spare part</value></data>
+  <data name="Enum.Equipment" xml:space="preserve"><value>Equipment</value></data>
+  <data name="Enum.Inward" xml:space="preserve"><value>Inward</value></data>
+  <data name="Enum.Outward" xml:space="preserve"><value>Outward</value></data>
+  <data name="Enum.Adjustment" xml:space="preserve"><value>Adjustment</value></data>
+  <data name="Enum.TransferIn" xml:space="preserve"><value>Transfer in</value></data>
+  <data name="Enum.TransferOut" xml:space="preserve"><value>Transfer out</value></data>
+  <data name="Enum.PurchaseReturn" xml:space="preserve"><value>Purchase return</value></data>
+  <data name="Enum.Consumption" xml:space="preserve"><value>Consumption</value></data>
+  <data name="Enum.Manual" xml:space="preserve"><value>Manual</value></data>
+  <data name="Enum.Spray" xml:space="preserve"><value>Spray</value></data>
+  <data name="Enum.Purchase" xml:space="preserve"><value>Purchase</value></data>
+  <data name="Enum.Harvest" xml:space="preserve"><value>Harvest</value></data>
+  <data name="Enum.Sale" xml:space="preserve"><value>Sale</value></data>
+  <data name="Enum.Pending" xml:space="preserve"><value>Pending</value></data>
+  <data name="Enum.Confirmed" xml:space="preserve"><value>Confirmed</value></data>
+  <data name="Enum.Dispatched" xml:space="preserve"><value>Dispatched</value></data>
+  <data name="Enum.Delivered" xml:space="preserve"><value>Delivered</value></data>
+  <data name="Enum.Cancelled" xml:space="preserve"><value>Cancelled</value></data>
+  <data name="Enum.Disputed" xml:space="preserve"><value>Disputed</value></data>
+  <data name="Enum.Requested" xml:space="preserve"><value>Requested</value></data>
+  <data name="Enum.ComposerOpened" xml:space="preserve"><value>Composer opened</value></data>
+  <data name="Enum.UserReportedSent" xml:space="preserve"><value>User reported sent</value></data>
+  <data name="Enum.ProviderQueued" xml:space="preserve"><value>Provider queued</value></data>
+  <data name="Enum.ProviderDelivered" xml:space="preserve"><value>Provider delivered</value></data>
+  <data name="Enum.Failed" xml:space="preserve"><value>Failed</value></data>
+  <data name="Enum.Trial" xml:space="preserve"><value>Trial</value></data>
+  <data name="Enum.Active" xml:space="preserve"><value>Active</value></data>
+  <data name="Enum.GracePeriod" xml:space="preserve"><value>Grace period</value></data>
+  <data name="Enum.Expired" xml:space="preserve"><value>Expired</value></data>
+  <data name="Enum.Farmer" xml:space="preserve"><value>Farmer</value></data>
+  <data name="Enum.Shop" xml:space="preserve"><value>Shop</value></data>
+  <data name="Enum.Expert" xml:space="preserve"><value>Expert</value></data>
+  <data name="Enum.EquipmentProvider" xml:space="preserve"><value>Equipment provider</value></data>
+  <data name="Enum.Admin" xml:space="preserve"><value>Admin</value></data>
+  <data name="Enum.Vet" xml:space="preserve"><value>Vet</value></data>
+  <data name="Enum.Soil" xml:space="preserve"><value>Soil</value></data>
+  <data name="Enum.Water" xml:space="preserve"><value>Water</value></data>
+  <data name="Enum.Open" xml:space="preserve"><value>Open</value></data>
+  <data name="Enum.InProgress" xml:space="preserve"><value>In progress</value></data>
+  <data name="Enum.Resolved" xml:space="preserve"><value>Resolved</value></data>
+  <data name="Enum.Closed" xml:space="preserve"><value>Closed</value></data>
+  <data name="Enum.Sold" xml:space="preserve"><value>Sold</value></data>
+  <data name="Enum.Accepted" xml:space="preserve"><value>Accepted</value></data>
+  <data name="Enum.Rejected" xml:space="preserve"><value>Rejected</value></data>
+  <data name="Enum.Withdrawn" xml:space="preserve"><value>Withdrawn</value></data>
+  <data name="Enum.Tractor" xml:space="preserve"><value>Tractor</value></data>
+  <data name="Enum.Rotavator" xml:space="preserve"><value>Rotavator</value></data>
+  <data name="Enum.Cultivator" xml:space="preserve"><value>Cultivator</value></data>
+  <data name="Enum.Harvester" xml:space="preserve"><value>Harvester</value></data>
+  <data name="Enum.Sprayer" xml:space="preserve"><value>Sprayer</value></data>
+  <data name="Enum.Drone" xml:space="preserve"><value>Drone</value></data>
+  <data name="Enum.WaterTanker" xml:space="preserve"><value>Water tanker</value></data>
+  <data name="Enum.Completed" xml:space="preserve"><value>Completed</value></data>
+  <data name="Enum.Answered" xml:space="preserve"><value>Answered</value></data>
+  <data name="Enum.Created" xml:space="preserve"><value>Created</value></data>
+  <data name="Enum.Paid" xml:space="preserve"><value>Paid</value></data>
+  <data name="Enum.Refunded" xml:space="preserve"><value>Refunded</value></data>
+  <data name="Enum.Done" xml:space="preserve"><value>Done</value></data>
+  <data name="Enum.Waiting" xml:space="preserve"><value>Waiting</value></data>
+  <data name="Enum.Pregnant" xml:space="preserve"><value>Pregnant</value></data>
+  <data name="Enum.NotPregnant" xml:space="preserve"><value>Not pregnant</value></data>
+  <data name="Enum.Calved" xml:space="preserve"><value>Calved</value></data>
+  <data name="Enum.kg" xml:space="preserve"><value>kg</value></data>
+  <data name="Enum.L" xml:space="preserve"><value>L</value></data>
+  <data name="Enum.ml" xml:space="preserve"><value>ml</value></data>
+  <data name="Enum.g" xml:space="preserve"><value>g</value></data>
+  <data name="Asked by me" xml:space="preserve"><value>Asked by me</value></data>
+  <data name="Buying" xml:space="preserve"><value>Buying</value></data>
+  <data name="Selling" xml:space="preserve"><value>Selling</value></data>
+  <data name="The provider must confirm. Payment is settled directly with the provider; online payment is not integrated." xml:space="preserve"><value>The provider must confirm. Payment is settled directly with the provider; online payment is not integrated.</value></data>
+  <data name="Excel (CSV)" xml:space="preserve"><value>Excel (CSV)</value></data>
+  <data name="free forever" xml:space="preserve"><value>free forever</value></data>
+  <data name="farms" xml:space="preserve"><value>farms</value></data>
+  <data name="plots" xml:space="preserve"><value>plots</value></data>
+  <data name="month" xml:space="preserve"><value>month</value></data>
+  <data name="MB storage" xml:space="preserve"><value>MB storage</value></data>
+  <data name="When (UTC)" xml:space="preserve"><value>When (UTC)</value></data>
+  <data name="configured" xml:space="preserve"><value>configured</value></data>
+  <data name="not configured" xml:space="preserve"><value>not configured</value></data>
+  <data name="Razorpay payments" xml:space="preserve"><value>Razorpay payments</value></data>
+  <data name="AI providers" xml:space="preserve"><value>AI providers</value></data>
+  <data name="Mandi prices (data.gov.in)" xml:space="preserve"><value>Mandi prices (data.gov.in)</value></data>
+  <data name="Weather (Open-Meteo)" xml:space="preserve"><value>Weather (Open-Meteo)</value></data>
+  <data name="Server-side SMS gateway" xml:space="preserve"><value>Server-side SMS gateway</value></data>
+  <data name="WhatsApp / push notifications" xml:space="preserve"><value>WhatsApp / push notifications</value></data>
+  <data name="Database" xml:space="preserve"><value>Database</value></data>
+  <data name="no key needed" xml:space="preserve"><value>no key needed</value></data>
+  <data name="key present" xml:space="preserve"><value>key present</value></data>
+  <data name="not implemented" xml:space="preserve"><value>not implemented</value></data>
+  <data name="not integrated — the SMS composer opens the user's own phone app" xml:space="preserve"><value>not integrated — the SMS composer opens the user's own phone app</value></data>
+  <data name="set Ai:Providers (Gemini, OpenAI-compatible or local Ollama)" xml:space="preserve"><value>set Ai:Providers (Gemini, OpenAI-compatible or local Ollama)</value></data>
+  <data name="set MarketData:ApiKey" xml:space="preserve"><value>set MarketData:ApiKey</value></data>
+  <data name="set Razorpay:KeyId / KeySecret / WebhookSecret" xml:space="preserve"><value>set Razorpay:KeyId / KeySecret / WebhookSecret</value></data>
+  <data name="Act.View" xml:space="preserve"><value>View</value></data>
+  <data name="Act.Add" xml:space="preserve"><value>Add</value></data>
+  <data name="Act.Edit" xml:space="preserve"><value>Edit</value></data>
+  <data name="Act.Delete" xml:space="preserve"><value>Delete</value></data>
+  <data name="Act.Approve" xml:space="preserve"><value>Approve</value></data>
+  <data name="Act.Reject" xml:space="preserve"><value>Reject</value></data>
+  <data name="Act.Print" xml:space="preserve"><value>Print</value></data>
+  <data name="Act.Export" xml:space="preserve"><value>Export</value></data>
+  <data name="Act.Import" xml:space="preserve"><value>Import</value></data>
+  <data name="Act.Download" xml:space="preserve"><value>Download</value></data>
+  <data name="Act.Manage" xml:space="preserve"><value>Manage</value></data>
+  <data name="Act.Assign" xml:space="preserve"><value>Assign</value></data>
+  <data name="Mod.Dashboard" xml:space="preserve"><value>Dashboard</value></data>
+  <data name="Mod.Farms" xml:space="preserve"><value>Farms</value></data>
+  <data name="Mod.Plots" xml:space="preserve"><value>Plots</value></data>
+  <data name="Mod.Crops" xml:space="preserve"><value>Crops</value></data>
+  <data name="Mod.Diary" xml:space="preserve"><value>Diary</value></data>
+  <data name="Mod.Spray" xml:space="preserve"><value>Spray</value></data>
+  <data name="Mod.Fertilizer" xml:space="preserve"><value>Fertilizer</value></data>
+  <data name="Mod.Irrigation" xml:space="preserve"><value>Irrigation</value></data>
+  <data name="Mod.Finance" xml:space="preserve"><value>Finance</value></data>
+  <data name="Mod.Labour" xml:space="preserve"><value>Labour</value></data>
+  <data name="Mod.Inventory" xml:space="preserve"><value>Inventory</value></data>
+  <data name="Mod.Harvest" xml:space="preserve"><value>Harvest</value></data>
+  <data name="Mod.Sales" xml:space="preserve"><value>Sales</value></data>
+  <data name="Mod.Loans" xml:space="preserve"><value>Loans</value></data>
+  <data name="Mod.Reports" xml:space="preserve"><value>Reports</value></data>
+  <data name="Mod.Admin" xml:space="preserve"><value>Admin</value></data>
+  <data name="Mod.Roles" xml:space="preserve"><value>Roles</value></data>
+  <data name="Mod.Subscriptions" xml:space="preserve"><value>Subscriptions</value></data>
+  <data name="Mod.Soil" xml:space="preserve"><value>Soil</value></data>
+  <data name="Mod.Schemes" xml:space="preserve"><value>Schemes</value></data>
+  <data name="Mod.Marketplace" xml:space="preserve"><value>Marketplace</value></data>
+  <data name="Mod.Shops" xml:space="preserve"><value>Shops</value></data>
+  <data name="Mod.Equipment" xml:space="preserve"><value>Equipment</value></data>
+  <data name="Mod.Experts" xml:space="preserve"><value>Experts</value></data>
+  <data name="Mod.Community" xml:space="preserve"><value>Community</value></data>
+  <data name="Mod.Livestock" xml:space="preserve"><value>Livestock</value></data>
+  <data name="Mod.Documents" xml:space="preserve"><value>Documents</value></data>
+  <data name="Mod.Support" xml:space="preserve"><value>Support</value></data>
+  <data name="Mod.Assistant" xml:space="preserve"><value>Assistant</value></data>
+  <data name="Mod.Weather" xml:space="preserve"><value>Weather</value></data>
+  <data name="Mod.Notifications" xml:space="preserve"><value>Notifications</value></data>
+  <data name="Mod.Khata" xml:space="preserve"><value>Khata</value></data>
+  <data name="Mod.Vets" xml:space="preserve"><value>Vets</value></data>
+  <data name="Enum.SuperAdmin" xml:space="preserve"><value>Super Admin</value></data>
+  <data name="Enum.FarmManager" xml:space="preserve"><value>Farm Manager</value></data>
+  <data name="Enum.FarmWorker" xml:space="preserve"><value>Farm Worker</value></data>
+  <data name="Enum.FamilyMember" xml:space="preserve"><value>Family Member</value></data>
+  <data name="Enum.ShopOwner" xml:space="preserve"><value>Shop Owner</value></data>
+  <data name="Enum.SupportAdmin" xml:space="preserve"><value>Support Admin</value></data>
+  <data name="Enum.Veterinarian" xml:space="preserve"><value>Veterinarian</value></data>
+  <data name="Enum.DairyOwner" xml:space="preserve"><value>Dairy owner</value></data>
+  <data name="Enum.Dairy" xml:space="preserve"><value>Milk dairy</value></data>
+  <data name="Ent.Tenant" xml:space="preserve"><value>Tenant</value></data>
+  <data name="Ent.Farm" xml:space="preserve"><value>Farm</value></data>
+  <data name="Ent.Plot" xml:space="preserve"><value>Plot</value></data>
+  <data name="Ent.Crop" xml:space="preserve"><value>Crop</value></data>
+  <data name="Ent.FinanceTransaction" xml:space="preserve"><value>FinanceTransaction</value></data>
+  <data name="Ent.InventoryItem" xml:space="preserve"><value>InventoryItem</value></data>
+  <data name="Ent.Notification" xml:space="preserve"><value>Notification</value></data>
+  <data name="Ent.LoginHistory" xml:space="preserve"><value>LoginHistory</value></data>
+  <data name="Ent.TenantSubscription" xml:space="preserve"><value>TenantSubscription</value></data>
+  <data name="Ent.ShopProfile" xml:space="preserve"><value>ShopProfile</value></data>
+  <data name="Ent.ExpertProfile" xml:space="preserve"><value>ExpertProfile</value></data>
+  <data name="Ent.VetProfile" xml:space="preserve"><value>VetProfile</value></data>
+  <data name="Ent.VetMedicine" xml:space="preserve"><value>VetMedicine</value></data>
+  <data name="Ent.GovScheme" xml:space="preserve"><value>GovScheme</value></data>
+  <data name="Ent.EquipmentListing" xml:space="preserve"><value>EquipmentListing</value></data>
+  <data name="Trader" xml:space="preserve"><value>Trader</value></data>
+  <data name="Equipment provider" xml:space="preserve"><value>Equipment provider</value></data>
+  <data name="Audit" xml:space="preserve"><value>Audit</value></data>
+  <data name="Bookings" xml:space="preserve"><value>Bookings</value></data>
+  <data name="Integrations" xml:space="preserve"><value>Integrations</value></data>
+  <data name="Plans" xml:space="preserve"><value>Plans</value></data>
+  <data name="Privacy" xml:space="preserve"><value>Privacy</value></data>
+  <data name="Tickets" xml:space="preserve"><value>Tickets</value></data>
+  <data name="Verify" xml:space="preserve"><value>Verify</value></data>
+  <data name="EC" xml:space="preserve"><value>EC</value></data>
+  <data name="pH" xml:space="preserve"><value>pH</value></data>
+  <data name="EC (dS/m)" xml:space="preserve"><value>EC (dS/m)</value></data>
+  <data name="Val.F.Required" xml:space="preserve"><value>{0}: this is required</value></data>
+  <data name="Val.F.Email" xml:space="preserve"><value>{0}: enter a correct email</value></data>
+  <data name="Val.F.Range" xml:space="preserve"><value>{0}: must be between {1} and {2}</value></data>
+  <data name="Val.F.Length" xml:space="preserve"><value>{0}: use {2} to {1} characters</value></data>
+  <data name="Val.F.MaxLength" xml:space="preserve"><value>{0}: at most {1} characters</value></data>
+  <data name="Val.F.MinLength" xml:space="preserve"><value>{0}: at least {1} characters</value></data>
+  <data name="Val.F.Phone" xml:space="preserve"><value>{0}: enter a correct number</value></data>
+  <data name="Val.F.Compare" xml:space="preserve"><value>{0}: does not match</value></data>
+  <data name="Val.F.Format" xml:space="preserve"><value>{0}: not in the right form</value></data>
+  <data name="Id.DefaultError" xml:space="preserve"><value>Something went wrong</value></data>
+  <data name="Id.DuplicateEmail" xml:space="preserve"><value>This email is already registered</value></data>
+  <data name="Id.InvalidEmail" xml:space="preserve"><value>Enter a correct email</value></data>
+  <data name="Id.PasswordTooShort" xml:space="preserve"><value>The password is too short</value></data>
+  <data name="Id.PasswordRequiresDigit" xml:space="preserve"><value>The password needs a number</value></data>
+  <data name="Id.PasswordRequiresLower" xml:space="preserve"><value>The password needs a small letter</value></data>
+  <data name="Id.PasswordRequiresUpper" xml:space="preserve"><value>The password needs a capital letter</value></data>
+  <data name="Id.PasswordRequiresNonAlphanumeric" xml:space="preserve"><value>The password needs a symbol</value></data>
+  <data name="Field.Amount" xml:space="preserve"><value>Amount</value></data>
+  <data name="Field.AnnualBudget" xml:space="preserve"><value>Annual budget</value></data>
+  <data name="Field.AnnualInterestPercent" xml:space="preserve"><value>Yearly interest %</value></data>
+  <data name="Field.AreaAcres" xml:space="preserve"><value>Area (acres)</value></data>
+  <data name="Field.Body" xml:space="preserve"><value>Message</value></data>
+  <data name="Field.Commission" xml:space="preserve"><value>Commission</value></data>
+  <data name="Field.Cost" xml:space="preserve"><value>Cost</value></data>
+  <data name="Field.Crop" xml:space="preserve"><value>Crop</value></data>
+  <data name="Field.DamagedKg" xml:space="preserve"><value>Damaged (kg)</value></data>
+  <data name="Field.Date" xml:space="preserve"><value>Date</value></data>
+  <data name="Field.DeliveryCharge" xml:space="preserve"><value>Delivery charge</value></data>
+  <data name="Field.DieselLiters" xml:space="preserve"><value>Diesel (litres)</value></data>
+  <data name="Field.Disease" xml:space="preserve"><value>Disease</value></data>
+  <data name="Field.District" xml:space="preserve"><value>District</value></data>
+  <data name="Field.DurationHours" xml:space="preserve"><value>Hours</value></data>
+  <data name="Field.ElectricityUnits" xml:space="preserve"><value>Electricity units</value></data>
+  <data name="Field.Email" xml:space="preserve"><value>Mobile number or email</value></data>
+  <data name="Field.End" xml:space="preserve"><value>End</value></data>
+  <data name="Field.EndDate" xml:space="preserve"><value>End date</value></data>
+  <data name="Field.EquipmentCost" xml:space="preserve"><value>Equipment cost</value></data>
+  <data name="Field.ExpectedPricePerKg" xml:space="preserve"><value>Expected price per kg</value></data>
+  <data name="Field.ExpectedYieldKg" xml:space="preserve"><value>Expected yield (kg)</value></data>
+  <data name="Field.FarmerName" xml:space="preserve"><value>Farmer name</value></data>
+  <data name="Field.FeeInr" xml:space="preserve"><value>Fee</value></data>
+  <data name="Field.FullName" xml:space="preserve"><value>Full name</value></data>
+  <data name="Field.GrowthStage" xml:space="preserve"><value>Growth stage</value></data>
+  <data name="Field.Insurer" xml:space="preserve"><value>Insurance company</value></data>
+  <data name="Field.LabourCost" xml:space="preserve"><value>Labour cost</value></data>
+  <data name="Field.Lender" xml:space="preserve"><value>Lender</value></data>
+  <data name="Field.Message" xml:space="preserve"><value>Message</value></data>
+  <data name="Field.MinStock" xml:space="preserve"><value>Minimum stock</value></data>
+  <data name="Field.Mrp" xml:space="preserve"><value>MRP</value></data>
+  <data name="Field.Name" xml:space="preserve"><value>Name</value></data>
+  <data name="Field.OvertimeHours" xml:space="preserve"><value>Overtime hours</value></data>
+  <data name="Field.OvertimeRate" xml:space="preserve"><value>Overtime rate</value></data>
+  <data name="Field.PackSize" xml:space="preserve"><value>Pack size</value></data>
+  <data name="Field.PackUnit" xml:space="preserve"><value>Pack unit</value></data>
+  <data name="Field.Packaging" xml:space="preserve"><value>Packaging</value></data>
+  <data name="Field.Paid" xml:space="preserve"><value>Paid</value></data>
+  <data name="Field.PaidAmount" xml:space="preserve"><value>Paid amount</value></data>
+  <data name="Field.Password" xml:space="preserve"><value>Password</value></data>
+  <data name="Field.Phone" xml:space="preserve"><value>Mobile number</value></data>
+  <data name="Field.PolicyNumber" xml:space="preserve"><value>Policy number</value></data>
+  <data name="Field.PreferredDate" xml:space="preserve"><value>Preferred date</value></data>
+  <data name="Field.Premium" xml:space="preserve"><value>Premium</value></data>
+  <data name="Field.Price" xml:space="preserve"><value>Price</value></data>
+  <data name="Field.PricePerKg" xml:space="preserve"><value>Price per kg</value></data>
+  <data name="Field.Principal" xml:space="preserve"><value>Loan amount</value></data>
+  <data name="Field.Problem" xml:space="preserve"><value>Problem</value></data>
+  <data name="Field.Qualification" xml:space="preserve"><value>Qualification</value></data>
+  <data name="Field.Quantity" xml:space="preserve"><value>Quantity</value></data>
+  <data name="Field.QuantityKg" xml:space="preserve"><value>Quantity (kg)</value></data>
+  <data name="Field.Rate" xml:space="preserve"><value>Rate</value></data>
+  <data name="Field.RatePerDay" xml:space="preserve"><value>Rate per day</value></data>
+  <data name="Field.RatePerHour" xml:space="preserve"><value>Rate per hour</value></data>
+  <data name="Field.RatePerKg" xml:space="preserve"><value>Rate per kg</value></data>
+  <data name="Field.RegistrationNumber" xml:space="preserve"><value>Registration number</value></data>
+  <data name="Field.SellRate" xml:space="preserve"><value>Selling rate</value></data>
+  <data name="Field.SprayDate" xml:space="preserve"><value>Spray date</value></data>
+  <data name="Field.Start" xml:space="preserve"><value>Start</value></data>
+  <data name="Field.StartDate" xml:space="preserve"><value>Start date</value></data>
+  <data name="Field.Subject" xml:space="preserve"><value>Subject</value></data>
+  <data name="Field.SumInsured" xml:space="preserve"><value>Sum insured</value></data>
+  <data name="Field.Supplier" xml:space="preserve"><value>Supplier</value></data>
+  <data name="Field.Taluka" xml:space="preserve"><value>Taluka</value></data>
+  <data name="Field.TenureMonths" xml:space="preserve"><value>Months</value></data>
+  <data name="Field.Title" xml:space="preserve"><value>Title</value></data>
+  <data name="Field.Transport" xml:space="preserve"><value>Transport</value></data>
+  <data name="Field.TransportCost" xml:space="preserve"><value>Transport cost</value></data>
+  <data name="Field.Unit" xml:space="preserve"><value>Unit</value></data>
+  <data name="Field.UnitCost" xml:space="preserve"><value>Unit cost</value></data>
+  <data name="Field.UnitsWorked" xml:space="preserve"><value>Work done</value></data>
+  <data name="Field.Village" xml:space="preserve"><value>Village</value></data>
+  <data name="Field.VisitFee" xml:space="preserve"><value>Visit fee</value></data>
+  <data name="Field.WastageKg" xml:space="preserve"><value>Wastage (kg)</value></data>
+  <data name="Field.WaterLiters" xml:space="preserve"><value>Water (litres)</value></data>
+  <data name="Val.Consent" xml:space="preserve"><value>Please accept the terms to continue</value></data>
+  <data name="MB" xml:space="preserve"><value>MB</value></data>
+  <data name="Vp.Pay" xml:space="preserve"><value>I paid the doctor</value></data>
+  <data name="Vp.Amount" xml:space="preserve"><value>Amount</value></data>
+  <data name="Vp.Mode" xml:space="preserve"><value>Paid by</value></data>
+  <data name="Vp.Cash" xml:space="preserve"><value>Cash</value></data>
+  <data name="Vp.Upi" xml:space="preserve"><value>UPI</value></data>
+  <data name="Vp.Bank" xml:space="preserve"><value>Bank</value></data>
+  <data name="Vp.Hint" xml:space="preserve"><value>The doctor gets this at once. The balance goes down after the doctor confirms it.</value></data>
+  <data name="Vp.Receipts" xml:space="preserve"><value>Payment receipts</value></data>
+  <data name="Vp.Receipt" xml:space="preserve"><value>Receipt</value></data>
+  <data name="Vp.Got" xml:space="preserve"><value>Money received</value></data>
+  <data name="Vp.NotGot" xml:space="preserve"><value>Not received</value></data>
+  <data name="Vp.S.Waiting" xml:space="preserve"><value>Waiting for doctor</value></data>
+  <data name="Vp.S.Received" xml:space="preserve"><value>Received</value></data>
+  <data name="Vp.S.NotReceived" xml:space="preserve"><value>Not received</value></data>
+  <data name="Vp.NewPayment" xml:space="preserve"><value>A farmer paid you</value></data>
+  <data name="Vp.Confirmed" xml:space="preserve"><value>Doctor confirmed your payment</value></data>
+  <data name="Vp.Refused" xml:space="preserve"><value>Doctor says the money has not arrived</value></data>
+  <data name="Vp.Photos" xml:space="preserve"><value>Animal photos (optional, up to 5)</value></data>
+  <data name="Adm.Menu" xml:space="preserve"><value>Menus</value></data>
+  <data name="Adm.MenuHint" xml:space="preserve"><value>Tick the menus this user should see. An unticked menu is hidden and its pages are closed to them. Only menus allowed by their role are listed.</value></data>
+  <data name="Chat.VSub" xml:space="preserve"><value>For your practice</value></data>
+  <data name="Chat.VHello" xml:space="preserve"><value>Hello doctor. Ask about your visits, dues, earnings or medicines.</value></data>
+  <data name="Chat.V1" xml:space="preserve"><value>Which visits are waiting today?</value></data>
+  <data name="Dy.CameToday" xml:space="preserve"><value>Members who brought milk today</value></data>
+  <data name="Dy.TodayMix" xml:space="preserve"><value>Today's cow and buffalo milk (litres)</value></data>
+  <data name="Ui.Grid" xml:space="preserve"><value>Cards</value></data>
+  <data name="Ui.List" xml:space="preserve"><value>List</value></data>
+  <data name="Rl.MyFarm" xml:space="preserve"><value>My farm / Main</value></data>
+  <data name="Rl.Ready" xml:space="preserve"><value>Ready list</value></data>
+  <data name="Pw.Title" xml:space="preserve"><value>Change password</value></data>
+  <data name="Pw.Current" xml:space="preserve"><value>Current password</value></data>
+  <data name="Pw.New" xml:space="preserve"><value>New password</value></data>
+  <data name="Pw.Again" xml:space="preserve"><value>New password again</value></data>
+  <data name="Pw.Temp" xml:space="preserve"><value>Temporary password</value></data>
+  <data name="Pw.Reset" xml:space="preserve"><value>Set password</value></data>
+  <data name="Pw.Mismatch" xml:space="preserve"><value>The two new passwords are not the same.</value></data>
+  <data name="Pw.Wrong" xml:space="preserve"><value>The current password is wrong.</value></data>
+  <data name="Pw.Weak" xml:space="preserve"><value>This password is too weak. Use at least 8 characters with a capital letter, a small letter, a number and a symbol.</value></data>
+  <data name="Acc.NewUser" xml:space="preserve"><value>New user</value></data>
+  <data name="Bk.Take" xml:space="preserve"><value>Back up the database now</value></data>
+  <data name="Bk.Done" xml:space="preserve"><value>Backup saved on the server:</value></data>
+  <data name="Bk.Failed" xml:space="preserve"><value>The backup could not be made. Check the database server permissions.</value></data>
+  <data name="Bk.Unsupported" xml:space="preserve"><value>Backup from the app is not available for this database.</value></data>
+  <data name="Rec.Edit" xml:space="preserve"><value>Correct</value></data>
+  <data name="Rec.Remove" xml:space="preserve"><value>Remove</value></data>
+  <data name="Rec.Removed" xml:space="preserve"><value>Removed</value></data>
+  <data name="Rec.Sure" xml:space="preserve"><value>Remove this record? Its expense entry and used stock will be reversed.</value></data>
+  <data name="Rec.CropInUse" xml:space="preserve"><value>This crop has records. Remove them first, or untick Active.</value></data>
+  <data name="Rec.ItemInUse" xml:space="preserve"><value>This item has been bought or used, so it cannot be removed.</value></data>
+  <data name="Rec.WorkerDue" xml:space="preserve"><value>Pay this worker the pending wages first.</value></data>
+  <data name="Rec.Booked" xml:space="preserve"><value>This equipment has open bookings.</value></data>
+  <data name="Rec.Amount" xml:space="preserve"><value>Amount ₹</value></data>
+  <data name="Rec.Area" xml:space="preserve"><value>Service area</value></data>
+  <data name="Rec.Pack" xml:space="preserve"><value>Pack size</value></data>
+  <data name="Sc.Stock" xml:space="preserve"><value>Shop stock</value></data>
+  <data name="Sc.Bills" xml:space="preserve"><value>Counter bills</value></data>
+  <data name="Sc.NewBill" xml:space="preserve"><value>New bill</value></data>
+  <data name="Sc.Make" xml:space="preserve"><value>Make bill</value></data>
+  <data name="Sc.Empty" xml:space="preserve"><value>Enter a quantity for at least one product.</value></data>
+  <data name="Tc.Chat" xml:space="preserve"><value>Chat</value></data>
+  <data name="Tc.Send" xml:space="preserve"><value>Send</value></data>
+  <data name="Tc.New" xml:space="preserve"><value>New message about an offer</value></data>
+  <data name="Cal.Title" xml:space="preserve"><value>Calendar</value></data>
+  <data name="Find.Title" xml:space="preserve"><value>Search</value></data>
+  <data name="Th.Top" xml:space="preserve"><value>Menu on top</value></data>
+  <data name="Ui.PhotoCredits" xml:space="preserve"><value>Photo credits</value></data>
+  <data name="Push.Tap" xml:space="preserve"><value>Tap to hear the notification</value></data>
+  <data name="Th.P.Mati" xml:space="preserve"><value>Soil</value></data>
+  <data name="Find.Hint" xml:space="preserve"><value>Search your records…</value></data>
+  <data name="Common.ShowAll" xml:space="preserve"><value>Show all</value></data>
+  <data name="Dy.PeriodFrom" xml:space="preserve"><value>From date</value></data>
+  <data name="Dy.PeriodTo" xml:space="preserve"><value>To date</value></data>
+  <data name="Enum.DairyStaff" xml:space="preserve"><value>Dairy staff</value></data>
+  <data name="Dy.Payouts" xml:space="preserve"><value>Pay a whole cycle</value></data>
+  <data name="Dy.Expenses" xml:space="preserve"><value>Running costs</value></data>
+  <data name="Dy.ExpElectricity" xml:space="preserve"><value>Electricity</value></data>
+  <data name="Dy.ExpTransport" xml:space="preserve"><value>Transport</value></data>
+  <data name="Dy.ExpSalary" xml:space="preserve"><value>Salary</value></data>
+  <data name="Dy.ExpOther" xml:space="preserve"><value>Other</value></data>
+  <data name="Dy.Locked" xml:space="preserve"><value>This period is locked.</value></data>
+  <data name="Dy.LockTitle" xml:space="preserve"><value>Lock bills</value></data>
+  <data name="Dy.LockHint" xml:space="preserve"><value>Entries up to the chosen day can no longer be added or removed. Clear the date and save to open again.</value></data>
+  <data name="Dy.LockedUpto" xml:space="preserve"><value>Locked up to</value></data>
+  <data name="Dy.LockPast" xml:space="preserve"><value>Only past days can be locked.</value></data>
+  <data name="Dy.BulkBonus" xml:space="preserve"><value>Bonus for all members</value></data>
+  <data name="Dy.PerLitre" xml:space="preserve"><value>₹ per litre</value></data>
+  <data name="Dy.MinFat" xml:space="preserve"><value>Minimum average fat</value></data>
+  <data name="Dy.ConfirmBonus" xml:space="preserve"><value>Add this bonus to every eligible member?</value></data>
+  <data name="Dy.BonusGiven" xml:space="preserve"><value>Members given a bonus</value></data>
+  <data name="Dy.ToUnion" xml:space="preserve"><value>Sent to union</value></data>
+  <data name="Dy.ToCustomers" xml:space="preserve"><value>Given to customers</value></data>
+  <data name="Dy.Gap" xml:space="preserve"><value>Milk not accounted for</value></data>
+  <data name="Dy.GapHint" xml:space="preserve"><value>Collected minus union and customers. Includes milk used for products.</value></data>
+  <data name="Dy.BankList" xml:space="preserve"><value>Bank list (CSV)</value></data>
+  <data name="Dy.PayAllHint" xml:space="preserve"><value>Pay the money yourself, then tick the members and record it. This does not transfer money.</value></data>
+  <data name="Dy.RecordPaid" xml:space="preserve"><value>Record as paid</value></data>
+  <data name="Dy.ConfirmPayAll" xml:space="preserve"><value>Record these members as paid?</value></data>
+  <data name="Dy.ChooseMember" xml:space="preserve"><value>Choose at least one member.</value></data>
+  <data name="Dy.Installment" xml:space="preserve"><value>Advance installment per bill (₹)</value></data>
+  <data name="Dy.Alerts" xml:space="preserve"><value>Please check</value></data>
+  <data name="Dy.LowFat" xml:space="preserve"><value>Fat lower than usual</value></data>
+  <data name="Dy.LowSnf" xml:space="preserve"><value>SNF lower than usual</value></data>
+  <data name="Dy.LessMilk" xml:space="preserve"><value>Much less milk</value></data>
+  <data name="Dy.AlertHint" xml:space="preserve"><value>A change is not proof of anything. Check the milk and ask the member.</value></data>
+  <data name="Dy.Staff" xml:space="preserve"><value>Collection staff</value></data>
+  <data name="Dy.StaffHint" xml:space="preserve"><value>Staff sign in with their mobile number and can only record milk. They cannot see balances or change rates.</value></data>
+  <data name="Dy.AddStaff" xml:space="preserve"><value>Add staff</value></data>
+  <data name="Dy.StaffLimit" xml:space="preserve"><value>At most 5 staff accounts.</value></data>
+  <data name="Dy.WeakPassword" xml:space="preserve"><value>Use a stronger password (capital, small letter, number).</value></data>
+  <data name="Dy.LinkCode" xml:space="preserve"><value>Linking code</value></data>
+  <data name="Dy.LinkHint" xml:space="preserve"><value>Give this code to the member. They enter it in My dairy milk to see their account.</value></data>
+  <data name="Dy.Linked" xml:space="preserve"><value>Account linked</value></data>
+  <data name="Dy.NewCode" xml:space="preserve"><value>New code</value></data>
+  <data name="Dy.ConfirmNewCode" xml:space="preserve"><value>The member will be disconnected and must enter the new code. Continue?</value></data>
+  <data name="Dy.Card" xml:space="preserve"><value>Member card</value></data>
+  <data name="Dy.EnterCode" xml:space="preserve"><value>A dairy has your number. Enter the 6-digit code it gave you.</value></data>
+  <data name="Dy.LinkButton" xml:space="preserve"><value>Connect</value></data>
+  <data name="Dy.BadCode" xml:space="preserve"><value>The code does not match.</value></data>
+  <data name="Dy.Speak" xml:space="preserve"><value>Speak</value></data>
+  <data name="Dy.SpeakHint" xml:space="preserve"><value>Press Speak and answer one figure at a time: code, litres, fat, SNF. Say &quot;save&quot; at the end, or &quot;back&quot; to correct.</value></data>
+  <data name="Dy.AskCode" xml:space="preserve"><value>Say the member code</value></data>
+  <data name="Dy.AskLitres" xml:space="preserve"><value>Say the litres</value></data>
+  <data name="Dy.AskFat" xml:space="preserve"><value>Say the fat</value></data>
+  <data name="Dy.AskSnf" xml:space="preserve"><value>Say the SNF, or &quot;yes&quot; to keep it</value></data>
+  <data name="Dy.AskSave" xml:space="preserve"><value>Check the figures, then say &quot;save&quot;</value></data>
+  <data name="Dy.NoMic" xml:space="preserve"><value>Speaking works in the Chrome browser.</value></data>
+  <data name="Dy.MicBlocked" xml:space="preserve"><value>The microphone is blocked. Allow it in the browser (needs https).</value></data>
+  <data name="Dy.MicNet" xml:space="preserve"><value>Voice needs the internet. Type the figures for now.</value></data>
+  <data name="Dy.LastTime" xml:space="preserve"><value>Last time</value></data>
+  <data name="Dy.SameAgain" xml:space="preserve"><value>Fill the same</value></data>
+  <data name="Dy.CodeFixed" xml:space="preserve"><value>The code is given automatically and never changes.</value></data>
+  <data name="Dy.NextCode" xml:space="preserve"><value>This member's code will be</value></data>
+  <data name="Dy.More" xml:space="preserve"><value>More details (optional)</value></data>
+  <data name="Dy.RateEasy" xml:space="preserve"><value>Just type your price and press Save</value></data>
+  <data name="Dy.RateEasyHint" xml:space="preserve"><value>Fat, SNF and the steps are already filled with usual values. Change them only if your dairy uses different ones.</value></data>
+  <data name="Dy.RateMissing" xml:space="preserve"><value>Price not set</value></data>
+  <data name="Dy.PriceFor" xml:space="preserve"><value>Price of milk at fat / SNF</value></data>
+  <data name="Dy.RateAdvanced" xml:space="preserve"><value>Change fat, SNF or steps</value></data>
+  <data name="Dy.RateHistory" xml:space="preserve"><value>Saved rates</value></data>
+  <data name="Dy.HowIn" xml:space="preserve"><value>Feed arrived: press &quot;Came in&quot;</value></data>
+  <data name="Dy.HowGive" xml:space="preserve"><value>Gave it to a member: press &quot;Give to member&quot;</value></data>
+  <data name="Dy.HowBill" xml:space="preserve"><value>The money is taken from their milk bill by itself</value></data>
+  <data name="Dy.StockItems" xml:space="preserve"><value>Items</value></data>
+  <data name="Dy.StockValue" xml:space="preserve"><value>Value of stock</value></data>
+  <data name="Dy.RunningOut" xml:space="preserve"><value>Running out</value></data>
+  <data name="Dy.StockIn" xml:space="preserve"><value>Came in</value></data>
+  <data name="Dy.GiveMember" xml:space="preserve"><value>Give to member</value></data>
+  <data name="Dy.StockOut" xml:space="preserve"><value>Spoiled / reduce</value></data>
+  <data name="Dy.HowMuchCame" xml:space="preserve"><value>How much came</value></data>
+  <data name="Dy.WhichMember" xml:space="preserve"><value>Which member</value></data>
+  <data name="Dy.StockOutHint" xml:space="preserve"><value>Why it is less</value></data>
+  <data name="Dy.PickItem" xml:space="preserve"><value>Press a name, then enter quantity and price.</value></data>
+  <data name="Dy.HaveNow" xml:space="preserve"><value>How much you have now</value></data>
+  <data name="Dy.StockLog" xml:space="preserve"><value>In and out record</value></data>
+  <data name="Dy.SayAgain" xml:space="preserve"><value>Say it again</value></data>
+  <data name="Dy.Scan" xml:space="preserve"><value>Scan card</value></data>
+  <data name="Dy.NotYet" xml:space="preserve"><value>No milk yet this shift</value></data>
+  <data name="Dy.LastReceipt" xml:space="preserve"><value>Print last receipt</value></data>
+  <data name="Dy.Receipt" xml:space="preserve"><value>Receipt</value></data>
+  <data name="Dy.OfflineQueued" xml:space="preserve"><value>Waiting to be sent</value></data>
+  <data name="Dy.SavedOffline" xml:space="preserve"><value>Saved on this phone. It will be sent when the network returns.</value></data>
+  <data name="Dy.AnimalProfit" xml:space="preserve"><value>Profit per animal</value></data>
+  <data name="Dy.AnimalHint" xml:space="preserve"><value>Uses your own Milk and Vet records: sold litres × rate, minus feeding and treatment costs.</value></data>
+  <data name="Dy.FeedCost" xml:space="preserve"><value>Feed</value></data>
+  <data name="Dy.CareCost" xml:space="preserve"><value>Treatment</value></data>
+  <data name="Dy.CallVet" xml:space="preserve"><value>Call a vet</value></data>
+  <data name="Dy.History" xml:space="preserve"><value>Full history</value></data>
+  <data name="Dy.AllTypes" xml:space="preserve"><value>All entries</value></data>
+  <data name="Dy.LineMilk" xml:space="preserve"><value>Milk</value></data>
+  <data name="Dy.LineAdvance" xml:space="preserve"><value>Advance taken</value></data>
+  <data name="Dy.LineFeed" xml:space="preserve"><value>Feed and purchases</value></data>
+  <data name="Dy.LineDeduction" xml:space="preserve"><value>Other deductions</value></data>
+  <data name="Dy.LineBonus" xml:space="preserve"><value>Bonus</value></data>
+  <data name="Dy.LinePayment" xml:space="preserve"><value>Money received</value></data>
+  <data name="Dy.DairyOwes" xml:space="preserve"><value>The dairy has to pay</value></data>
+  <data name="Dy.MemberOwes" xml:space="preserve"><value>To be returned to the dairy</value></data>
+  <data name="Dy.Entered" xml:space="preserve"><value>Entered</value></data>
+  <data name="Dy.Removed" xml:space="preserve"><value>Removed</value></data>
+  <data name="Dy.Upi" xml:space="preserve"><value>UPI</value></data>
+  <data name="Dy.Requests" xml:space="preserve"><value>Member requests</value></data>
+  <data name="Dy.AskDairy" xml:space="preserve"><value>Ask the dairy</value></data>
+  <data name="Dy.ReqAdvance" xml:space="preserve"><value>Need an advance</value></data>
+  <data name="Dy.ReqFeed" xml:space="preserve"><value>Need cattle feed</value></data>
+  <data name="Dy.ReqComplaint" xml:space="preserve"><value>An entry is wrong</value></data>
+  <data name="Dy.ReqOther" xml:space="preserve"><value>Something else</value></data>
+  <data name="Dy.StatusPending" xml:space="preserve"><value>Waiting</value></data>
+  <data name="Dy.StatusAccepted" xml:space="preserve"><value>Accepted</value></data>
+  <data name="Dy.StatusRejected" xml:space="preserve"><value>Rejected</value></data>
+  <data name="Dy.Reply" xml:space="preserve"><value>Reply</value></data>
+  <data name="Dy.Accept" xml:space="preserve"><value>Accept</value></data>
+  <data name="Dy.Reject" xml:space="preserve"><value>Reject</value></data>
+  <data name="Dy.AdvanceHint" xml:space="preserve"><value>Accepting records this amount as an advance. Enter 0 to accept without recording it.</value></data>
+  <data name="Dy.Answered" xml:space="preserve"><value>This request has already been answered.</value></data>
+  <data name="Dy.TooMany" xml:space="preserve"><value>Wait for the dairy to answer your earlier requests.</value></data>
+  <data name="Dy.RequestSent" xml:space="preserve"><value>Sent to the dairy.</value></data>
+  <data name="Dy.NotifyRequest" xml:space="preserve"><value>New request from a member</value></data>
+  <data name="Dy.NotifyAccepted" xml:space="preserve"><value>The dairy accepted your request</value></data>
+  <data name="Dy.NotifyRejected" xml:space="preserve"><value>The dairy rejected your request</value></data>
+  <data name="Acc.Dairy" xml:space="preserve"><value>Milk dairy</value></data>
+  <data name="Dy.Title" xml:space="preserve"><value>Dairy management</value></data>
+  <data name="Dy.Collect" xml:space="preserve"><value>Milk collection</value></data>
+  <data name="Dy.Members" xml:space="preserve"><value>Members</value></data>
+  <data name="Dy.Customers" xml:space="preserve"><value>Milk customers</value></data>
+  <data name="Dy.Sales" xml:space="preserve"><value>Sales</value></data>
+  <data name="Dy.Stock" xml:space="preserve"><value>Feed &amp; stock</value></data>
+  <data name="Dy.Rates" xml:space="preserve"><value>Rate chart</value></data>
+  <data name="Dy.Reports" xml:space="preserve"><value>Bills &amp; reports</value></data>
+  <data name="Dy.Messages" xml:space="preserve"><value>Messages</value></data>
+  <data name="Dy.Settings" xml:space="preserve"><value>Dairy details</value></data>
+  <data name="Dy.MyMilk" xml:space="preserve"><value>My dairy milk</value></data>
+  <data name="Dy.TodayMilk" xml:space="preserve"><value>Today's milk</value></data>
+  <data name="Dy.TodayAmount" xml:space="preserve"><value>Today's milk value</value></data>
+  <data name="Dy.AvgFat" xml:space="preserve"><value>Average fat</value></data>
+  <data name="Dy.ToPay" xml:space="preserve"><value>To pay members</value></data>
+  <data name="Dy.ToReceive" xml:space="preserve"><value>To receive</value></data>
+  <data name="Dy.CustomerToday" xml:space="preserve"><value>Delivered today:</value></data>
+  <data name="Dy.Last14" xml:space="preserve"><value>Milk in the last 14 days (litres)</value></data>
+  <data name="Dy.LowStock" xml:space="preserve"><value>Low stock</value></data>
+  <data name="Dy.Cow" xml:space="preserve"><value>Cow</value></data>
+  <data name="Dy.Buffalo" xml:space="preserve"><value>Buffalo</value></data>
+  <data name="Dy.ShiftMorning" xml:space="preserve"><value>Morning</value></data>
+  <data name="Dy.ShiftEvening" xml:space="preserve"><value>Evening</value></data>
+  <data name="Dy.Show" xml:space="preserve"><value>Show</value></data>
+  <data name="Dy.Code" xml:space="preserve"><value>Code</value></data>
+  <data name="Dy.MilkType" xml:space="preserve"><value>Milk type</value></data>
+  <data name="Dy.Litres" xml:space="preserve"><value>Litres</value></data>
+  <data name="Dy.Rate" xml:space="preserve"><value>Rate (₹/L)</value></data>
+  <data name="Dy.Delete" xml:space="preserve"><value>Remove</value></data>
+  <data name="Dy.ConfirmDelete" xml:space="preserve"><value>Remove this entry?</value></data>
+  <data name="Dy.NoMember" xml:space="preserve"><value>No active member has this code.</value></data>
+  <data name="Dy.BadEntry" xml:space="preserve"><value>Please check the values entered.</value></data>
+  <data name="Dy.NoRate" xml:space="preserve"><value>Add a rate for this milk type first.</value></data>
+  <data name="Dy.Already" xml:space="preserve"><value>This entry is already recorded. Remove it to enter again.</value></data>
+  <data name="Dy.NewMember" xml:space="preserve"><value>New member</value></data>
+  <data name="Dy.PhoneHint" xml:space="preserve"><value>If the mobile number matches a registered farmer, they see their milk in their own account.</value></data>
+  <data name="Dy.Search" xml:space="preserve"><value>Code, name or mobile</value></data>
+  <data name="Dy.Registered" xml:space="preserve"><value>Registered farmer</value></data>
+  <data name="Dy.Inactive" xml:space="preserve"><value>Inactive</value></data>
+  <data name="Dy.Active" xml:space="preserve"><value>Active</value></data>
+  <data name="Dy.CodeUsed" xml:space="preserve"><value>This code belongs to another member.</value></data>
+  <data name="Dy.Bank" xml:space="preserve"><value>Bank details</value></data>
+  <data name="Dy.Print" xml:space="preserve"><value>Print / PDF</value></data>
+  <data name="Dy.MilkAmount" xml:space="preserve"><value>Milk amount</value></data>
+  <data name="Dy.Cuts" xml:space="preserve"><value>Deductions</value></data>
+  <data name="Dy.Paid" xml:space="preserve"><value>Paid</value></data>
+  <data name="Dy.Balance" xml:space="preserve"><value>Balance</value></data>
+  <data name="Dy.Opening" xml:space="preserve"><value>Previous balance</value></data>
+  <data name="Dy.Pay" xml:space="preserve"><value>Record payment to member</value></data>
+  <data name="Dy.Mode" xml:space="preserve"><value>Mode</value></data>
+  <data name="Dy.Cash" xml:space="preserve"><value>Cash</value></data>
+  <data name="Dy.Note" xml:space="preserve"><value>Note</value></data>
+  <data name="Dy.Adjust" xml:space="preserve"><value>Advance, feed, deduction or bonus</value></data>
+  <data name="Dy.Kind" xml:space="preserve"><value>Type</value></data>
+  <data name="Dy.AdjAdvance" xml:space="preserve"><value>Advance</value></data>
+  <data name="Dy.AdjFeed" xml:space="preserve"><value>Cattle feed</value></data>
+  <data name="Dy.AdjDeduction" xml:space="preserve"><value>Other deduction</value></data>
+  <data name="Dy.AdjBonus" xml:space="preserve"><value>Bonus</value></data>
+  <data name="Dy.FeedItem" xml:space="preserve"><value>Item from stock</value></data>
+  <data name="Dy.Qty" xml:space="preserve"><value>Quantity</value></data>
+  <data name="Dy.FeedHint" xml:space="preserve"><value>For feed, pick the item and quantity; leave amount 0 to use the stock price.</value></data>
+  <data name="Dy.NoStock" xml:space="preserve"><value>Not enough stock.</value></data>
+  <data name="Dy.Undo" xml:space="preserve"><value>Remove a wrong entry</value></data>
+  <data name="Dy.EditMember" xml:space="preserve"><value>Edit details</value></data>
+  <data name="Dy.DeliverToday" xml:space="preserve"><value>Mark today's milk for all</value></data>
+  <data name="Dy.DeliverHint" xml:space="preserve"><value>Enter holidays first; they are kept.</value></data>
+  <data name="Dy.NewCustomer" xml:space="preserve"><value>New customer</value></data>
+  <data name="Dy.Address" xml:space="preserve"><value>Address</value></data>
+  <data name="Dy.DailyLitres" xml:space="preserve"><value>Daily litres</value></data>
+  <data name="Dy.MonthBill" xml:space="preserve"><value>This month's bill</value></data>
+  <data name="Dy.Holidays" xml:space="preserve"><value>Holidays</value></data>
+  <data name="Dy.Delivery" xml:space="preserve"><value>Milk for one day</value></data>
+  <data name="Dy.HolidayHint" xml:space="preserve"><value>Enter 0 litres for a holiday.</value></data>
+  <data name="Dy.Received" xml:space="preserve"><value>Money received</value></data>
+  <data name="Dy.SaleUnion" xml:space="preserve"><value>Sent to union</value></data>
+  <data name="Dy.SaleProduct" xml:space="preserve"><value>Dairy products</value></data>
+  <data name="Dy.SaleOther" xml:space="preserve"><value>Other sale</value></data>
+  <data name="Dy.Item" xml:space="preserve"><value>Item</value></data>
+  <data name="Dy.NewItem" xml:space="preserve"><value>New item</value></data>
+  <data name="Dy.Unit" xml:space="preserve"><value>Unit</value></data>
+  <data name="Dy.MinQty" xml:space="preserve"><value>Alert below</value></data>
+  <data name="Dy.Price" xml:space="preserve"><value>Price per unit</value></data>
+  <data name="Dy.MoveHint" xml:space="preserve"><value>+ in, - out</value></data>
+  <data name="Dy.RateHint" xml:space="preserve"><value>Rate at the base fat and SNF, and the amount added or removed for every 0.1 above or below.</value></data>
+  <data name="Dy.From" xml:space="preserve"><value>Applies from</value></data>
+  <data name="Dy.BaseFat" xml:space="preserve"><value>Base fat</value></data>
+  <data name="Dy.BaseSnf" xml:space="preserve"><value>Base SNF</value></data>
+  <data name="Dy.BaseRate" xml:space="preserve"><value>Base rate (₹)</value></data>
+  <data name="Dy.FatStep" xml:space="preserve"><value>Per 0.1 fat (₹)</value></data>
+  <data name="Dy.SnfStep" xml:space="preserve"><value>Per 0.1 SNF (₹)</value></data>
+  <data name="Dy.Chart" xml:space="preserve"><value>Show chart</value></data>
+  <data name="Dy.MilkCost" xml:space="preserve"><value>Milk purchase</value></data>
+  <data name="Dy.Income" xml:space="preserve"><value>Sales income</value></data>
+  <data name="Dy.Margin" xml:space="preserve"><value>Difference (before expenses)</value></data>
+  <data name="Dy.Bills" xml:space="preserve"><value>Member bills</value></data>
+  <data name="Dy.Daily" xml:space="preserve"><value>Daily collection</value></data>
+  <data name="Dy.Message" xml:space="preserve"><value>Message</value></data>
+  <data name="Dy.MessageHint" xml:space="preserve"><value>Choose nobody to send to all. Registered farmers get it in the app with sound; others can be sent by WhatsApp after you press Send.</value></data>
+  <data name="Dy.AllMembers" xml:space="preserve"><value>Select all</value></data>
+  <data name="Dy.Send" xml:space="preserve"><value>Send</value></data>
+  <data name="Dy.SentCount" xml:space="preserve"><value>Sent in the app to registered farmers</value></data>
+  <data name="Dy.DairyName" xml:space="preserve"><value>Dairy name</value></data>
+  <data name="Dy.Cycle" xml:space="preserve"><value>Payment cycle (days)</value></data>
+  <data name="Dy.NotLinked" xml:space="preserve"><value>No dairy has added your mobile number yet. Ask your dairy to add the number you registered with.</value></data>
+  <data name="Dy.NotifyMilk" xml:space="preserve"><value>Milk recorded at the dairy</value></data>
+  <data name="Dy.NotifyAccount" xml:space="preserve"><value>Dairy account entry</value></data>
+  <data name="Dy.NotifyPaid" xml:space="preserve"><value>Dairy payment</value></data>
+  <data name="Dy.NotifyMessage" xml:space="preserve"><value>Message from your dairy</value></data>
+  <data name="Sub.DairyAbout" xml:space="preserve"><value>Everything a milk dairy needs, on your phone.</value></data>
+  <data name="Sub.Dairy1" xml:space="preserve"><value>Milk collection with fat and SNF rates</value></data>
+  <data name="Sub.Dairy2" xml:space="preserve"><value>Member bills, advances, feed and payments</value></data>
+  <data name="Sub.Dairy3" xml:space="preserve"><value>Daily milk customers and monthly bills</value></data>
+  <data name="Sub.Dairy4" xml:space="preserve"><value>Sales and feed stock</value></data>
+  <data name="Sub.Dairy5" xml:space="preserve"><value>Reports, Excel and print</value></data>
+  <data name="Sub.Dairy6" xml:space="preserve"><value>Messages to members</value></data>
+  <data name="Chat.D1" xml:space="preserve"><value>How can I improve milk fat and SNF?</value></data>
+  <data name="Chat.D2" xml:space="preserve"><value>How to keep milk fresh until collection?</value></data>
+  <data name="Chat.D3" xml:space="preserve"><value>How should I plan cattle feed stock?</value></data>
+  <data name="Help.DQ1" xml:space="preserve"><value>How do I start?</value></data>
+  <data name="Help.DA1" xml:space="preserve"><value>Fill Dairy details, then the Rate chart, then add Members. After that, collection is ready.</value></data>
+  <data name="Help.DQ2" xml:space="preserve"><value>How do I record milk quickly?</value></data>
+  <data name="Help.DA2" xml:space="preserve"><value>In Milk collection type the member code, litres and fat, then press Enter. The rate and amount are worked out.</value></data>
+  <data name="Help.DQ3" xml:space="preserve"><value>What if I entered it wrong?</value></data>
+  <data name="Help.DA3" xml:space="preserve"><value>Remove it with ✕ and enter it again.</value></data>
+  <data name="Help.DQ4" xml:space="preserve"><value>How is a member's bill made?</value></data>
+  <data name="Help.DA4" xml:space="preserve"><value>Previous balance + milk + bonus - advance, feed and deductions - money paid. Open the member or Bills &amp; reports and print.</value></data>
+  <data name="Help.DQ5" xml:space="preserve"><value>Can a farmer see this?</value></data>
+  <data name="Help.DA5" xml:space="preserve"><value>Yes, if they registered with the same mobile number. They see only their own milk at your dairy.</value></data>
+  <data name="Help.DQ6" xml:space="preserve"><value>Can another dairy see my records?</value></data>
+  <data name="Help.DA6" xml:space="preserve"><value>No. Each dairy sees only its own records, even when a farmer gives milk to several dairies.</value></data>
+  <data name="Help.FDQ" xml:space="preserve"><value>Where do I see my dairy milk?</value></data>
+  <data name="Help.FDA" xml:space="preserve"><value>Open My dairy milk. Every dairy that added your registered mobile number appears there, each with its own account.</value></data>
+  <data name="Chat.V2" xml:space="preserve"><value>How much do farmers owe me?</value></data>
+  <data name="Chat.V3" xml:space="preserve"><value>How much did I earn this month?</value></data>
+  <data name="Chat.V4" xml:space="preserve"><value>Which medicines are running out?</value></data>
+  <data name="Chat.VNote" xml:space="preserve"><value>Answers about your visits, dues, bills and stock come from your records. Other answers are AI suggestions; do not rely on them for drug doses.</value></data>
+  <data name="Error" xml:space="preserve"><value>Error</value></data>
+  <data name="Offer" xml:space="preserve"><value>Offer</value></data>
+  <data name="Pay" xml:space="preserve"><value>Pay</value></data>
+  <data name="Qb.Title" xml:space="preserve"><value>Quick bill</value></data>
+  <data name="Qb.Full" xml:space="preserve"><value>Full bill form</value></data>
+  <data name="Qb.Next" xml:space="preserve"><value>Next quick bill</value></data>
+  <data name="Qb.PaidAll" xml:space="preserve"><value>Fully paid</value></data>
+  <data name="Qb.Credit" xml:space="preserve"><value>Udhari</value></data>
+  <data name="Qb.Save" xml:space="preserve"><value>Save bill</value></data>
+  <data name="Qb.Clear" xml:space="preserve"><value>Clear</value></data>
+  <data name="Qb.FindCustomer" xml:space="preserve"><value>Find customer by name or mobile</value></data>
+  <data name="Qb.NewCustomer" xml:space="preserve"><value>New customer — type the name below</value></data>
+  <data name="Qb.OldDue" xml:space="preserve"><value>Previous balance</value></data>
+  <data name="Field.FarmerPhone" xml:space="preserve"><value>Mobile number</value></data>
+  <data name="Stk.Edit" xml:space="preserve"><value>Change</value></data>
+  <data name="Stk.Now" xml:space="preserve"><value>Stock now</value></data>
+  <data name="Stk.Why" xml:space="preserve"><value>Reason</value></data>
+  <data name="Stk.Camera" xml:space="preserve"><value>Take a photo (optional)</value></data>
+  <data name="Stk.Gallery" xml:space="preserve"><value>Or choose a photo</value></data>
+  <data name="Stk.Log" xml:space="preserve"><value>Stock history</value></data>
+  <data name="Stk.R.Manual" xml:space="preserve"><value>Changed by hand</value></data>
+  <data name="Stk.R.Purchase" xml:space="preserve"><value>Purchase</value></data>
+  <data name="Stk.R.Bill" xml:space="preserve"><value>Used on a bill</value></data>
+  <data name="Stk.R.BillDeleted" xml:space="preserve"><value>Bill removed</value></data>
+  <data name="Stk.R.PurchaseDeleted" xml:space="preserve"><value>Purchase removed</value></data>
+  <data name="Khata.About" xml:space="preserve"><value>Who owes you and whom you owe, all in one book. Tap a name to see every entry.</value></data>
+  <data name="Sub.VetTitle" xml:space="preserve"><value>Plan for veterinary doctors</value></data>
+  <data name="Sub.VetAbout" xml:space="preserve"><value>Made for your practice: bills, medicine stock, visits and farmer accounts.</value></data>
+  <data name="Sub.Vet1" xml:space="preserve"><value>Quick and full bills, print and WhatsApp</value></data>
+  <data name="Sub.Vet2" xml:space="preserve"><value>Medicine stock, purchases and expiry</value></data>
+  <data name="Sub.Vet3" xml:space="preserve"><value>Visit requests from farmers, with photos</value></data>
+  <data name="Sub.Vet4" xml:space="preserve"><value>Udhari, dues and payment receipts</value></data>
+  <data name="Sub.Vet5" xml:space="preserve"><value>Treatment history of every animal</value></data>
+  <data name="Sub.Vet6" xml:space="preserve"><value>Next dose reminders and artificial insemination</value></data>
+  <data name="Sub.Vet7" xml:space="preserve"><value>Monthly report</value></data>
+  <data name="Sub.Vet8" xml:space="preserve"><value>Your card in the farmers' doctor list</value></data>
+  <data name="Help.VQ1" xml:space="preserve"><value>How do I make a quick bill?</value></data>
+  <data name="Help.VA1" xml:space="preserve"><value>Open Quick bill, find the farmer by name or mobile, choose the illness and medicines, then save.</value></data>
+  <data name="Help.VQ2" xml:space="preserve"><value>How do I correct the medicine stock?</value></data>
+  <data name="Help.VA2" xml:space="preserve"><value>In Medicine stock press Change next to the medicine, enter what is really there and a reason. Every change is kept in the history.</value></data>
+  <data name="Help.VQ3" xml:space="preserve"><value>A farmer says they paid me. What do I do?</value></data>
+  <data name="Help.VA3" xml:space="preserve"><value>Open Payment receipts and press Money received or Not received. The balance changes only after you confirm.</value></data>
+  <data name="Help.VQ4" xml:space="preserve"><value>Where are visit requests?</value></data>
+  <data name="Help.VA4" xml:space="preserve"><value>In Visit requests. Accept or refuse, and make the bill from the same request.</value></data>
+  <data name="Help.VQ5" xml:space="preserve"><value>How do farmers find me?</value></data>
+  <data name="Help.VA5" xml:space="preserve"><value>Fill your doctor profile. After the administrator approves it, farmers of your taluka or village can see it.</value></data>
+  <data name="Help.VQ6" xml:space="preserve"><value>How do I remember the next dose?</value></data>
+  <data name="Help.VA6" xml:space="preserve"><value>Enter the next date on the full bill. You and the farmer are reminded.</value></data>
+  <data name="Help.VQ7" xml:space="preserve"><value>Can I bill without internet?</value></data>
+  <data name="Help.VA7" xml:space="preserve"><value>The full bill form keeps a draft on your phone. Save it when the internet is back.</value></data>
+  <data name="Help.VQ8" xml:space="preserve"><value>Who can see my records?</value></data>
+  <data name="Help.VA8" xml:space="preserve"><value>Only you. A farmer sees just the bills and payments made for them.</value></data>
+  <data name="Help.AQ1" xml:space="preserve"><value>How do I choose which menus a user sees?</value></data>
+  <data name="Help.AA1" xml:space="preserve"><value>Users → Menus, tick what they should see and save.</value></data>
+  <data name="Help.AQ2" xml:space="preserve"><value>How do I approve a veterinary doctor?</value></data>
+  <data name="Help.AA2" xml:space="preserve"><value>Open Verify, check the registration number and press Approve.</value></data>
+  <data name="Help.AQ3" xml:space="preserve"><value>How do I give a user a paid plan?</value></data>
+  <data name="Help.AA3" xml:space="preserve"><value>In Users choose the plan next to the name and press the button.</value></data>
+  <data name="Help.AQ4" xml:space="preserve"><value>How do I change what a role may do?</value></data>
+  <data name="Help.AA4" xml:space="preserve"><value>Roles → Permissions. It applies after the users sign in again.</value></data>
+  <data name="Ui.AddFirst" xml:space="preserve"><value>The list is empty — tap here to add one first</value></data>
+  <data name="Plot" xml:space="preserve"><value>Choose a plot</value></data>
+  <data name="Enter a commodity and a positive price." xml:space="preserve"><value>Enter a commodity and a positive price.</value></data>
+  <data name="Payment could not be verified." xml:space="preserve"><value>Payment could not be verified.</value></data>
+  <data name="Code 3-30 letters/digits, percent 1-100, uses 1-100000, days 1-730." xml:space="preserve"><value>Code 3-30 letters/digits, percent 1-100, uses 1-100000, days 1-730.</value></data>
+  <data name="Regulated products (e.g. pesticides) can only be listed by a verified shop with a licence number" xml:space="preserve"><value>Regulated products (e.g. pesticides) can only be listed by a verified shop with a licence number</value></data>
+  <data name="Field.WorkerId" xml:space="preserve"><value>Worker</value></data>
+  <data name="Field.CropId" xml:space="preserve"><value>Crop</value></data>
+  <data name="Field.PlotId" xml:space="preserve"><value>Plot</value></data>
+  <data name="Upi.Id" xml:space="preserve"><value>Your UPI ID (a QR code appears on bills)</value></data>
+  <data name="Upi.Scan" xml:space="preserve"><value>Scan and pay</value></data>
+  <data name="Upi.Open" xml:space="preserve"><value>Pay with a UPI app</value></data>
+  <data name="Upi.Hint" xml:space="preserve"><value>Money goes straight to the doctor. The app cannot see it: record the payment afterwards and the doctor confirms it.</value></data>
+  <data name="Rem.Title" xml:space="preserve"><value>Village vaccination reminder</value></data>
+  <data name="Rem.Show" xml:space="preserve"><value>Show farmers</value></data>
+  <data name="Rem.Count" xml:space="preserve"><value>{0} farmers in this village, {1} of them use the app</value></data>
+  <data name="Rem.Vaccine" xml:space="preserve"><value>Vaccine / for which disease</value></data>
+  <data name="Rem.Message" xml:space="preserve"><value>Extra message</value></data>
+  <data name="Rem.MessageHint" xml:space="preserve"><value>e.g. 9 am at the panchayat office</value></data>
+  <data name="Rem.Send" xml:space="preserve"><value>Send reminder to app users</value></data>
+  <data name="Rem.Sent" xml:space="preserve"><value>Reminder sent to {0} farmers in the app. Anyone already reminded was not disturbed again.</value></data>
+  <data name="Rem.NoApp" xml:space="preserve"><value>For farmers without the app, press WhatsApp or SMS and send it from your own phone.</value></data>
+  <data name="Rem.Prepare" xml:space="preserve"><value>Prepare WhatsApp / SMS</value></data>
+  <data name="Rem.HasApp" xml:space="preserve"><value>Uses the app</value></data>
+  <data name="Rem.NoVillage" xml:space="preserve"><value>No village yet. Write the farmer's village and mobile number on the bill.</value></data>
+  <data name="Rem.Fill" xml:space="preserve"><value>Choose the village, write the vaccine and a date from today.</value></data>
+  <data name="Rem.NotVerified" xml:space="preserve"><value>App reminders can be sent after the administrator approves your profile. WhatsApp and SMS work now.</value></data>
+  <data name="Rem.V.Fmd" xml:space="preserve"><value>Foot and mouth disease (FMD)</value></data>
+  <data name="Rem.V.Hs" xml:space="preserve"><value>Haemorrhagic septicaemia (HS)</value></data>
+  <data name="Rem.V.Bq" xml:space="preserve"><value>Black quarter (BQ)</value></data>
+  <data name="Rem.V.Lsd" xml:space="preserve"><value>Lumpy skin disease</value></data>
+  <data name="Auth.PhoneOrEmail" xml:space="preserve"><value>Mobile number or email</value></data>
+  <data name="Auth.PhoneUsed" xml:space="preserve"><value>An account with this mobile number already exists. Please log in.</value></data>
+  <data name="Auth.EmailOptional" xml:space="preserve"><value>Email (optional)</value></data>
+  <data name="Auth.PhoneShort" xml:space="preserve"><value>Enter a 10 digit mobile number, or give an email.</value></data>
+  <data name="Me.Title" xml:space="preserve"><value>My profile</value></data>
+  <data name="Me.Plan" xml:space="preserve"><value>Plan</value></data>
+  <data name="Me.Since" xml:space="preserve"><value>Member since</value></data>
+  <data name="Me.Privacy" xml:space="preserve"><value>My data and privacy</value></data>
+  <data name="Adm.Schemes" xml:space="preserve"><value>Government schemes</value></data>
+  <data name="Sch.Fetch" xml:space="preserve"><value>Bring new ones now</value></data>
+  <data name="Sch.Manual" xml:space="preserve"><value>Add by hand</value></data>
+  <data name="Sch.Added" xml:space="preserve"><value>{0} new entries are waiting for you.</value></data>
+  <data name="Sch.SentTo" xml:space="preserve"><value>Sent to {0} farmers. It reaches their phones within a few minutes (not at night).</value></data>
+  <data name="Sch.Check" xml:space="preserve"><value>These come from official government news by keyword, so not every entry is a scheme. Open the source, correct the title, and send only what helps farmers. Nothing is sent until you press send.</value></data>
+  <data name="Sch.Waiting" xml:space="preserve"><value>Waiting for your check</value></data>
+  <data name="Sch.Source" xml:space="preserve"><value>Open the official page</value></data>
+  <data name="Sch.Title" xml:space="preserve"><value>Title farmers will see</value></data>
+  <data name="Sch.Info" xml:space="preserve"><value>Short information (optional)</value></data>
+  <data name="Sch.LastDate" xml:space="preserve"><value>Last date to apply (optional)</value></data>
+  <data name="Sch.District" xml:space="preserve"><value>District (empty = everyone)</value></data>
+  <data name="Sch.Send" xml:space="preserve"><value>Checked — send to farmers</value></data>
+  <data name="Sch.Remove" xml:space="preserve"><value>Not useful, remove</value></data>
+  <data name="Sch.Done" xml:space="preserve"><value>Already sent</value></data>
+  <data name="Sch.Count" xml:space="preserve"><value>{0} farmers</value></data>
+  <data name="Sch.NoFeed" xml:space="preserve"><value>The government site could not be reached. Please try again later.</value></data>
+  <data name="Push.SoundOn" xml:space="preserve"><value>Sound: on</value></data>
+  <data name="Push.SoundOff" xml:space="preserve"><value>Sound: off</value></data>
+  <data name="Push.SoundTest" xml:space="preserve"><value>Play sound</value></data>
+  <data name="Push.SoundHelp" xml:space="preserve"><value>While the app is open it chimes for each new notification (tap the page once first). When the app is closed the phone plays its own sound: if it is silent, allow sound for Chrome or KrushiMitra in the phone’s notification settings and check silent / Do Not Disturb.</value></data>
+  <data name="Push.PlanOn" xml:space="preserve"><value>Your plan is active</value></data>
+  <data name="Push.VetApproved" xml:space="preserve"><value>Your doctor profile is approved</value></data>
+  <data name="Push.Reply" xml:space="preserve"><value>New reply to your question</value></data>
+  <data name="Push.Ticket" xml:space="preserve"><value>New support request</value></data>
+  <data name="Push.Signup" xml:space="preserve"><value>New user registered</value></data>
+  <data name="Msg.Title" xml:space="preserve"><value>Message to farmers</value></data>
+  <data name="Msg.Head" xml:space="preserve"><value>Heading</value></data>
+  <data name="Msg.Body" xml:space="preserve"><value>Message</value></data>
+  <data name="Msg.Send" xml:space="preserve"><value>Send to all farmers</value></data>
+  <data name="Msg.Done" xml:space="preserve"><value>Sent to {0} farmers. It reaches their phones within a few minutes (not at night).</value></data>
+  <data name="Ai.Keys" xml:space="preserve"><value>AI and API keys</value></data>
+  <data name="Ai.Note" xml:space="preserve"><value>The key is stored encrypted and is never shown again. Leave the box empty to keep the saved key.</value></data>
+  <data name="Ai.Service" xml:space="preserve"><value>Service</value></data>
+  <data name="Ai.Model" xml:space="preserve"><value>Model name</value></data>
+  <data name="Ai.Url" xml:space="preserve"><value>Server address (not needed for Gemini)</value></data>
+  <data name="Ai.Key" xml:space="preserve"><value>API key</value></data>
+  <data name="Ai.Saved" xml:space="preserve"><value>saved</value></data>
+  <data name="Ai.Save" xml:space="preserve"><value>Save key</value></data>
+  <data name="Ai.Test" xml:space="preserve"><value>Test the AI</value></data>
+  <data name="Ai.Remove" xml:space="preserve"><value>Remove key</value></data>
+  <data name="Ai.Market" xml:space="preserve"><value>Mandi prices key (data.gov.in)</value></data>
+  <data name="Ai.Invalid" xml:space="preserve"><value>Please check the model name, server address and key.</value></data>
+  <data name="Ai.None" xml:space="preserve"><value>No AI key has been added yet.</value></data>
+  <data name="Ai.Works" xml:space="preserve"><value>The AI answered. The key works.</value></data>
+  <data name="Ai.Failed" xml:space="preserve"><value>The AI did not answer:</value></data>
+  <data name="Ai.Status" xml:space="preserve"><value>Current status. Keys can be added here:</value></data>
+  <data name="Plan.New" xml:space="preserve"><value>New plan</value></data>
+  <data name="Plan.Edit" xml:space="preserve"><value>Change plan</value></data>
+  <data name="Plan.Name" xml:space="preserve"><value>Plan name</value></data>
+  <data name="Plan.Code" xml:space="preserve"><value>Short code (English, cannot be changed later)</value></data>
+  <data name="Plan.For" xml:space="preserve"><value>For whom</value></data>
+  <data name="Plan.Price" xml:space="preserve"><value>Price ₹</value></data>
+  <data name="Plan.Days" xml:space="preserve"><value>Valid for (days)</value></data>
+  <data name="Plan.Grace" xml:space="preserve"><value>Extra days after expiry</value></data>
+  <data name="Plan.Ai" xml:space="preserve"><value>AI questions a month</value></data>
+  <data name="Plan.Active" xml:space="preserve"><value>On sale</value></data>
+  <data name="Plan.Off" xml:space="preserve"><value>Stopped</value></data>
+  <data name="Plan.Save" xml:space="preserve"><value>Save plan</value></data>
+  <data name="Plan.CodeUsed" xml:space="preserve"><value>Another plan already has this code.</value></data>
+  <data name="Plan.FreeFixed" xml:space="preserve"><value>The free plan must stay free and on.</value></data>
+  <data name="Plan.Note" xml:space="preserve"><value>A change applies at once to everyone already on that plan.</value></data>
+</root>

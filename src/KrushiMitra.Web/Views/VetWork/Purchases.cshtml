@@ -1,0 +1,18 @@
+@model KrushiMitra.Web.Controllers.PurchaseVm
+@{ ViewData["Title"] = L["Vw.Purchases"]; var meds = (List<VetMedicine>)ViewBag.Medicines; var rows = (List<VetPurchase>)ViewBag.Rows; }
+<div class="pagehead"><h1><svg class="i" aria-hidden="true"><use href="/icons/lucide.svg#package"/></svg> @L["Vw.Purchases"]</h1></div>@await Html.PartialAsync("_Msg")@if (TempData["Err"] is string e) { <div class="alert err pop">@L[e]</div> }
+<form asp-action="Purchase" method="post" class="card">@Html.AntiForgeryToken()<div class="formgrid">
+<div><label>@L["Common.Date"]</label><input type="date" name="Date" value="@Model.Date.ToString("yyyy-MM-dd")" /></div>
+<div><label>@L["Vw.Supplier"] *</label><input name="Supplier" list="suppliers" required maxlength="80" /><datalist id="suppliers">@foreach (var s in (List<string>)ViewBag.Suppliers) { <option value="@s"></option> }</datalist></div>
+<div><label>@L["Vw.Medicine"]</label><select name="MedicineId" data-search="@L["Vw.FindMedicine"]" data-none="@L["Vw.NotFound"]"><option value="">— @L["Vw.Choose"] —</option>@foreach (var x in meds) { <option value="@x.Id" data-find="@x.Form">@x.Name (@L["Vw.Form." + x.Form])</option> }</select></div>
+<div><label>@L["Vw.OrNew"]</label><input name="NewMedicine" maxlength="100" /></div>
+<div><label>@L["Vw.FormLabel"]</label><select name="Form">@foreach (var f in KrushiMitra.Web.Controllers.VetWorkController.Forms) { <option value="@f">@L["Vw.Form." + f]</option> }</select></div>
+<div><label>@L["Vw.Qty"] *</label><input name="Quantity" type="number" min="0.01" step="0.01" required /></div>
+<div><label>@L["Vw.BuyRate"] ₹ *</label><input name="Rate" type="number" min="0" step="0.01" required /></div>
+<div><label>@L["Vw.PaidNow"] ₹</label><input name="Paid" type="number" min="0" step="0.01" value="0" /></div>
+<div><label>@L["Vw.SellRate"] ₹</label><input name="SellRate" type="number" min="0" step="0.01" value="0" /></div>
+<div><label>@L["Vc.Expiry"]</label><input name="ExpiryDate" type="date" /></div></div>
+<p style="color:var(--mut);font-size:13px">@L["Vw.PurchaseNote"]</p><button class="btn">@L["Common.Save"]</button></form>
+@if (rows.Any()) { <div class="card tablewrap" style="margin-top:12px"><table><thead><tr><th>@L["Common.Date"]</th><th>@L["Vw.Medicine"]</th><th>@L["Vw.Supplier"]</th><th class="num">@L["Vw.Qty"]</th><th class="num">@L["Vw.Total"]</th><th class="num">@L["Vw.Balance"]</th><th></th></tr></thead><tbody>
+@foreach (var p in rows.Paged(Context)) { <tr><td>@p.Date.ToString("dd-MM-yyyy")</td><td>@p.MedicineName</td><td>@p.Supplier</td><td class="num">@p.Quantity.ToString("0.##")</td><td class="num">₹@p.Total.ToString("N0")</td><td class="num">₹@((p.Total - p.Paid).ToString("N0"))</td><td><form asp-action="DeletePurchase" asp-route-id="@p.Id" method="post">@Html.AntiForgeryToken()<button class="btn sm danger"><svg class="i" role="img" aria-label="✕"><use href="/icons/lucide.svg#x"/></svg></button></form></td></tr> }</tbody></table></div><partial name="_Pager" model='"page"' /> }
+<script src="~/js/medsearch.js" asp-append-version="true"></script>

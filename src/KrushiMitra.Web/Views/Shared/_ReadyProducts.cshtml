@@ -1,0 +1,12 @@
+@using KrushiMitra.Domain.Common
+@using KrushiMitra.Domain.Entities
+@using KrushiMitra.Web.Services
+@model InventoryCategory
+@{
+    var own = ((List<InventoryItem>)ViewBag.Items).Select(i => i.Name).ToHashSet();
+    var ready = ReadyLists.Products(Model).Where(n => !own.Contains(n)).ToList();
+}
+@if (ready.Count > 0)
+{
+    <optgroup label="@L["Rl.Ready"]">@foreach (var n in ready) { <option value="@ReadyLists.ProductId(n)">@n</option> }</optgroup>
+}

@@ -1,0 +1,12 @@
+@using KrushiMitra.Persistence
+@using Microsoft.EntityFrameworkCore
+@inject AppDbContext Db
+@{
+    var used = await Db.Crops.Where(c => c.IsActive).Select(c => c.CropMasterId).ToListAsync();
+    var lang = System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName;
+    var ready = Me.HasPermission(Modules.Crops, "Add") ? (await Db.CropMasters.AsNoTracking().ToListAsync()).Where(c => !used.Contains(c.Id)).OrderBy(c => c.NameEn).ToList() : new();
+}
+@if (ready.Count > 0)
+{
+    <optgroup label="@L["Rl.Ready"]">@foreach (var c in ready) { <option value="@c.Id">@(lang == "mr" ? c.NameMr : lang == "hi" ? c.NameHi : c.NameEn)</option> }</optgroup>
+}

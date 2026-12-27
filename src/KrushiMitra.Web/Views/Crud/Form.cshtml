@@ -1,0 +1,17 @@
+@model KrushiMitra.Web.Controllers.CrudVm
+@using KrushiMitra.Web.Crud
+@{ var s = Model.Spec; ViewData["Title"] = L[s.Title]; string Lbl(Field f) { var k = "F." + f.Name; var r = L[k]; return r.ResourceNotFound ? f.Label : r.Value; }
+   string V(string n) => Model.Values.TryGetValue(n, out var v) ? v : ""; }
+<div class="card"><h1>@s.Icon @L[s.Title]</h1><form method="post">@Html.AntiForgeryToken()
+@foreach (var e in Model.Errors) { var bad = s.Fields.FirstOrDefault(x => x.Name == e.Key); <div class="alert err pop">@(bad == null ? "" : Lbl(bad) + ": ")@L[e.Value]</div> }
+<div class="formgrid">@foreach (var f in s.Fields) { <div><label for="@f.Name">@Lbl(f)@(f.Required ? " *" : "")</label>
+ @switch (f.Kind) {
+  case FK.TextArea: <textarea id="@f.Name" name="@f.Name" rows="3" required="@f.Required">@V(f.Name)</textarea> break;
+  case FK.Bool: <input type="checkbox" id="@f.Name" name="@f.Name" value="true" style="width:auto" checked="@(V(f.Name) == "true")" /> break;
+  case FK.Date: <input type="date" id="@f.Name" name="@f.Name" value="@V(f.Name)" required="@f.Required" /> break;
+  case FK.Int: <input type="number" id="@f.Name" name="@f.Name" step="1" value="@V(f.Name)" required="@f.Required" /> break;
+  case FK.Decimal: <input type="number" id="@f.Name" name="@f.Name" step="0.01" value="@V(f.Name)" required="@f.Required" /> break;
+  case FK.Enum: <select id="@f.Name" name="@f.Name">@foreach (var n in Enum.GetNames(f.EnumType!)) { <option value="@n" selected="@(V(f.Name) == n)">@L.E(n)</option> }</select> break;
+  case FK.Select: <select id="@f.Name" name="@f.Name" required="@f.Required" data-add="@(f.Options == "animals" ? "/m/animals/create" : null)"><option value="">—</option>@foreach (var o in Model.Options[f.Options!]) { <option value="@o.Item1" selected="@(V(f.Name) == o.Item1)">@o.Item2</option> }</select> break;
+  default: var list = KrushiMitra.Web.Services.ReadyLists.For(f.Name); if (list != null) { <partial name="_List" model="list" /> } <input id="@f.Name" name="@f.Name" list="@list" value="@V(f.Name)" maxlength="@f.MaxLen" required="@f.Required" /> break; } </div> }</div>
+<div class="quick" style="margin-top:14px"><button class="btn">@L["Common.Save"]</button><a class="btn ghost" href="/m/@s.Slug">@L["Common.Cancel"]</a></div></form></div>

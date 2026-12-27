@@ -1,0 +1,10 @@
+@model KrushiMitra.Web.Controllers.HarvestVm
+@{ ViewData["Title"] = L["Nav.Harvest"]; }
+<div class="card"><h1>@L["Nav.Harvest"]</h1><form method="post">@Html.AntiForgeryToken() @await Html.PartialAsync("_Errors")<div class="formgrid">
+<div><label asp-for="CropId">@L["Crop.Crop"]</label><select asp-for="CropId" data-add="/Crops/Create">@foreach (var c in (List<Crop>)ViewBag.Crops) { <option value="@c.Id">@c.CropMaster.Local()</option> }<partial name="_ReadyCrops" /></select></div>
+<div><label asp-for="Date">@L["Common.Date"]</label><input asp-for="Date" type="date" /></div>
+<div><label asp-for="QuantityKg">@L["Harvest.Quantity"]</label><input asp-for="QuantityKg" type="number" step="0.01" /></div><div><label asp-for="DamagedKg">@L["Harvest.Damaged"]</label><input asp-for="DamagedKg" type="number" step="0.01" /></div>
+<div><label asp-for="WastageKg">@L["Harvest.Wastage"]</label><input asp-for="WastageKg" type="number" step="0.01" /></div><div><label asp-for="Grade">@L["Harvest.Grade"]</label><input asp-for="Grade" list="rl-grade" /></div>
+<div><label asp-for="LabourCost">@L["Spray.Labour"]</label><input asp-for="LabourCost" type="number" step="1" /></div><div><label asp-for="BatchNumber">@L["Inv.Batch"]</label><input asp-for="BatchNumber" /></div></div>
+<div class="quick" style="margin-top:14px"><button class="btn">@L["Common.Save"]</button><a class="btn ghost" href="/Harvest">@L["Common.Cancel"]</a></div></form></div>
+<partial name="_List" model='"rl-grade"' />

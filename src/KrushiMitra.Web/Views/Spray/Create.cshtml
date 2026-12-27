@@ -1,0 +1,17 @@
+@model KrushiMitra.Web.Controllers.SprayVm
+@{ ViewData["Title"] = L["Nav.Spray"]; }
+<div class="card"><h1>@L["Nav.Spray"]</h1><p class="alert"><svg class="i" aria-hidden="true"><use href="/icons/lucide.svg#triangle-alert"/></svg> @L["Spray.Safety"]</p>
+<form method="post">@Html.AntiForgeryToken() @await Html.PartialAsync("_Errors")<input type="hidden" asp-for="ClientRequestId" />
+<div class="formgrid">
+<div><label asp-for="CropId">@L["Crop.Crop"]</label><select asp-for="CropId" data-add="/Crops/Create">@foreach (var c in (List<Crop>)ViewBag.Crops) { <option value="@c.Id">@c.CropMaster.Local() — @c.Plot?.Name</option> }<partial name="_ReadyCrops" /></select></div>
+<div><label asp-for="SprayDate">@L["Common.Date"]</label><input asp-for="SprayDate" type="date" /></div>
+<div><label asp-for="PestOrDisease">@L["Spray.Pest"]</label><input asp-for="PestOrDisease" list="rl-pest" /></div><div><label asp-for="Reason">@L["Spray.Reason"]</label><input asp-for="Reason" /></div>
+<div><label asp-for="AreaAcres">@L["Farm.Area"]</label><input asp-for="AreaAcres" type="number" step="0.01" /></div><div><label asp-for="WaterLiters">@L["Spray.Water"]</label><input asp-for="WaterLiters" type="number" step="1" /></div>
+<div><label asp-for="InventoryItemId">@L["Spray.Product"]</label><select asp-for="InventoryItemId"><option value="">—</option>@foreach (var i in (List<InventoryItem>)ViewBag.Items) { <option value="@i.Id">@i.Name (@i.StockQuantity.ToString("0.##") @L.E(i.Unit))</option> }<partial name="_ReadyProducts" model="KrushiMitra.Domain.Common.InventoryCategory.AgriProduct" /></select></div>
+<div><label asp-for="Quantity">@L["Spray.Quantity"]</label><input asp-for="Quantity" type="number" step="0.01" /><span asp-validation-for="Quantity" class="text-danger"></span></div>
+<div><label asp-for="Dosage">@L["Dosage (as per label)"]</label><input asp-for="Dosage" /></div>
+<div><label asp-for="LabourCost">@L["Spray.Labour"]</label><input asp-for="LabourCost" type="number" step="1" /></div><div><label asp-for="EquipmentCost">@L["Spray.Equipment"]</label><input asp-for="EquipmentCost" type="number" step="1" /></div><div><label asp-for="TransportCost">@L["Spray.Transport"]</label><input asp-for="TransportCost" type="number" step="1" /></div>
+<div><label asp-for="Weather">@L["Weather"]</label><input asp-for="Weather" /></div><div><label asp-for="NextSprayDate">@L["Spray.Next"]</label><input asp-for="NextSprayDate" type="date" /></div></div>
+<label asp-for="Observations">@L["Common.Notes"]</label><textarea asp-for="Observations" rows="2"></textarea>
+<div class="quick" style="margin-top:14px"><button class="btn">@L["Common.Save"]</button><a class="btn ghost" href="/Spray">@L["Common.Cancel"]</a></div></form></div>
+<partial name="_List" model='"rl-pest"' />

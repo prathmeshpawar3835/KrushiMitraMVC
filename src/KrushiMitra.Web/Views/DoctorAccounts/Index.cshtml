@@ -1,0 +1,16 @@
+@model List<KrushiMitra.Web.Services.VetAccount>
+@{ ViewData["Title"] = L["Vd.Title"]; var own = (List<KrushiMitra.Web.Controllers.OwnDoctor>)ViewBag.Own;
+   var billed = Model.Sum(a => a.Billed) + own.Sum(a => a.Billed); var paid = Model.Sum(a => a.Paid) + own.Sum(a => a.Paid); }
+<div class="pagehead"><h1><svg class="i" aria-hidden="true"><use href="/icons/lucide.svg#notebook-tabs"/></svg> @L["Vd.Title"]</h1><a class="btn alt" href="/Vets"><svg class="i" aria-hidden="true"><use href="/icons/lucide.svg#stethoscope"/></svg> @L["Nav.Vets"]</a></div>@if (TempData["Err"] is string e) { <div class="alert err pop">@L[e]</div> }
+<div class="grid g4" style="margin-bottom:12px"><div class="card kpi"><div class="l">@L["Vw.Total"]</div><div class="v">₹@billed.ToString("N0")</div></div><div class="card kpi"><div class="l">@L["Vd.Paid"]</div><div class="v pos">₹@paid.ToString("N0")</div></div><div class="card kpi"><div class="l">@L["Vw.Balance"]</div><div class="v neg">₹@((billed - paid).ToString("N0"))</div></div></div>
+<div class="grid g2" style="margin-bottom:12px">
+  <partial name="_Pie" model="@(new PieChart(L["Ch.PaidDue"], new() { (L["Vd.Paid"], paid), (L["Ch.Due"], billed - paid) }))" />
+  <partial name="_Pie" model="@(new PieChart(L["Ch.ByDoctor"], Model.Select(a => (a.Vet?.Name ?? "-", a.Billed)).Concat(own.Select(a => (a.Party.Name, a.Billed))).ToList()))" />
+</div>
+<h2>@L["Vd.Registered"]</h2>
+@if (!(bool)ViewBag.HasPhone) { <div class="alert">@L["Vd.NoPhone"]</div> }
+@if (!Model.Any()) { <div class="card empty">@L["Vd.NoneYet"]</div> }
+@foreach (var a in Model.Paged(Context)) { <a class="card row" href="/DoctorAccounts/Vet/@a.VetTenantId"><span><b>@a.Vet?.Name</b><br /><small>@a.Vet?.Phone</small></span><span class="end">@L["Vw.Total"] ₹@a.Billed.ToString("N0")<br /><small class="pos">@L["Vd.Paid"] ₹@a.Paid.ToString("N0")</small> · <small class="neg">@L["Vw.Balance"] ₹@a.Due.ToString("N0")</small></span></a> }<partial name="_Pager" model='"page"' />
+<h2 style="margin-top:14px">@L["Vd.Other"]</h2>
+@foreach (var d in own.Paged(Context, "own")) { <a class="card row" href="/DoctorAccounts/Own/@d.Party.Id"><span><b>@d.Party.Name</b><br /><small>@d.Party.Phone</small></span><span class="end">@L["Vw.Total"] ₹@d.Billed.ToString("N0")<br /><small class="pos">@L["Vd.Paid"] ₹@d.Paid.ToString("N0")</small> · <small class="neg">@L["Vw.Balance"] ₹@d.Due.ToString("N0")</small></span></a> }<partial name="_Pager" model='"own"' />
+<form asp-action="AddDoctor" method="post" class="card">@Html.AntiForgeryToken()<p style="margin-top:0">@L["Vd.AddNote"]</p><div class="formgrid"><div><label>@L["Common.Name"] *</label><input name="name" required maxlength="80" /></div><div><label>@L["Auth.Phone"]</label><input name="phone" type="tel" maxlength="15" /></div></div><button class="btn" style="margin-top:8px"><svg class="i" aria-hidden="true"><use href="/icons/lucide.svg#plus"/></svg> @L["Vd.AddDoctor"]</button></form>

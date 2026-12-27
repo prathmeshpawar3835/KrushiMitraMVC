@@ -1,0 +1,10 @@
+@model List<VetVisit>
+@{ ViewData["Title"] = L["Vw.MyRequests"]; }
+<div class="pagehead"><h1><svg class="i" aria-hidden="true"><use href="/icons/lucide.svg#inbox"/></svg> @L["Vw.MyRequests"]</h1><a class="btn alt" href="/Vets">@L["Nav.Vets"]</a></div>
+@if (TempData["VisitSms"] is string phone) { var text = TempData["VisitText"] as string ?? "";
+  <div class="alert ok"><svg class="i" aria-hidden="true"><use href="/icons/lucide.svg#circle-check"/></svg> @L["Vw.Sent"]<div class="quick" style="margin-top:8px"><a class="btn" href="sms:@phone?body=@Uri.EscapeDataString(text)"><svg class="i" aria-hidden="true"><use href="/icons/lucide.svg#mail"/></svg> @L["Vw.SendSms"]</a><a class="btn alt" href="tel:@phone"><svg class="i" aria-hidden="true"><use href="/icons/lucide.svg#phone"/></svg> @L["Vet.Call"]</a></div></div> }
+@if (!Model.Any()) { <div class="card empty">@L["Common.NoData"]</div> }
+@foreach (var v in Model.Paged(Context)) { <div class="card" style="margin-bottom:8px"><div class="pagehead"><b>@v.VetName</b><span class="badge">@L["Vw.Status." + v.Status]</span></div>
+  <div>@L.E(v.Animal) · @v.Problem</div><div style="color:var(--mut)">@v.PreferredDate.ToString("dd-MM-yyyy") @(v.Reply == null ? "" : "· " + v.Reply)</div>
+  @if (((Dictionary<Guid, int>)ViewBag.Photos).TryGetValue(v.Id, out var count)) { <partial name="_Photos" model="(v.Id, count)" /> }
+  @if (v.Status is VisitStatus.Requested or VisitStatus.Accepted) { <form asp-action="Cancel" asp-route-id="@v.Id" method="post" style="margin-top:8px">@Html.AntiForgeryToken()<button class="btn sm danger">@L["Vw.CancelRequest"]</button></form> } </div> }<partial name="_Pager" model='"page"' />

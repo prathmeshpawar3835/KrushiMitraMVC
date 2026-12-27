@@ -1,0 +1,15 @@
+@{ var vet = Me.HasPermission(Modules2.Vets, "Manage"); var hints = Me.HasPermission(Modules2.Dairy, "Manage") ? new[] { "Chat.D1", "Chat.D2", "Chat.D3" } : vet ? new[] { "Chat.V1", "Chat.V2", "Chat.V3", "Chat.V4" } : new[] { "Chat.Q1", "Chat.Q2", "Chat.Q3" }; }
+<button type="button" class="chat-fab" id="chatFab" aria-label="@L["Nav.Assistant"]" aria-expanded="false" title="@L["Nav.Assistant"]"><svg class="i" aria-hidden="true"><use href="/icons/lucide.svg#bot"/></svg></button>
+<section class="chat" id="chat" role="dialog" aria-label="@L["Nav.Assistant"]" hidden data-failed="@L["Chat.Failed"]" data-thinking="@L["Chat.Thinking"]">
+  <header class="chat-head"><span class="chat-avatar"><svg class="i" aria-hidden="true"><use href="/icons/lucide.svg#bot"/></svg></span><div><b>@L["Chat.Title"]</b><small>@L[vet ? "Chat.VSub" : "Chat.Sub"]</small></div><button type="button" id="chatClose" aria-label="@L["Ui.Close"]"><svg class="i" role="img" aria-label="✕"><use href="/icons/lucide.svg#x"/></svg></button></header>
+  <div class="chat-log" id="chatLog" aria-live="polite">
+    <div class="msg bot">@L[vet ? "Chat.VHello" : "Chat.Hello"]</div>
+    <div class="chat-hints" id="chatHints">@foreach (var k in hints) { <button type="button" class="chip">@L[k]</button> }</div>
+  </div>
+  <form class="chat-form" id="chatForm">@Html.AntiForgeryToken()
+    <button type="button" id="chatMic" aria-label="@L["mic"]" hidden><svg class="i" aria-hidden="true"><use href="/icons/lucide.svg#mic"/></svg></button>
+    <input id="chatInput" maxlength="500" autocomplete="off" placeholder="@L["Ask a question"]" />
+    <button type="submit" aria-label="@L["Ask"]"><svg class="i" aria-hidden="true"><use href="/icons/lucide.svg#send"/></svg></button>
+  </form>
+</section>
+<script src="~/js/chat.js" asp-append-version="true"></script>

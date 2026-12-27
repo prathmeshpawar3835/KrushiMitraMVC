@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- JMeter plan (NOT executed in the authoring environment: JMeter is not installed there).
+     Run: jmeter -n -t krushimitra.jmx -Jusers=100 -Jramp=30 -Jduration=120 -Jhost=localhost -Jport=5080 -Jprotocol=http -JloginEmail=farmer@demo.krushimitra.local -JloginPassword=<pw> -l result.jtl
+     Use users=50 / 100 / 500 / 1000 for the four target scenarios. Do not point it at production. -->
+<jmeterTestPlan version="1.2" properties="5.0" jmeter="5.6">
+  <hashTree>
+    <TestPlan guiclass="TestPlanGui" testclass="TestPlan" testname="KrushiMitra read-mostly load"><boolProp name="TestPlan.functional_mode">false</boolProp></TestPlan>
+    <hashTree>
+      <ThreadGroup guiclass="ThreadGroupGui" testclass="ThreadGroup" testname="Users">
+        <stringProp name="ThreadGroup.num_threads">${__P(users,50)}</stringProp>
+        <stringProp name="ThreadGroup.ramp_time">${__P(ramp,30)}</stringProp>
+        <boolProp name="ThreadGroup.scheduler">true</boolProp>
+        <stringProp name="ThreadGroup.duration">${__P(duration,120)}</stringProp>
+        <stringProp name="ThreadGroup.on_sample_error">continue</stringProp>
+        <elementProp name="ThreadGroup.main_controller" elementType="LoopController"><boolProp name="LoopController.continue_forever">false</boolProp><intProp name="LoopController.loops">-1</intProp></elementProp>
+      </ThreadGroup>
+      <hashTree>
+        <ConfigTestElement guiclass="HttpDefaultsGui" testclass="ConfigTestElement" testname="Defaults"><stringProp name="HTTPSampler.domain">${__P(host,localhost)}</stringProp><stringProp name="HTTPSampler.port">${__P(port,5080)}</stringProp><stringProp name="HTTPSampler.protocol">${__P(protocol,http)}</stringProp></ConfigTestElement><hashTree/>
+        <CookieManager guiclass="CookiePanel" testclass="CookieManager" testname="Cookies"><boolProp name="CookieManager.clearEachIteration">false</boolProp></CookieManager><hashTree/>
+        <OnceOnlyController guiclass="OnceOnlyControllerGui" testclass="OnceOnlyController" testname="Login once"/>
+        <hashTree>
+          <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="GET login form"><stringProp name="HTTPSampler.path">/Account/Login</stringProp><stringProp name="HTTPSampler.method">GET</stringProp></HTTPSamplerProxy>
+          <hashTree><RegexExtractor guiclass="RegexExtractorGui" testclass="RegexExtractor" testname="CSRF token"><stringProp name="RegexExtractor.refname">csrf</stringProp><stringProp name="RegexExtractor.regex">name="__RequestVerificationToken"[^&gt;]*value="([^"]+)"</stringProp><stringProp name="RegexExtractor.template">$1$</stringProp><stringProp name="RegexExtractor.match_number">1</stringProp></RegexExtractor><hashTree/></hashTree>
+          <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="POST login"><stringProp name="HTTPSampler.path">/Account/Login</stringProp><stringProp name="HTTPSampler.method">POST</stringProp><boolProp name="HTTPSampler.follow_redirects">false</boolProp><boolProp name="HTTPSampler.postBodyRaw">false</boolProp>
+            <elementProp name="HTTPsampler.Arguments" elementType="Arguments"><collectionProp name="Arguments.arguments">
+              <elementProp name="Email" elementType="HTTPArgument"><stringProp name="Argument.name">Email</stringProp><stringProp name="Argument.value">${__P(loginEmail)}</stringProp></elementProp>
+              <elementProp name="Password" elementType="HTTPArgument"><stringProp name="Argument.name">Password</stringProp><stringProp name="Argument.value">${__P(loginPassword)}</stringProp></elementProp>
+              <elementProp name="tok" elementType="HTTPArgument"><stringProp name="Argument.name">__RequestVerificationToken</stringProp><stringProp name="Argument.value">${csrf}</stringProp></elementProp>
+            </collectionProp></elementProp></HTTPSamplerProxy><hashTree/>
+        </hashTree>
+        <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="Dashboard"><stringProp name="HTTPSampler.path">/</stringProp><stringProp name="HTTPSampler.method">GET</stringProp></HTTPSamplerProxy><hashTree/>
+        <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="Finance"><stringProp name="HTTPSampler.path">/Finance</stringProp><stringProp name="HTTPSampler.method">GET</stringProp></HTTPSamplerProxy><hashTree/>
+        <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="Reports"><stringProp name="HTTPSampler.path">/Reports</stringProp><stringProp name="HTTPSampler.method">GET</stringProp></HTTPSamplerProxy><hashTree/>
+        <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="Shops price comparison"><stringProp name="HTTPSampler.path">/Shops</stringProp><stringProp name="HTTPSampler.method">GET</stringProp></HTTPSamplerProxy><hashTree/>
+        <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="Marketplace"><stringProp name="HTTPSampler.path">/Marketplace</stringProp><stringProp name="HTTPSampler.method">GET</stringProp></HTTPSamplerProxy><hashTree/>
+        <ConstantTimer guiclass="ConstantTimerGui" testclass="ConstantTimer" testname="Think time"><stringProp name="ConstantTimer.delay">1000</stringProp></ConstantTimer><hashTree/>
+      </hashTree>
+    </hashTree>
+  </hashTree>
+</jmeterTestPlan>

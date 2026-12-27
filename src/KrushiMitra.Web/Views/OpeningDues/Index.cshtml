@@ -1,0 +1,22 @@
+@{ ViewData["Title"] = L["Od.Title"]; var today = KrushiMitra.Web.Services.IndiaTime.Now.ToString("yyyy-MM-dd"); }
+<div class="pagehead"><h1><svg class="i" aria-hidden="true"><use href="/icons/lucide.svg#notebook-tabs"/></svg> @L["Od.Title"]</h1><div class="quick"><a class="btn alt" href="/Khata">@L["Nav.Khata"]</a></div></div>
+@await Html.PartialAsync("_Msg")@if (TempData["Err"] is string e) { <div class="alert err pop">@L[e]</div> }
+<form asp-action="Upload" method="post" enctype="multipart/form-data" class="card duesform">@Html.AntiForgeryToken()
+  <h2 style="margin-top:0">@L["Od.FromExcel"]</h2><p style="color:var(--mut)">@L["Od.Help"]</p>
+  <div class="quick"><a class="btn alt" href="/OpeningDues/Sample">@L["Od.Sample"]</a></div>
+  <div class="formgrid"><div><label>@L["Od.File"]</label><input type="file" name="file" accept=".xlsx,.csv" required /></div><div><label>@L["Od.AsOn"]</label><input type="date" name="date" value="@today" max="@today" /></div></div>
+  <div class="quick" style="margin-top:8px"><button class="btn">@L["Od.Check"]</button></div>
+</form>
+<form asp-action="Save" method="post" class="card duesform" style="margin-top:12px">@Html.AntiForgeryToken()
+  <h2 style="margin-top:0">@L["Od.ByHand"]</h2>
+  <input type="hidden" name="batch" value="@Guid.NewGuid()" /><input type="hidden" name="rows[0].No" value="0" />
+  <div class="formgrid">
+    <div><label>@L["Common.Name"] *</label><input name="rows[0].Name" required maxlength="80" /></div>
+    <div><label>@L["Od.Amount"] *</label><input type="number" name="rows[0].Amount" min="1" max="10000000" step="0.01" required /></div>
+    <div><label>@L["Auth.Phone"]</label><input name="rows[0].Phone" type="tel" maxlength="15" /></div>
+    <div><label>@L["Auth.Village"]</label><input name="rows[0].Village" maxlength="80" /></div>
+    <div><label>@L["Od.Detail"]</label><input name="rows[0].Detail" maxlength="40" /></div>
+    <div><label>@L["Od.AsOn"]</label><input type="date" name="date" value="@today" max="@today" /></div>
+  </div>
+  <div class="quick" style="margin-top:8px"><button class="btn">@L["Common.Save"]</button></div>
+</form>

@@ -1,0 +1,29 @@
+﻿<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <ItemGroup>
+    <ProjectReference Include="..\KrushiMitra.Domain\KrushiMitra.Domain.csproj" />
+    <ProjectReference Include="..\KrushiMitra.Application\KrushiMitra.Application.csproj" />
+    <ProjectReference Include="..\KrushiMitra.Persistence\KrushiMitra.Persistence.csproj" />
+    <ProjectReference Include="..\KrushiMitra.Infrastructure\KrushiMitra.Infrastructure.csproj" />
+    <ProjectReference Include="..\KrushiMitra.Contracts\KrushiMitra.Contracts.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="FluentValidation.AspNetCore" Version="11.3.1" />
+    <PackageReference Include="Lib.Net.Http.WebPush" Version="3.3.1" />
+    <PackageReference Include="QRCoder" Version="1.9.0" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="9.0.*">
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+      <PrivateAssets>all</PrivateAssets>
+    </PackageReference>
+    <PackageReference Include="Serilog.AspNetCore" Version="9.0.0" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UserSecretsId>c71206ac-4af5-4a00-a6b0-a333d8e1be82</UserSecretsId>
+  </PropertyGroup>
+
+</Project>

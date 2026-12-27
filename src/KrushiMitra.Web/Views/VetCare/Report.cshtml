@@ -1,0 +1,19 @@
+@model KrushiMitra.Web.Controllers.MonthReport
+@{ ViewData["Title"] = L["Vc.Report"]; var m = Model.Month.ToString("yyyy-MM", System.Globalization.CultureInfo.InvariantCulture); }
+<div class="pagehead"><h1><svg class="i" aria-hidden="true"><use href="/icons/lucide.svg#chart-pie"/></svg> @L["Vc.Report"] · @m</h1></div>
+<form method="get" class="quick" style="margin-bottom:12px"><input type="month" name="month" value="@m" style="max-width:200px" /><button class="btn alt">@L["Vc.Show"]</button><a class="btn alt" href="/VetCare/ReportCsv?month=@m"><svg class="i" aria-hidden="true"><use href="/icons/lucide.svg#download"/></svg> @L["Excel (CSV)"]</a><button type="button" class="btn alt" data-print><svg class="i" aria-hidden="true"><use href="/icons/lucide.svg#scroll-text"/></svg> @L["PDF"]</button></form>
+<div class="grid g4">
+<div class="card kpi"><div class="l">@L["Vw.Treated"]</div><div class="v">@Model.Cases</div></div>
+<div class="card kpi"><div class="l">@L["Vc.Ai"]</div><div class="v">@Model.Inseminations</div></div>
+<div class="card kpi"><div class="l">@L["Vw.Total"]</div><div class="v">₹@Model.Billed.ToString("N0")</div></div>
+<div class="card kpi"><div class="l">@L["Vw.Collected"]</div><div class="v pos">₹@Model.Collected.ToString("N0")</div></div>
+<div class="card kpi"><div class="l">@L["Vw.Purchases"]</div><div class="v neg">₹@Model.Purchases.ToString("N0")</div></div>
+<div class="card kpi"><div class="l">@L["Vc.Net"]</div><div class="v">₹@((Model.Billed - Model.Purchases).ToString("N0"))</div></div></div>
+<p style="color:var(--mut);font-size:13px">@L["Vc.NetNote"]</p>
+<div class="grid g2" style="margin-bottom:12px">
+  <partial name="_Pie" model="@(new PieChart(L["Ch.Collection"], new() { (L["Vw.Collected"], Model.Collected), (L["Ch.Due"], Model.Billed - Model.Collected) }))" />
+  <partial name="_Pie" model="@(new PieChart(L["Vc.TopDiseases"], Model.Diseases.Select(d => (d.Name, (decimal)d.Count)).ToList(), false))" />
+  <partial name="_Pie" model="@(new PieChart(L["Vc.TopMedicines"], Model.Medicines.Select(d => (d.Name, d.Amount)).ToList()))" />
+</div>
+<div class="card tablewrap"><h2>@L["Vc.TopDiseases"]</h2><table><tbody>@foreach (var d in Model.Diseases) { <tr><td>@d.Name</td><td class="num">@d.Count</td></tr> }</tbody></table></div>
+<div class="card tablewrap" style="margin-top:12px"><h2>@L["Vc.TopMedicines"]</h2><table><tbody>@foreach (var d in Model.Medicines) { <tr><td>@d.Name</td><td class="num">@d.Quantity.ToString("0.##")</td><td class="num">₹@d.Amount.ToString("N0")</td></tr> }</tbody></table></div>
